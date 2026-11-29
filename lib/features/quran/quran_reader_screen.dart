@@ -109,12 +109,9 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
       appBar: GlassTopBar(
         title: index?.surah(titleSurah).nameFor(languageCode) ?? l10n.quran,
         actions: [
-          GlassTopBarAction(
-            icon: pageMode ? Icons.view_agenda_outlined : Icons.auto_stories,
-            tooltip: pageMode ? l10n.quranListView : l10n.quranPageView,
-            onPressed: () => _setPageMode(!pageMode),
-          ),
-          // Pages fit their text to the page instead.
+          // Font-size controls lead so the view-mode switch stays on the
+          // trailing edge in both modes; otherwise leaving page mode puts
+          // A+ where the switch was and a second tap enlarges the text.
           if (!pageMode) ...[
             GlassTopBarAction(
               icon: Icons.text_decrease,
@@ -131,6 +128,11 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
                   : () => _stepTextScale(1),
             ),
           ],
+          GlassTopBarAction(
+            icon: pageMode ? Icons.view_agenda_outlined : Icons.auto_stories,
+            tooltip: pageMode ? l10n.quranListView : l10n.quranPageView,
+            onPressed: () => _setPageMode(!pageMode),
+          ),
         ],
       ),
       body: failed

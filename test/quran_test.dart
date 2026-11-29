@@ -559,6 +559,40 @@ void main() {
     await tester.pump();
     expect(container.read(quranReadingProvider).textScale, 0.9);
   });
+
+  testWidgets(
+    'keeps the view switch on the trailing edge in list and page mode',
+    (tester) async {
+      // Start on mushaf pages so only the switch is on the bar. Use icons,
+      // not tooltips: Apple's glass bar exposes Semantics labels only.
+      await pump(
+        tester,
+        const QuranReaderScreen(surah: 1),
+        prefsValues: const {'quran_page_mode': true},
+      );
+      final pageModeSwitch = tester.getCenter(
+        find.byIcon(Icons.view_agenda_outlined),
+      );
+
+      await tester.tap(find.byIcon(Icons.view_agenda_outlined));
+      await tester.pumpAndSettle();
+
+      final listModeSwitch = tester.getCenter(find.byIcon(Icons.auto_stories));
+      final larger = tester.getCenter(find.byIcon(Icons.text_increase));
+      // Same trailing seat as in page mode; A+ sits inward so a second tap
+      // after switching cannot hit enlarge-text. GlassTopBar feeds the same
+      // action list to Material, Expressive and Apple bars.
+      expect(listModeSwitch.dx, closeTo(pageModeSwitch.dx, 1));
+      expect(larger.dx, lessThan(listModeSwitch.dx));
+    },
+    variant: TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.android,
+      TargetPlatform.macOS,
+      TargetPlatform.windows,
+      TargetPlatform.linux,
+    }),
+  );
 }
 
 class _EnglishLocale extends LocaleNotifier {

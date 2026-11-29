@@ -5,6 +5,15 @@
       "date": null,
       "changes": [
         {
+          "type": "fixed",
+          "text": {
+            "en": "The Quran view-mode switch stays on the trailing edge, so a second tap after leaving page mode no longer hits enlarge-text by accident.",
+            "id": "Tombol ganti tampilan Al-Qur'an tetap di tepi kanan, jadi ketukan kedua setelah keluar mode halaman tidak lagi mengenai perbesar teks secara tidak sengaja.",
+            "ms": "Butang tukar paparan Al-Quran kekal di tepi kanan, jadi ketukan kedua selepas keluar mod halaman tidak lagi mengenai besarkan teks secara tidak sengaja.",
+            "ar": "يبقى زر تبديل عرض القرآن على الحافة الخارجية، فلا يصيب الضغط الثاني بعد مغادرة وضع الصفحات زر تكبير النص سهوًا."
+          }
+        },
+        {
           "type": "improved",
           "platforms": [
             "macos"
