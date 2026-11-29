@@ -18,4 +18,22 @@ class PlatformCapabilities {
     return defaultTargetPlatform == TargetPlatform.iOS ||
         defaultTargetPlatform == TargetPlatform.macOS;
   }
+
+  /// macOS, Windows or Linux — not phones, and not the web.
+  static bool get isDesktop {
+    if (kIsWeb) return false;
+    return defaultTargetPlatform == TargetPlatform.macOS ||
+        defaultTargetPlatform == TargetPlatform.windows ||
+        defaultTargetPlatform == TargetPlatform.linux;
+  }
+
+  static bool get isWindows {
+    if (kIsWeb) return false;
+    return defaultTargetPlatform == TargetPlatform.windows;
+  }
+
+  static bool get isLinux {
+    if (kIsWeb) return false;
+    return defaultTargetPlatform == TargetPlatform.linux;
+  }
 }

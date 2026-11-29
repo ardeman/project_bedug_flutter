@@ -33,13 +33,13 @@ The Material screens use [Material 3 Expressive](https://m3.material.io/get-star
 
 | Platform | Design system | Status |
 | --- | --- | --- |
-| iOS 26+ | Liquid Glass | ✅ |
-| macOS 26+ | Liquid Glass | ✅ |
-| Android | Material 3 Expressive | ✅ |
-| Windows | Fluent Design | ✅ |
-| Linux | Adwaita on GNOME, Breeze on KDE; Material 3 Expressive elsewhere | ✅ |
+| iOS 26+ | Liquid Glass | ✅ Store target (iPhone and iPad) |
+| Android | Material 3 Expressive | ✅ Store target (Play) |
+| macOS 26+ | Liquid Glass (System Settings–style sidebar) | ✅ Mac App Store (universal purchase with iOS; cannot remove the platform alone) |
+| Windows | Fluent Design (sidebar) | ✅ GitHub releases |
+| Linux | Adwaita on GNOME, Breeze on KDE; Material 3 Expressive elsewhere (sidebar) | ✅ GitHub releases |
 
-See the [roadmap](#roadmap) for the Linux plan.
+See the [roadmap](#roadmap) for the Linux chrome plan.
 
 ## Getting started
 
@@ -220,8 +220,8 @@ Updates after the first release, roughly in this order. None of them blocks it.
 3. **Nearby mosques:** needs a maps or places provider, so it waits on a cost and privacy review.
 4. **Optional backup and sync** of bookmarks and reading history across devices.
 5. **More Hijri calendar sources** (KHGT, Diyanet), next to Umm al-Qura and MABIMS (Phase 4, item 3).
-6. **Scheduled alerts on Windows and Linux** (Phase 1, item 2).
-7. **A Calendar tab**, the fifth tab (see Navigation).
+6. **A Calendar tab**, the fifth tab (see Navigation).
+7. **Scheduled alerts on Windows and Linux** (Phase 1, item 2).
 8. **Native Linux chrome** ([Linux](#linux-follow-the-desktop-environment), step 2).
 9. **Infaq through Dahlunas on direct builds** ([Revenue: infaq](#revenue-infaq), Phase 2); Trakteer and Ko-fi links until then.
 ### Features: support daily Muslim activity
@@ -329,13 +329,12 @@ The infaq method depends on where the build is distributed, not only on the plat
 | Channel | Builds | Infaq |
 | --- | --- | --- |
 | `play` | Android on Google Play | Play Billing |
-| `appstore` | iOS App Store, Mac App Store | StoreKit |
-| `direct` | Windows and Linux from the GitHub releases; later perhaps an Android APK and a macOS DMG | Dahlunas infaq code (Phase 2), Trakteer / Ko-fi links until then |
+| `appstore` | iOS App Store (iPhone and iPad) and Mac App Store (native macOS) | StoreKit |
+| `direct` | Windows and Linux from the GitHub releases; later perhaps an Android APK | Dahlunas infaq code (Phase 2), Trakteer / Ko-fi links until then |
 | `fdroid` (later) | Android on F-Droid | Trakteer / Ko-fi links, plus F-Droid's Donate metadata |
 
-- Rollout order: `play` and `appstore` (iOS and the Mac App Store) first, since that's where the users are. Windows and Linux ship as `direct` builds on the GitHub releases, not the Microsoft Store or Flathub. A direct Android APK, a macOS DMG, Snap, AppImage and `fdroid` are skipped for now.
+- Rollout order: `play` and `appstore` (iPhone, iPad and Mac) first; Windows and Linux ship as `direct` on GitHub releases. Do not Remove from Sale for macOS alone (universal purchase locks both Apple platforms; that would also pull iOS). Designed for iPad on Mac is unavailable while native macOS is approved. A direct Android APK stays available while Play is in closed testing; a macOS DMG, Snap, AppImage and `fdroid` stay skipped.
 - F-Droid bans proprietary SDKs, so a define flag is not enough there. Its build recipe must remove `in_app_purchase` from `pubspec.yaml` with a pre-build patch, and the code must compile without it.
-- In-app purchase on macOS works only in a Mac App Store build. A DMG build uses the links.
 - Skipped for now: Huawei AppGallery (no Google services, so it would need Huawei's own IAP), Samsung Galaxy Store (check whether its policy requires Samsung IAP first), and EU alternative iOS marketplaces.
 
 **Phase 1: Infaq (done in code; store products and device purchase checks pending)**
@@ -430,7 +429,7 @@ The store listing follows KBBI ("salat") in the name and subtitle, and reaches p
 
 The listing text for every language is in `store/app_store/<locale>/` (and the review notes in `store/app_store/review_notes.txt`); paste each language's `release_notes.txt` into What's New; the screenshots come from `store/render.sh` (see Store screenshots).
 
-macOS uses the same bundle ID and has its own version in App Store Connect. Build, archive and export it, then upload the `.pkg`:
+macOS uses the same bundle ID and has its own version in App Store Connect. Keep shipping macOS updates; Apple does not allow removing the macOS platform alone from a universal purchase, and Designed for iPad on Mac is not offered while native macOS is approved. Do not use Remove from Sale unless you intend to pull iOS as well.
 
 ```sh
 flutter build macos --release

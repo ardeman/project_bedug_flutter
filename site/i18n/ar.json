@@ -16,7 +16,7 @@
   },
   "meta": {
     "title": "بِدوغ · مواقيت الصلاة والقرآن والقبلة والتقويم الهجري",
-    "description": "بِدوغ تطبيق مجاني لمواقيت الصلاة مع التنبيهات والقرآن الكريم والأذكار والأدعية وتقويم هجري وعدّ تنازلي لرمضان وحاسبة للزكاة وبوصلة للقبلة. يحترم خصوصيتك، ويعمل دون اتصال، ويبدو أصيلًا على iOS وAndroid وmacOS وWindows وLinux."
+    "description": "بِدوغ تطبيق مجاني لمواقيت الصلاة مع التنبيهات والقرآن الكريم والأذكار والأدعية وتقويم هجري وعدّ تنازلي لرمضان وحاسبة للزكاة وبوصلة للقبلة. يحترم خصوصيتك، ويعمل دون اتصال، ويبدو أصيلًا على iPhone وiPad وAndroid وMac."
   },
   "prayers": {
     "fajr": "الفجر",
@@ -60,7 +60,7 @@
     "lead": "قبل الأذان، يُقرع طبل البِدوغ في مساجد إندونيسيا. وهذا التطبيق يؤدي المهمة نفسها: يخبرك بموعد الصلاة القادمة أينما كنت، ويُبقي القرآن والأذكار واتجاه القبلة قريبًا منك فيما بين الصلوات.",
     "cta_download": "نزّل بِدوغ",
     "cta_infaq": "أنفِق",
-    "note": "مجاني على iPhone وiPad وAndroid وMac وWindows وLinux. بلا إعلانات، وبلا حساب، ويعمل دون اتصال."
+    "note": "مجاني على iPhone وiPad وAndroid وMac. بلا إعلانات، وبلا حساب، ويعمل دون اتصال."
   },
   "features": {
     "title": "لأوقاتك بين الصلوات",
@@ -122,7 +122,7 @@
       },
       {
         "title": "أصيل على كل منصة",
-        "body": "Liquid Glass على iPhone وMac، وMaterial You على Android، وFluent على Windows، وAdwaita أو Breeze على Linux."
+        "body": "Liquid Glass على iPhone وiPad وMac، وMaterial You على Android، وFluent على Windows، وAdwaita أو Breeze على Linux — مع شريط جانبي بأسلوب إعدادات النظام على سطح المكتب."
       }
     ]
   },
@@ -145,7 +145,7 @@
     },
     "github": {
       "name": "GitHub",
-      "devices": ["Windows 10 و 11 · Linux", "APK لـ Android · Mac بشريحة Apple silicon"]
+      "devices": ["Windows 10 و 11 · Linux", "APK لـ Android"]
     }
   },
   "infaq": {

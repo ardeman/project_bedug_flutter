@@ -16,7 +16,7 @@
   },
   "meta": {
     "title": "Bedug · Prayer times, Quran, Qibla and Hijri calendar",
-    "description": "Bedug is a free prayer-times app with reminders, the Quran, dzikir and duas, a Hijri calendar, Ramadan countdowns, a zakat calculator and a Qibla compass. Private, offline and at home on iOS, Android, macOS, Windows and Linux."
+    "description": "Bedug is a free prayer-times app with reminders, the Quran, dzikir and duas, a Hijri calendar, Ramadan countdowns, a zakat calculator and a Qibla compass. Private, offline and at home on iPhone, iPad, Android and Mac."
   },
   "prayers": {
     "fajr": "Fajr",
@@ -60,7 +60,7 @@
     "lead": "Before the adhan, mosques across Indonesia beat the bedug. This app does the same job: it tells you when the next prayer is, wherever you are, and keeps the Quran, dzikir and the Qibla close for the time in between.",
     "cta_download": "Download",
     "cta_infaq": "Give an infaq",
-    "note": "Free on iPhone, iPad, Android, Mac, Windows and Linux. No ads, no account, and it works offline."
+    "note": "Free on iPhone, iPad, Android and Mac. No ads, no account, and it works offline."
   },
   "features": {
     "title": "For the moments between prayers",
@@ -122,7 +122,7 @@
       },
       {
         "title": "Made for each platform",
-        "body": "Liquid Glass on iPhone and Mac, Material You on Android, Fluent on Windows, and Adwaita or Breeze on Linux."
+        "body": "Liquid Glass on iPhone, iPad and Mac, Material You on Android, Fluent on Windows, and Adwaita or Breeze on Linux — with a System Settings–style sidebar on desktop."
       }
     ]
   },
@@ -145,7 +145,7 @@
     },
     "github": {
       "name": "GitHub",
-      "devices": ["Windows 10 and 11 · Linux", "Android APK · Mac with Apple silicon"]
+      "devices": ["Windows 10 and 11 · Linux", "Android APK"]
     }
   },
   "infaq": {

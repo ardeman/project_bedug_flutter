@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/design/desktop_content_frame.dart';
 import '../../core/design/glass_controls.dart';
 import '../../core/design/liquid_glass.dart';
 import '../../core/design/platform_capabilities.dart';
@@ -34,20 +35,17 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
       extendBody: true,
       extendBodyBehindAppBar: PlatformCapabilities.isApple,
       appBar: GlassTopBar(title: l10n.quran),
-      body: Center(
-        child: ConstrainedBox(
-          // Keep rows readable on wide desktop windows.
-          constraints: const BoxConstraints(maxWidth: 640),
-          child: index.when(
-            loading: () => const Center(child: AdaptiveSpinner()),
-            error: (_, _) => Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Text(l10n.quranLoadError, textAlign: TextAlign.center),
-              ),
+      body: DesktopContentFrame(
+        maxContentWidth: 640,
+        child: index.when(
+          loading: () => const Center(child: AdaptiveSpinner()),
+          error: (_, _) => Center(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Text(l10n.quranLoadError, textAlign: TextAlign.center),
             ),
-            data: (index) => _list(ctx, index),
           ),
+          data: (index) => _list(ctx, index),
         ),
       ),
     );

@@ -153,11 +153,18 @@ class GlassNavBar extends StatelessWidget {
       : AppSpacing.sm;
 
   /// How much of the screen bottom the floating bar covers, measured from
-  /// the bottom edge, for the bottom padding of the page under it. A rail
-  /// covers none of it, so the page only keeps clear of the home indicator.
-  static double occupiedHeight(BuildContext ctx) => railSideOf(ctx) != null
-      ? MediaQuery.of(ctx).padding.bottom
-      : _bottomGapOf(ctx) + heightOf(ctx) + AppSpacing.xs;
+  /// the bottom edge, for the bottom padding of the page under it. A Duo
+  /// rail covers none of it (home indicator only). macOS desktop uses a
+  /// side rail, so the page only needs a small window-edge gap.
+  static double occupiedHeight(BuildContext ctx) {
+    if (PlatformCapabilities.isMacOS) {
+      return MediaQuery.of(ctx).padding.bottom + AppSpacing.lg;
+    }
+    if (railSideOf(ctx) != null) {
+      return MediaQuery.of(ctx).padding.bottom;
+    }
+    return _bottomGapOf(ctx) + heightOf(ctx) + AppSpacing.xs;
+  }
 
   /// The side of the system's vertical bar, or null when there is none.
   ///
@@ -992,20 +999,25 @@ class GlassCard extends StatelessWidget {
             : child,
       );
     }
+    // Desktop uses tighter corners so cards sit nearer System Settings;
+    // phone keeps the soft Liquid Glass radius.
+    final radius = PlatformCapabilities.isDesktop
+        ? AppRadii.desktopLg
+        : AppRadii.lg;
     return Padding(
       padding: margin,
       child: Material(
         color: Colors.transparent,
         child: LiquidGlassLite(
-          shape: const LiquidGlassShape.continuousRoundedRectangle(
-            cornerRadius: AppRadii.lg,
+          shape: LiquidGlassShape.continuousRoundedRectangle(
+            cornerRadius: radius,
           ),
           blur: 10,
           color: glassCardTintOf(ctx),
           // The glass doesn't clip its child on every renderer; keep ink
           // splashes inside the continuous corners.
           child: ClipRSuperellipse(
-            borderRadius: BorderRadius.circular(AppRadii.lg),
+            borderRadius: BorderRadius.circular(radius),
             child: _pressable
                 ? GlassPressable(
                     onTap: onTap,

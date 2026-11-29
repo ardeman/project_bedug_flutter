@@ -10,13 +10,20 @@ abstract final class AppSpacing {
   static const double xxl = 48;
 }
 
-/// Corner radii. Large, soft corners for cards and sheets; controls are
-/// pill-shaped through the theme (`StadiumBorder`).
+/// Corner radii. Large, soft corners for cards and sheets on phone; desktop
+/// uses the tighter [desktop] / [desktopLg] steps to sit nearer System
+/// Settings. Controls are pill-shaped through the theme (`StadiumBorder`).
 abstract final class AppRadii {
   static const double sm = 12;
   static const double md = 16;
   static const double lg = 24;
   static const double xl = 28;
+
+  /// Desktop chrome and cards (~System Settings grouped rows).
+  static const double desktop = 10;
+
+  /// Slightly larger desktop surfaces (hero foot, glass cards).
+  static const double desktopLg = 12;
 }
 
 /// Shared dimensions for compact toolbar and navigation controls.

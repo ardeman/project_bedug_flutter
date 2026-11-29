@@ -41,7 +41,7 @@ Each platform gets its own design system. Check the platform before rendering an
 | --- | --- | --- |
 | iOS / macOS | Liquid Glass | `liquid_glass_easy` lenses (refraction) and lite glass |
 | Android / Linux | Material 3 Expressive | `NavigationBar`, `Card`, dynamic color; on GNOME and KDE, Adwaita or Breeze colors, fonts and the system accent (`lib/core/design/linux_desktop.dart`) |
-| Windows | Fluent Design | `NavigationRail`, acrylic-style containers |
+| Windows | Fluent Design | `DesktopSidebar`, acrylic-style containers |
 
 - Detect Apple with `PlatformDesign.isApple` / `PlatformCapabilities.isApple` (`lib/core/design/`), or a local getter that checks `kIsWeb` first: `!kIsWeb && (Platform.isIOS || Platform.isMacOS)`. `kIsWeb` needs `package:flutter/foundation.dart`.
 - Derive brightness from the app theme, never the platform: `Theme.of(ctx).brightness == Brightness.dark`. The user can override the theme in the app, and `MediaQuery.platformBrightness` lags or mismatches.

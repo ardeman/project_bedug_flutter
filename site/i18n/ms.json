@@ -16,7 +16,7 @@
   },
   "meta": {
     "title": "Bedug · Waktu solat, al-Quran, kiblat dan kalendar Hijrah",
-    "description": "Bedug ialah aplikasi waktu solat percuma dengan peringatan, al-Quran, zikir dan doa, kalendar Hijrah, kiraan detik Ramadan, kalkulator zakat dan kompas kiblat. Peribadi, boleh luar talian dan serasi di iOS, Android, macOS, Windows dan Linux."
+    "description": "Bedug ialah aplikasi waktu solat percuma dengan peringatan, al-Quran, zikir dan doa, kalendar Hijrah, kiraan detik Ramadan, kalkulator zakat dan kompas kiblat. Peribadi, boleh luar talian dan sesuai di iPhone, iPad, Android dan Mac."
   },
   "prayers": {
     "fajr": "Subuh",
@@ -60,7 +60,7 @@
     "lead": "Sebelum azan, masjid di seluruh Nusantara memukul beduk. Aplikasi ini melakukan tugas yang sama: memberitahu bila solat seterusnya di mana-mana sahaja anda berada, dan menyimpan al-Quran, zikir dan arah kiblat dekat dengan anda untuk waktu di antaranya.",
     "cta_download": "Muat turun",
     "cta_infaq": "Berinfak",
-    "note": "Percuma di iPhone, iPad, Android, Mac, Windows dan Linux. Tanpa iklan, tanpa akaun, dan boleh digunakan tanpa internet."
+    "note": "Percuma di iPhone, iPad, Android dan Mac. Tanpa iklan, tanpa akaun, dan boleh digunakan tanpa internet."
   },
   "features": {
     "title": "Untuk waktu antara solat",
@@ -122,7 +122,7 @@
       },
       {
         "title": "Serasi dengan platformnya",
-        "body": "Liquid Glass di iPhone dan Mac, Material You di Android, Fluent di Windows, dan Adwaita atau Breeze di Linux."
+        "body": "Liquid Glass di iPhone, iPad dan Mac, Material You di Android, Fluent di Windows, dan Adwaita atau Breeze di Linux — dengan bar sisi bergaya System Settings pada desktop."
       }
     ]
   },
@@ -145,7 +145,7 @@
     },
     "github": {
       "name": "GitHub",
-      "devices": ["Windows 10 dan 11 · Linux", "APK Android · Mac dengan Apple silicon"]
+      "devices": ["Windows 10 dan 11 · Linux", "APK Android"]
     }
   },
   "infaq": {

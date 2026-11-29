@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:material_3_expressive/material_3_expressive.dart';
 
+import '../constants/app_colors.dart';
+import 'desktop_sidebar.dart';
 import 'liquid_glass.dart';
+import 'platform_capabilities.dart';
 import 'platform_design.dart';
 import 'sf_symbols.dart';
 
@@ -11,11 +14,16 @@ class AdaptiveNavigationDestination {
   final String label;
   final bool isSearch;
 
+  /// Fill for the System Settings–style icon well on [DesktopSidebar].
+  /// Ignored by phone tab bars.
+  final Color? badgeColor;
+
   const AdaptiveNavigationDestination({
     required this.icon,
     this.selectedIcon,
     required this.label,
     this.isSearch = false,
+    this.badgeColor,
   });
 }
 
@@ -53,6 +61,21 @@ class AdaptiveScaffold extends StatelessWidget {
     };
   }
 
+  List<DesktopSidebarItem> _sidebarItems(BuildContext ctx) {
+    final dark = Theme.of(ctx).brightness == Brightness.dark;
+    return [
+      for (final d in destinations)
+        DesktopSidebarItem(
+          icon: _materialIconFor(d.icon),
+          activeIcon: _materialIconFor(d.selectedIcon ?? d.icon),
+          label: d.label,
+          badgeColor:
+              d.badgeColor ??
+              (dark ? AppColors.sidebarNeutralDark : AppColors.sidebarNeutral),
+        ),
+    ];
+  }
+
   Widget _buildApple(BuildContext ctx) {
     final isDark = Theme.of(ctx).brightness == Brightness.dark;
     final mq = MediaQuery.of(ctx);
@@ -66,12 +89,36 @@ class AdaptiveScaffold extends StatelessWidget {
         )
         .toList(growable: false);
 
+    final bg = isDark ? const Color(0xFF000000) : const Color(0xFFF2F2F7);
+
+    // macOS: System Settings–style sidebar, not a phone tab bar.
+    if (PlatformCapabilities.isMacOS) {
+      return Scaffold(
+        extendBodyBehindAppBar: true,
+        extendBody: true,
+        backgroundColor: bg,
+        appBar: showAppBar ? GlassTopBar(title: title) : null,
+        body: GlassNavBackdropScope(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DesktopSidebar(
+                key: navigationKey,
+                selectedIndex: selectedIndex,
+                onDestinationSelected: onDestinationSelected,
+                items: _sidebarItems(ctx),
+              ),
+              Expanded(child: child),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       extendBodyBehindAppBar: true,
       extendBody: true,
-      backgroundColor: isDark
-          ? const Color(0xFF000000)
-          : const Color(0xFFF2F2F7),
+      backgroundColor: bg,
       // Tabs bring their own glass top bar; [appBarActions] and [leading]
       // are Material-only.
       appBar: showAppBar ? GlassTopBar(title: title) : null,
@@ -103,6 +150,30 @@ class AdaptiveScaffold extends StatelessWidget {
   }
 
   Widget _buildMaterial(BuildContext ctx) {
+    if (PlatformCapabilities.isDesktop) {
+      return Scaffold(
+        appBar: showAppBar
+            ? AppBar(
+                title: Text(title),
+                actions: appBarActions,
+                leading: leading,
+              )
+            : null,
+        body: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DesktopSidebar(
+              key: navigationKey,
+              selectedIndex: selectedIndex,
+              onDestinationSelected: onDestinationSelected,
+              items: _sidebarItems(ctx),
+            ),
+            Expanded(child: child),
+          ],
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: showAppBar
           ? AppBar(title: Text(title), actions: appBarActions, leading: leading)
@@ -151,47 +222,31 @@ class AdaptiveScaffold extends StatelessWidget {
   }
 
   Widget _buildFluent(BuildContext ctx) {
-    final isDark = Theme.of(ctx).brightness == Brightness.dark;
+    final scheme = Theme.of(ctx).colorScheme;
     return Scaffold(
-      backgroundColor: isDark
-          ? const Color(0xFF202020)
-          : const Color(0xFFF3F3F3),
+      backgroundColor: Theme.of(ctx).scaffoldBackgroundColor,
       appBar: showAppBar
           ? AppBar(
               title: Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: Theme.of(ctx).textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.w600),
               ),
               elevation: 0,
-              backgroundColor: isDark ? const Color(0xFF2C2C2C) : Colors.white,
+              backgroundColor: scheme.surface,
               actions: appBarActions,
               leading: leading,
             )
           : null,
       body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          NavigationRail(
+          DesktopSidebar(
             key: navigationKey,
             selectedIndex: selectedIndex,
             onDestinationSelected: onDestinationSelected,
-            backgroundColor: isDark ? const Color(0xFF2C2C2C) : Colors.white,
-            labelType: NavigationRailLabelType.all,
-            destinations: destinations
-                .map(
-                  (d) => NavigationRailDestination(
-                    icon: Icon(_materialIconFor(d.icon)),
-                    selectedIcon: Icon(
-                      _materialIconFor(d.selectedIcon ?? d.icon),
-                    ),
-                    label: Text(d.label),
-                  ),
-                )
-                .toList(growable: false),
+            items: _sidebarItems(ctx),
           ),
-          const VerticalDivider(thickness: 1, width: 1),
           Expanded(child: child),
         ],
       ),

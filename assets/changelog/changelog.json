@@ -5,15 +5,47 @@
       "date": null,
       "changes": [
         {
+          "type": "improved",
+          "platforms": [
+            "macos"
+          ],
+          "text": {
+            "en": "The Mac window and desktop cards use tighter corners, and sidebar icons match System Settings’ colored wells more closely.",
+            "id": "Jendela Mac dan kartu desktop memakai sudut yang lebih rapat, dan ikon sidebar lebih mendekati well berwarna System Settings.",
+            "ms": "Tetingkap Mac dan kad desktop menggunakan sudut yang lebih ketat, dan ikon bar sisi lebih menghampiri telaga berwarna System Settings.",
+            "ar": "نافذة Mac وبطاقات سطح المكتب بزوايا أضيق، وأيقونات الشريط الجانبي أقرب إلى مربعات إعدادات النظام الملوّنة."
+          }
+        },
+        {
+          "type": "improved",
+          "platforms": [
+            "macos",
+            "windows",
+            "linux"
+          ],
+          "text": {
+            "en": "On Mac, Windows and Linux, tabs sit in a sidebar like System Settings, and wide windows keep lists at a readable width instead of stretching edge to edge.",
+            "id": "Di Mac, Windows, dan Linux, tab berada di sidebar seperti System Settings, dan jendela lebar menjaga daftar pada lebar yang mudah dibaca, bukan membentang ke tepi.",
+            "ms": "Pada Mac, Windows dan Linux, tab berada pada bar sisi seperti System Settings, dan tetingkap lebar mengekalkan senarai pada lebar yang mudah dibaca, bukan meregang ke tepi.",
+            "ar": "على Mac وWindows وLinux، تكون علامات التبويب في شريط جانبي بأسلوب إعدادات النظام، وتُبقي النوافذ العريضة القوائم بعرض مقروء بدل الامتداد من حافة إلى حافة."
+          },
+          "apple": {
+            "en": "On Mac, tabs sit in a sidebar like System Settings, and wide windows keep lists at a readable width.",
+            "id": "Di Mac, tab berada di sidebar seperti System Settings, dan jendela lebar menjaga daftar pada lebar yang mudah dibaca.",
+            "ms": "Pada Mac, tab berada pada bar sisi seperti System Settings, dan tetingkap lebar mengekalkan senarai pada lebar yang mudah dibaca.",
+            "ar": "على Mac، تكون علامات التبويب في شريط جانبي بأسلوب إعدادات النظام، وتُبقي النوافذ العريضة القوائم بعرض مقروء."
+          }
+        },
+        {
           "type": "new",
           "platforms": [
             "web"
           ],
           "text": {
-            "en": "The website Download section links Google Play closed testing (CLOSED TESTING badge) so Android testers can join; the GitHub APK remains available.",
-            "id": "Bagian Unduh di situs menautkan pengujian tertutup Google Play (lencana CLOSED TESTING) agar penguji Android bisa bergabung; APK di GitHub tetap tersedia.",
-            "ms": "Bahagian Muat turun di laman menautkan ujian tertutup Google Play (lencana CLOSED TESTING) supaya penguji Android boleh menyertai; APK di GitHub kekal tersedia.",
-            "ar": "يربط قسم التنزيل في الموقع باختبار Google Play المغلق (شارة CLOSED TESTING) لينضم مختبرو أندرويد؛ ويبقى ملف APK على GitHub متاحًا."
+            "en": "The website Download section links Google Play closed testing (CLOSED TESTING badge) so Android testers can join; Windows, Linux and the Android APK remain on GitHub.",
+            "id": "Bagian Unduh di situs menautkan pengujian tertutup Google Play (lencana CLOSED TESTING) agar penguji Android bisa bergabung; Windows, Linux, dan APK Android tetap di GitHub.",
+            "ms": "Bahagian Muat turun di laman menautkan ujian tertutup Google Play (lencana CLOSED TESTING) supaya penguji Android boleh menyertai; Windows, Linux dan APK Android kekal di GitHub.",
+            "ar": "يربط قسم التنزيل في الموقع باختبار Google Play المغلق (شارة CLOSED TESTING) لينضم مختبرو أندرويد؛ ويبقى Windows وLinux وملف APK لأندرويد على GitHub."
           }
         },
         {

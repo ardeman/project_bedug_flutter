@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../tour/tour_targets.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/design/desktop_content_frame.dart';
 import '../../core/design/glass_controls.dart';
 import '../../core/design/liquid_glass.dart';
 import '../../core/theme/app_tokens.dart';
@@ -178,13 +179,18 @@ class _PrayerTimesScreenState extends ConsumerState<PrayerTimesScreen> {
           ),
         )
       else ...[
-        SliverList(
-          delegate: SliverChildListDelegate([
-            SizedBox(height: _isApple ? AppSpacing.xs : AppSpacing.md),
-            ..._buildDay(ctx, state.times!, next),
-            // Room to scroll the last card clear of the floating nav bar.
-            const SizedBox(height: 100),
-          ]),
+        SliverToBoxAdapter(
+          child: DesktopContentFrame.prayerList(
+            child: Column(
+              children: [
+                SizedBox(height: _isApple ? AppSpacing.xs : AppSpacing.md),
+                ..._buildDay(ctx, state.times!, next),
+                // Room to scroll the last card clear of the floating nav bar
+                // (phones) or past the window edge (desktop sidebar).
+                SizedBox(height: GlassNavBar.occupiedHeight(ctx)),
+              ],
+            ),
+          ),
         ),
         if (fold == null)
           _CollapseRoom(
@@ -1088,8 +1094,12 @@ class _LiquidGlassAppBar extends SliverPersistentHeaderDelegate {
               child: Opacity(
                 opacity: 1 - progress,
                 child: ClipRRect(
-                  borderRadius: const BorderRadius.vertical(
-                    bottom: Radius.circular(AppRadii.xl),
+                  borderRadius: BorderRadius.vertical(
+                    bottom: Radius.circular(
+                      PlatformCapabilities.isDesktop
+                          ? AppRadii.desktopLg
+                          : AppRadii.xl,
+                    ),
                   ),
                   child: Stack(
                     fit: StackFit.expand,
@@ -1805,6 +1815,9 @@ class _LiquidGlassCard extends StatelessWidget {
     final mq = MediaQuery.of(ctx);
     final sideInsetLeft = mq.padding.left;
     final sideInsetRight = mq.padding.right;
+    final cardRadius = PlatformCapabilities.isDesktop
+        ? AppRadii.desktopLg
+        : AppRadii.lg;
     final t = entry.time;
     final timeStr = t == null
         ? '--:--'
@@ -1827,8 +1840,8 @@ class _LiquidGlassCard extends StatelessWidget {
           // Lite glass: frost, tint and the lit rim without the shader, since
           // lenses inside a scrolling list fight the package's design.
           child: LiquidGlassLite(
-            shape: const LiquidGlassShape.continuousRoundedRectangle(
-              cornerRadius: AppRadii.lg,
+            shape: LiquidGlassShape.continuousRoundedRectangle(
+              cornerRadius: cardRadius,
             ),
             blur: isNext ? 14 : 10,
             color: isNext ? Colors.transparent : glassCardTintOf(ctx),
@@ -1842,7 +1855,7 @@ class _LiquidGlassCard extends StatelessWidget {
               // its child on every renderer.
               decoration: ShapeDecoration(
                 shape: RoundedSuperellipseBorder(
-                  borderRadius: BorderRadius.circular(AppRadii.lg),
+                  borderRadius: BorderRadius.circular(cardRadius),
                 ),
                 gradient: isNext
                     ? LinearGradient(
@@ -1954,12 +1967,15 @@ class _MaterialCard extends StatelessWidget {
     final theme = Theme.of(ctx);
     final onAccent = theme.colorScheme.onPrimary;
     final categoryColor = entry.category.colorOf(ctx);
-    // Follow the theme's flat card (hairline, large radius; Adwaita/Breeze
-    // cards on Linux) and fill it with the accent for the next prayer.
+    // Follow the theme's flat card (hairline; Adwaita/Breeze on Linux) and
+    // fill it with the accent for the next prayer. Desktop uses the tighter
+    // System Settings–like radius when the theme has no shape.
     final cardShape =
         theme.cardTheme.shape ??
         RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.lg),
+          borderRadius: BorderRadius.circular(
+            PlatformCapabilities.isDesktop ? AppRadii.desktopLg : AppRadii.lg,
+          ),
         );
 
     final row = ListTile(

@@ -13,6 +13,7 @@ import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/design/desktop_content_frame.dart';
 import '../../core/design/liquid_glass.dart';
 import '../../core/design/glass_controls.dart';
 import '../../core/design/platform_capabilities.dart';
@@ -352,17 +353,19 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       extendBodyBehindAppBar: isApple,
       appBar: GlassTopBar(title: l10n.settings),
-      body: ListView(
-        controller: TourAnchorScope.maybeOf(ctx)?.scrollControllers[3],
-        children: [
-          for (final (i, section) in sections.indexed) ...[
-            // Glass sections are separate cards; Material ones need a rule.
-            if (i > 0 && !isApple && !PlatformDesign.usesExpressive)
-              const Divider(),
-            section,
+      body: DesktopContentFrame(
+        child: ListView(
+          controller: TourAnchorScope.maybeOf(ctx)?.scrollControllers[3],
+          children: [
+            for (final (i, section) in sections.indexed) ...[
+              // Glass sections are separate cards; Material ones need a rule.
+              if (i > 0 && !isApple && !PlatformDesign.usesExpressive)
+                const Divider(),
+              section,
+            ],
+            const SizedBox(height: AppSpacing.xl),
           ],
-          const SizedBox(height: AppSpacing.xl),
-        ],
+        ),
       ),
     );
   }

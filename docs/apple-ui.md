@@ -20,8 +20,10 @@ Rules for UI on the Apple path. The platform overview and detection rules are in
 
 ## macOS window and nav bar
 
-- Keep the window chrome in `macos/Runner/MainFlutterWindow.swift`: `titleVisibility = .hidden`, `titlebarAppearsTransparent = true`, `.fullSizeContentView`, `isMovableByWindowBackground = true`, `isOpaque = false` with a clear background and a corner radius on the Flutter view, and traffic-light buttons repositioned at an explicit top/left inset, updated on every resize.
+- Keep the window chrome in `macos/Runner/MainFlutterWindow.swift`: `titleVisibility = .hidden`, `titlebarAppearsTransparent = true`, `.fullSizeContentView`, `isMovableByWindowBackground = true`, `isOpaque = false` with a clear background and a **12pt** corner radius on the Flutter view (System Settings / Finder, not phone-soft 26pt), and traffic-light buttons repositioned at an explicit top/left inset, updated on every resize. Desktop cards and the prayer hero use `AppRadii.desktop` / `desktopLg` instead of the phone `lg` / `xl`.
+- On **macOS desktop**, `AdaptiveScaffold` uses a leading `DesktopSidebar` (System Settings–style source list: ~250pt wide, colored icon wells, accent selection pill with white label, top clearance of `kToolbarHeight` so items sit under the traffic-light row), not the floating bottom `GlassNavBar`. iPhone keeps the bottom bar; iPhone Duo keeps the system side-bar rail via `GlassNavBar.railSideOf`.
 - The nav bar's selection pill can be tapped or dragged between tabs on every Apple platform; `LiquidGlassTabBar` handles it.
+- List-heavy pages wrap content in `DesktopContentFrame` so wide windows stay readable; the prayer hero stays full-bleed and only the schedule list is capped.
 
 ## Sheets
 

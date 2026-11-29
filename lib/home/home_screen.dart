@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/constants/app_colors.dart';
 import '../core/design/adaptive_scaffold.dart';
 import '../core/design/platform_capabilities.dart';
 import '../core/design/liquid_glass.dart';
@@ -37,6 +38,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final index = step == null ? _idx : tourStops[step].tab;
     final l10n = AppLocalizations.of(ctx);
 
+    final dark = Theme.of(ctx).brightness == Brightness.dark;
     final destinations = [
       AdaptiveNavigationDestination(
         icon: PlatformCapabilities.isApple
@@ -46,6 +48,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ? 'clock.fill'
             : Icons.access_time_filled,
         label: l10n.prayerTimes,
+        // Teal well so it stays distinct on the emerald selection pill.
+        badgeColor: dark ? AppColors.tealDark : AppColors.teal,
       ),
       AdaptiveNavigationDestination(
         icon: PlatformCapabilities.isApple
@@ -55,6 +59,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ? 'moon.stars.fill'
             : Icons.mosque,
         label: l10n.worship,
+        badgeColor: dark ? AppColors.emeraldDark : AppColors.emerald,
       ),
       AdaptiveNavigationDestination(
         icon: PlatformCapabilities.isApple ? 'book' : Icons.menu_book_outlined,
@@ -62,6 +67,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ? 'book.fill'
             : Icons.menu_book,
         label: l10n.quran,
+        badgeColor: dark ? AppColors.goldDark : AppColors.gold,
       ),
       AdaptiveNavigationDestination(
         icon: PlatformCapabilities.isApple
@@ -71,6 +77,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ? 'gearshape.fill'
             : Icons.settings,
         label: l10n.settings,
+        badgeColor: dark
+            ? AppColors.sidebarNeutralDark
+            : AppColors.sidebarNeutral,
       ),
     ];
 

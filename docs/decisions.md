@@ -61,7 +61,9 @@ Architectural choices, one line each: date, decision, reason. Add new ones here.
 
 - 2026-11-20: GitHub release titles and notes show only the marketing version (`Bedug v1.0.1`), not `(build N)`, because a store rejection can require another upload under the same version with a higher build number.
 
-- 2026-11-06: Windows and Linux are downloaded from the GitHub releases rather than the Microsoft Store or Flathub (the site links `/releases/latest`), since the release workflow already publishes those builds; the landing page links Apple's official badge for the App Store row (iPhone, iPad and Mac share one listing).
+- 2026-11-06: Windows and Linux are downloaded from the GitHub releases rather than the Microsoft Store or Flathub (the site links `/releases/latest`), since the release workflow already publishes those builds; the landing page links Apple's official badge for the App Store row (iPhone, iPad and Mac share one listing). Superseded below for Mac store availability.
+- 2026-11-29: Bedug already has iOS and macOS both Ready for Distribution, so Apple treats it as a universal purchase: a single platform cannot be removed from the app record, and Designed for iPad on Mac is not available while a native macOS version is approved. Do not use Remove from Sale for macOS alone (that would pull iOS too). Resume desktop UI polish on macOS, Windows and Linux with a Settings-style sidebar instead of phone tab bars; keep shipping macOS updates to the Mac App Store, and Windows/Linux via GitHub releases.
+- 2026-11-29: Desktop shells use a System Settings–style `DesktopSidebar` (icon + label source list) on macOS, Windows and Linux, and `DesktopContentFrame` caps list width on wide windows, so desktop builds feel like Finder/Settings rather than a stretched phone tab bar.
 
 - 2026-11-18: While Android is in Google Play closed testing, the landing page's Play row links a CLOSED TESTING badge to the TesBareng invite instead of "coming soon", so testers can join from the site; the GitHub APK stays as a fallback.
 

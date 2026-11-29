@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/design/desktop_content_frame.dart';
 import '../../core/design/glass_controls.dart';
 import '../../core/design/liquid_glass.dart';
 import '../../core/design/platform_capabilities.dart';
@@ -32,62 +33,59 @@ class WorshipScreen extends StatelessWidget {
       extendBody: true,
       extendBodyBehindAppBar: PlatformCapabilities.isApple,
       appBar: GlassTopBar(title: l10n.worship),
-      body: Center(
-        child: ConstrainedBox(
-          // Keep the card readable on wide desktop windows.
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: ListView(
-            controller: TourAnchorScope.maybeOf(ctx)?.scrollControllers[1],
-            children: [
-              TourTarget(
-                control: TourControl.qibla,
-                child: QiblaCard(feedbackEnabled: isActive),
+      body: DesktopContentFrame(
+        maxContentWidth: 560,
+        child: ListView(
+          controller: TourAnchorScope.maybeOf(ctx)?.scrollControllers[1],
+          children: [
+            TourTarget(
+              control: TourControl.qibla,
+              child: QiblaCard(feedbackEnabled: isActive),
+            ),
+            const TourTarget(
+              control: TourControl.dzikir,
+              child: _DzikirEntry(),
+            ),
+            _WorshipEntry(
+              icon: Icons.mosque,
+              title: l10n.afterPrayerDzikir,
+              subtitle: l10n.afterPrayerDzikirSubtitle,
+              builder: (_) => const DzikirScreen.afterPrayer(),
+            ),
+            _WorshipEntry(
+              icon: Icons.menu_book_outlined,
+              title: l10n.duas,
+              subtitle: l10n.duasSubtitle,
+              builder: (_) => const DuasScreen(),
+            ),
+            _WorshipEntry(
+              icon: Icons.auto_awesome_outlined,
+              title: l10n.asmaulHusna,
+              subtitle: l10n.asmaulHusnaSubtitle,
+              builder: (_) => const AsmaulHusnaScreen(),
+            ),
+            _WorshipEntry(
+              icon: Icons.event_outlined,
+              title: l10n.hijriEvents,
+              subtitle: l10n.hijriEventsSubtitle,
+              builder: (_) => const HijriEventsScreen(),
+            ),
+            TourTarget(
+              control: TourControl.fasting,
+              child: _WorshipEntry(
+                icon: Icons.nights_stay_outlined,
+                title: l10n.fastingLog,
+                subtitle: l10n.fastingLogSubtitle,
+                builder: (_) => const FastingLogScreen(),
               ),
-              const TourTarget(
-                control: TourControl.dzikir,
-                child: _DzikirEntry(),
-              ),
-              _WorshipEntry(
-                icon: Icons.mosque,
-                title: l10n.afterPrayerDzikir,
-                subtitle: l10n.afterPrayerDzikirSubtitle,
-                builder: (_) => const DzikirScreen.afterPrayer(),
-              ),
-              _WorshipEntry(
-                icon: Icons.menu_book_outlined,
-                title: l10n.duas,
-                subtitle: l10n.duasSubtitle,
-                builder: (_) => const DuasScreen(),
-              ),
-              _WorshipEntry(
-                icon: Icons.auto_awesome_outlined,
-                title: l10n.asmaulHusna,
-                subtitle: l10n.asmaulHusnaSubtitle,
-                builder: (_) => const AsmaulHusnaScreen(),
-              ),
-              _WorshipEntry(
-                icon: Icons.event_outlined,
-                title: l10n.hijriEvents,
-                subtitle: l10n.hijriEventsSubtitle,
-                builder: (_) => const HijriEventsScreen(),
-              ),
-              TourTarget(
-                control: TourControl.fasting,
-                child: _WorshipEntry(
-                  icon: Icons.nights_stay_outlined,
-                  title: l10n.fastingLog,
-                  subtitle: l10n.fastingLogSubtitle,
-                  builder: (_) => const FastingLogScreen(),
-                ),
-              ),
-              _WorshipEntry(
-                icon: Icons.savings_outlined,
-                title: l10n.zakat,
-                subtitle: l10n.zakatSubtitle,
-                builder: (_) => const ZakatScreen(),
-              ),
-            ],
-          ),
+            ),
+            _WorshipEntry(
+              icon: Icons.savings_outlined,
+              title: l10n.zakat,
+              subtitle: l10n.zakatSubtitle,
+              builder: (_) => const ZakatScreen(),
+            ),
+          ],
         ),
       ),
     );

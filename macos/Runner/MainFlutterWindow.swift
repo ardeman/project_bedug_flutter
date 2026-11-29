@@ -38,11 +38,12 @@ class MainFlutterWindow: NSWindow, NSWindowDelegate {
     self.toolbar = toolbar
     toolbarStyle = .unified
 
-    // Allow the Flutter surface to render rounded, glass-like window edges.
+    // Match system window corners (System Settings / Finder), not soft glass
+    // phone chrome — 12pt reads closer than the previous 26pt capsule.
     isOpaque = false
     backgroundColor = .clear
     flutterViewController.view.wantsLayer = true
-    flutterViewController.view.layer?.cornerRadius = 26
+    flutterViewController.view.layer?.cornerRadius = 12
     flutterViewController.view.layer?.masksToBounds = true
   }
 

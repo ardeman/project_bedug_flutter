@@ -13,6 +13,10 @@ class AppColors {
   static const gold = Color(0xFFC99A3B);
   static const goldDark = Color(0xFFE2B65C);
 
+  /// Neutral well for Settings-style sidebar badges (gear / “General”).
+  static const sidebarNeutral = Color(0xFF8E8E93);
+  static const sidebarNeutralDark = Color(0xFF98989D);
+
   // Warm sand background and white cards in light mode; green-black
   // background and green-tinted cards in dark mode.
   static const lightBg = Color(0xFFF7F4EE);
