@@ -786,67 +786,100 @@ img {
   font-size: 15px;
 }
 
-/* Features: one screen per idea ------------------------------------- */
+/* Features: Apple-like full-bleed chapters --------------------------- */
 
 .features {
-  padding-block: 24px 40px;
+  padding-block: 24px 0;
 }
 
 .feature {
   display: grid;
-  gap: 32px;
-  align-items: center;
+  justify-items: center;
+  gap: 40px;
   position: relative;
-  padding: 48px 0;
-  border-top: 1px solid var(--line);
+  min-height: 100svh;
+  padding: 96px var(--gutter) 72px;
+  background: var(--bg);
+  text-align: center;
 }
 
-.feature + .feature {
-  margin-top: 28px;
+.feature:nth-of-type(even) {
+  background: var(--bg-alt);
 }
 
-@media (min-width: 760px) {
-  .feature {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 80px;
-    min-height: 88svh;
-    padding: 72px 0;
-  }
-
-  /* Every other screen sits on the far side. */
-  .feature:nth-of-type(even) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .feature:nth-of-type(even) .shot-stage {
-    order: 2;
-  }
+.feature-copy {
+  display: grid;
+  justify-items: center;
+  max-width: 22em;
 }
 
-.shot {
-  justify-self: center;
-  width: min(280px, 100%);
-  height: auto;
-  border-radius: 28px;
-  border: 1px solid var(--line);
-  background: #f7f4ee;
-  box-shadow: 0 24px 48px -24px rgba(22, 32, 27, 0.3);
+.feature-eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.feature-text {
-  max-width: 30em;
+:lang(ar) .feature-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .feature h2 {
-  font-size: clamp(30px, 4vw, 52px);
+  margin: 0;
+  max-width: 14em;
+  font-size: clamp(36px, 6vw, 72px);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
-.feature p {
-  margin-top: 16px;
+.feature-copy > p:not(.feature-eyebrow) {
+  margin: 18px 0 0;
+  max-width: 34em;
   color: var(--muted);
-  font-size: 18px;
+  font-size: clamp(16px, 1.6vw, 21px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.shot-stage {
+  display: grid;
+  place-items: center;
+  width: min(420px, 100%);
+  padding: 24px 16px 8px;
+  background: transparent;
+}
+
+.shot {
+  width: min(360px, 100%);
+  height: auto;
+  border-radius: 36px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 40px 80px -36px rgba(22, 32, 27, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  .shot {
+    box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.7);
+  }
+}
+
+@media (max-width: 759px) {
+  .feature {
+    min-height: 0;
+    gap: 28px;
+    padding-block: 72px 56px;
+  }
+
+  .shot {
+    width: min(280px, 100%);
+    border-radius: 28px;
+  }
 }
 
 /* Also in Bedug: plain facts ---------------------------------------- */
@@ -1287,11 +1320,14 @@ img {
 
 .features-intro {
   max-width: 780px;
-  padding-block: 24px 40px;
+  margin-inline: auto;
+  padding-block: 24px 32px;
+  text-align: center;
 }
 
 .features-intro h2 {
-  max-width: 20em;
+  max-width: 18em;
+  margin-inline: auto;
   font-size: clamp(30px, 4vw, 46px);
   text-wrap: balance;
 }
@@ -1302,20 +1338,24 @@ img {
   top: 80px;
   z-index: 5;
   display: flex;
-  gap: 8px;
+  gap: 4px;
   width: fit-content;
   max-width: 100%;
-  margin: 0 auto 32px;
-  padding: 8px;
+  margin: 0 auto 40px;
+  padding: 6px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  backdrop-filter: saturate(1.6) blur(16px);
-  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(18px);
+  -webkit-backdrop-filter: saturate(1.4) blur(18px);
   box-shadow: var(--shadow);
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+
+.feature-links::-webkit-scrollbar {
+  display: none;
 }
 
 /* Anchor destinations must also clear the floating feature links. */
@@ -1330,39 +1370,16 @@ img {
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid var(--line);
+  min-height: 40px;
+  padding: 6px 14px;
   border-radius: 999px;
   color: var(--muted);
   font-size: 13px;
+  font-weight: 600;
   text-decoration: none;
 }
 
-.shot-stage {
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  padding: 28px 20px;
-  border-radius: 140px 140px 24px 24px;
-  background: radial-gradient(ellipse at 50% 30%, var(--tint), var(--bg-alt));
-}
-
-.feature:nth-of-type(even) .shot-stage {
-  background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--gold) 15%, transparent), var(--bg-alt));
-}
-
-.feature-number {
-  display: block;
-  margin-bottom: 20px;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.hero h1,
-.feature h2 {
+.hero h1 {
   text-wrap: balance;
 }
 
@@ -1422,23 +1439,6 @@ img {
 @media (max-width: 759px) {
   .hero-stage {
     width: min(390px, 100%);
-    justify-self: center;
-  }
-
-  .feature {
-    padding: 40px 0;
-  }
-
-  .feature-text {
-    order: -1;
-  }
-
-  .feature-number {
-    margin-bottom: 12px;
-  }
-
-  .shot-stage {
-    width: min(300px, 100%);
     justify-self: center;
   }
 
@@ -1513,36 +1513,9 @@ img {
   box-shadow: 0 48px 80px -24px rgba(0, 0, 0, 0.65);
 }
 
-.feature-number {
-  width: fit-content;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--gold);
-  font-size: 18px;
-}
-
-.shot-stage {
-  position: relative;
-  isolation: isolate;
-  padding-block: 48px;
-  border-radius: 220px 220px 36px 36px;
-}
-
-.shot-stage::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 20px;
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.feature:nth-of-type(even) .shot-stage { border-radius: 36px 36px 220px 220px; }
-
 @media (min-width: 900px) {
   .hero-inner { grid-template-columns: minmax(0, 1fr) 390px; }
-  .features-intro { padding-block: 88px 48px; }
-  .feature-text { position: sticky; top: 160px; align-self: center; }
+  .features-intro { padding-block: 88px 40px; }
 }
 
 @media (max-width: 759px) {
@@ -1563,7 +1536,7 @@ img {
     }
     .feature { view-timeline-name: --chapter; }
     .shot {
-      animation: chapter-depth linear both;
+      animation: chapter-rise linear both;
       animation-timeline: --chapter;
       animation-range: entry 0% exit 100%;
     }
@@ -1573,10 +1546,10 @@ img {
 @keyframes atmosphere-shift {
   to { transform: translateY(18%) scale(1.12); opacity: 0.35; }
 }
-@keyframes chapter-depth {
-  from { transform: translateY(32px) rotate(-3deg); }
-  50% { transform: translateY(0) rotate(0); }
-  to { transform: translateY(-32px) rotate(3deg); }
+@keyframes chapter-rise {
+  from { transform: translateY(48px) scale(0.94); opacity: 0.7; }
+  45% { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-28px) scale(1.02); opacity: 1; }
 }
 
 /* The home page opens on a single screen. The fixed header enters on scroll. */

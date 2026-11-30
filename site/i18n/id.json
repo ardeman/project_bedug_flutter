@@ -67,27 +67,31 @@
     "showcase": [
       {
         "screen": "quran",
+        "label": "Al-Qur'an",
         "alt": "Pembaca Al-Qur'an menampilkan halaman pertama Al-Baqarah",
-        "title": "Al-Qur'an, tersusun seperti mushaf",
-        "body": "Mode halaman mengikuti 604 halaman mushaf Madinah, dan halamannya terbalik seperti kertas di bawah jarimu. Atau baca ayat demi ayat dengan terjemahan, tandai tempat berhenti, dan biarkan perencana khatam membagi sisanya menjadi porsi harian per juz."
+        "title": "Tersusun seperti mushaf.",
+        "body": "Balik 604 halaman mushaf Madinah seperti kertas, atau baca ayat demi ayat dengan terjemahan, penanda, dan rencana khatam per juz."
       },
       {
         "screen": "dzikir",
+        "label": "Dzikir",
         "alt": "Kartu dzikir pagi berisi Ayat Kursi, transliterasinya, dan hitungan satu",
-        "title": "Dzikir dengan hitungan di kartunya",
-        "body": "Dzikir pagi dan petang dari Hisnul Muslim, Al-Ma'tsurat, atau Ratib Siribee, lengkap dengan teks Arab, transliterasi, dan terjemahan. Ketuk kartu untuk setiap bacaan, dan tekan lama untuk mengulang dari awal."
+        "title": "Hitungannya ada di kartu.",
+        "body": "Kumpulan pagi dan petang dengan Arab, transliterasi, dan terjemahan — ketuk untuk menghitung, tekan lama untuk mulai lagi."
       },
       {
         "screen": "qibla",
+        "label": "Kiblat",
         "alt": "Kompas kiblat di Jakarta, mengarah 295 derajat, 7.920 km dari Ka'bah",
-        "title": "Kiblat, dengan atau tanpa kompas",
-        "body": "Di ponsel, putar sampai Ka'bah berada di puncak lingkaran. Komputer tidak punya kompas, jadi Bedug menampilkan arah, jarak ke Makkah, dan letak kiblat dari matahari."
+        "title": "Temukan dengan atau tanpa kompas.",
+        "body": "Di ponsel, putar sampai Ka'bah di puncak dial. Di komputer, dapatkan arah, jarak, dan letaknya dari matahari."
       },
       {
         "screen": "fasting",
+        "label": "Puasa",
         "alt": "Catatan puasa Ramadan dengan 8 dari 29 hari berpuasa dan 2 puasa yang perlu diganti",
-        "title": "Catatan puasa yang menghitung utang qada",
-        "body": "Tandai tiap hari Ramadan sebagai puasa, batal, atau berhalangan. Hari yang belum diganti terbawa dari tahun ke tahun sampai kamu menggantinya. Ditambah alarm sahur, hitung mundur imsak dan berbuka, serta pengingat malam sebelum puasa Senin-Kamis, ayyamul bidh, Arafah, dan Asyura."
+        "title": "Ramadan, dengan qada yang terbawa.",
+        "body": "Tandai tiap hari, simpan utang dari tahun ke tahun, dan dapatkan pengingat sahur, imsak, berbuka, serta puasa sunah di sekitarnya."
       }
     ],
     "more_title": "Juga di Bedug",

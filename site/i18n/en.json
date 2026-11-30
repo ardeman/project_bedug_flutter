@@ -67,27 +67,31 @@
     "showcase": [
       {
         "screen": "quran",
+        "label": "Quran",
         "alt": "The Quran reader showing the first page of Al-Baqara",
-        "title": "The Quran, laid out like the mushaf",
-        "body": "Page mode follows the 604 pages of the Madinah mushaf, and a page turns like paper under your finger. Or read ayah by ayah with a translation, bookmark where you stop, and let the khatam planner split what's left into daily portions by juz."
+        "title": "Laid out like the mushaf.",
+        "body": "Turn the 604 Madinah pages like paper, or read ayah by ayah with a translation, bookmarks and a khatam plan by juz."
       },
       {
         "screen": "dzikir",
+        "label": "Dzikir",
         "alt": "A morning dzikir card with Ayat al-Kursi, its transliteration and a count of one",
-        "title": "Dzikir with the count on the card",
-        "body": "Morning and evening dzikir from Hisnul Muslim, Al-Ma'thurat or Ratib Siribee, with the Arabic, a transliteration and a translation. Tap the card for each recitation, and long-press to start again."
+        "title": "The count lives on the card.",
+        "body": "Morning and evening collections with Arabic, transliteration and translation — tap to count, long-press to begin again."
       },
       {
         "screen": "qibla",
+        "label": "Qibla",
         "alt": "The Qibla compass in Jakarta, pointing 295 degrees, 7,920 km from the Kaaba",
-        "title": "The Qibla, with or without a compass",
-        "body": "On a phone, turn until the Kaaba sits at the top of the dial. A computer has no compass, so Bedug gives the bearing, the distance to Makkah and where the Qibla lies from the sun."
+        "title": "Find it with or without a compass.",
+        "body": "On a phone, turn until the Kaaba crowns the dial. On a computer, get the bearing, distance and where it sits from the sun."
       },
       {
         "screen": "fasting",
+        "label": "Fasting",
         "alt": "The Ramadan fasting log with 8 of 29 days fasted and 2 fasts to make up",
-        "title": "A fasting log that keeps count of qada",
-        "body": "Mark each day of Ramadan as fasted, missed or excused. The days you owe carry over from year to year until you make them up. Around it: a sahur alarm, countdowns to imsak and iftar, and reminders the evening before Monday and Thursday fasts, the White Days, Arafah and Ashura."
+        "title": "Ramadan, with qada that carries over.",
+        "body": "Mark each day, keep the days you owe across years, and get sahur, imsak, iftar and sunnah-fast reminders around it."
       }
     ],
     "more_title": "Also in Bedug",

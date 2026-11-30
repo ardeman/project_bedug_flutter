@@ -330,11 +330,11 @@ class Site:
                 alt_attr=attr(f['alt']),
                 width=SHOT_SIZE[0],
                 height=SHOT_SIZE[1],
-                number=i + 1,
+                label=f['label'],
                 title=f['title'],
                 body=f['body'],
             )
-            for i, f in enumerate(s["features"]["showcase"])
+            for f in s["features"]["showcase"]
         )
 
     def home(self, loc):
@@ -344,7 +344,7 @@ class Site:
             for f in s["features"]["more"]
         )
         feature_links = "".join(
-            f'<a href="#feature-{f["screen"]}">{f["title"]}</a>'
+            f'<a href="#feature-{f["screen"]}">{f["label"]}</a>'
             for f in s["features"]["showcase"]
         )
         stores = "".join(self.store_row(loc, st) for st in self.config["stores"])
