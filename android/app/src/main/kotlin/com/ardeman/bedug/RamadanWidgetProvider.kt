@@ -88,11 +88,16 @@ class RamadanWidgetProvider : HomeWidgetProvider() {
             Configuration.UI_MODE_NIGHT_YES)
         val prefix = if (dark) "dark" else "light"
         // Colors are supplied by AppColors in Flutter, including dark variants.
-        if (data.has(prefix + "Background")) {
-            val text = data.getLong(prefix + "Text").toInt()
-            val accent = data.getLong(prefix + "Accent").toInt()
-            views.setInt(R.id.widget_background, "setColorFilter",
-                data.getLong(prefix + "Background").toInt())
+        val transparent = data.optBoolean("transparent", false)
+        views.setViewVisibility(R.id.widget_background,
+            if (transparent) View.GONE else View.VISIBLE)
+        if (data.has(prefix + "Background") || data.has(prefix + "Text")) {
+            val text = data.optLong(prefix + "Text").toInt()
+            val accent = data.optLong(prefix + "Accent").toInt()
+            if (data.has(prefix + "Background") && !transparent) {
+                views.setInt(R.id.widget_background, "setColorFilter",
+                    data.getLong(prefix + "Background").toInt())
+            }
             for (id in intArrayOf(R.id.widget_title, R.id.widget_countdown,
                     R.id.widget_detail, R.id.widget_message)) {
                 views.setTextColor(id, text)

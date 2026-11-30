@@ -105,12 +105,17 @@ class PrayerWidgetProvider : HomeWidgetProvider() {
         val text = data.optLong(prefix + "Text").toInt()
         val accent = data.optLong(prefix + "Accent").toInt()
         val colored = data.has(prefix + "Background")
+        val transparent = data.optBoolean("transparent", false)
         val timeFormat = DateFormat.getTimeInstance(DateFormat.SHORT, locale)
         views.setInt(R.id.widget_root, "setLayoutDirection",
             if (locale.language == "ar") View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR)
         // Colors are supplied by AppColors in Flutter, including dark variants.
-        if (colored) {
+        views.setViewVisibility(R.id.widget_background,
+            if (transparent) View.GONE else View.VISIBLE)
+        if (colored && !transparent) {
             views.setInt(R.id.widget_background, "setColorFilter", data.getLong(prefix + "Background").toInt())
+        }
+        if (colored || data.has(prefix + "Text")) {
             for (id in intArrayOf(R.id.widget_title, R.id.widget_prayer,
                     R.id.widget_countdown, R.id.widget_location, R.id.widget_time)) {
                 views.setTextColor(id, text)
@@ -174,7 +179,7 @@ class PrayerWidgetProvider : HomeWidgetProvider() {
                     row.setImageViewBitmap(R.id.row_icon, prayerIcon(prayer.optString("key"), text))
                     row.setTextViewText(R.id.row_name, prayer.getString("name"))
                     row.setTextViewText(R.id.row_time, timeFormat.format(Date(prayer.getLong("time"))))
-                    if (colored) {
+                    if (colored || data.has(prefix + "Text")) {
                         val ink = text
                         row.setTextColor(R.id.row_name, ink)
                         row.setTextColor(R.id.row_time, ink)

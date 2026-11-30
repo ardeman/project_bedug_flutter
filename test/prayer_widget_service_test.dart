@@ -84,6 +84,11 @@ void main() {
       expect(service.updates.last['showCurrent'], isTrue);
       expect(service.updates.last['showAnalog'], isFalse);
       expect(service.updates.last['showSchedule'], isFalse);
+      expect(service.updates.last['transparent'], isFalse);
+      await container
+          .read(widgetAppearanceProvider.notifier)
+          .setTransparent(true);
+      expect(service.updates.last['transparent'], isTrue);
       notifier.replace(
         PrayerState(times: times, locationLabel: 'Jakarta', loading: true),
       );

@@ -785,6 +785,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Show the four prayers after the featured next prayer on medium and large iPhone widgets and wide Android widgets.';
 
   @override
+  String get widgetTransparent => 'Transparent background';
+
+  @override
+  String get widgetTransparentDescription =>
+      'Let the home screen wallpaper show through the prayer and Ramadan widgets.';
+
+  @override
   String get widgetAppearanceHelp =>
       'Applies to home screen widgets on iPhone and Android. Choose or resize the widget on your home screen.';
 

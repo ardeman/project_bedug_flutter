@@ -1118,6 +1118,15 @@ class WidgetAppearanceScreen extends ConsumerWidget {
                   onChanged: notifier.setShowSchedule,
                 ),
               ),
+              PlatformListTile(
+                title: Text(l10n.widgetTransparent),
+                subtitle: Text(l10n.widgetTransparentDescription),
+                trailing: _AdaptiveSwitch(
+                  key: const ValueKey('widget_transparent_switch'),
+                  value: appearance.transparent,
+                  onChanged: notifier.setTransparent,
+                ),
+              ),
             ],
           ),
           Padding(
@@ -1246,7 +1255,11 @@ class _AppleWidgetCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final dark = Theme.of(context).brightness == Brightness.dark;
     // Match the palette sent to WidgetKit, rather than the app's glass tint.
-    final background = dark ? AppColors.darkBg : AppColors.lightBg;
+    final background = appearance.transparent
+        ? Colors.transparent
+        : dark
+        ? AppColors.darkBg
+        : AppColors.lightBg;
     final ink = dark ? AppColors.darkText : AppColors.lightText;
     final accent = dark ? AppColors.emeraldDark : AppColors.emerald;
     final small = size == 0;
@@ -1481,18 +1494,22 @@ class _AppleWidgetCard extends StatelessWidget {
         child: SizedBox.fromSize(
           size: canvas,
           child: MediaQuery.withNoTextScaling(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: background,
-                borderRadius: BorderRadius.circular(AppRadii.lg),
-                // The native widget palette can match the page background.
-                border: Border.all(
-                  color: Theme.of(context).colorScheme.outlineVariant,
+            child: _WidgetPreviewShell(
+              transparent: appearance.transparent,
+              dark: dark,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: background,
+                  borderRadius: BorderRadius.circular(AppRadii.lg),
+                  // The native widget palette can match the page background.
+                  border: Border.all(
+                    color: Theme.of(context).colorScheme.outlineVariant,
+                  ),
                 ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: content,
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: content,
+                ),
               ),
             ),
           ),
@@ -1532,7 +1549,11 @@ class _AndroidWidgetCard extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     // The native widget uses the brand palette Flutter sends it, not the
     // dynamic Material colors, so the preview does too.
-    final background = dark ? AppColors.darkBg : AppColors.lightBg;
+    final background = appearance.transparent
+        ? Colors.transparent
+        : dark
+        ? AppColors.darkBg
+        : AppColors.lightBg;
     final ink = dark ? AppColors.darkText : AppColors.lightText;
     final accent = dark ? AppColors.emeraldDark : AppColors.emerald;
     final countdown = l10n.widgetPreviewCountdown;
@@ -1649,19 +1670,60 @@ class _AndroidWidgetCard extends StatelessWidget {
         ],
       ];
     }
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(AppRadii.lg),
-        border: Border.all(color: ink.withValues(alpha: 0.08)),
-      ),
-      child: Padding(
-        padding: EdgeInsets.all(_paddings[size]),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: children,
+    return _WidgetPreviewShell(
+      transparent: appearance.transparent,
+      dark: dark,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: background,
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+          border: Border.all(color: ink.withValues(alpha: 0.08)),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(_paddings[size]),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: children,
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Soft stand-in for a home-screen wallpaper so transparent previews read as
+/// see-through instead of empty.
+class _WidgetPreviewShell extends StatelessWidget {
+  final bool transparent;
+  final bool dark;
+  final Widget child;
+
+  const _WidgetPreviewShell({
+    required this.transparent,
+    required this.dark,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (!transparent) return child;
+    final base = dark ? AppColors.darkBg : AppColors.lightBg;
+    final accent = dark ? AppColors.emeraldDark : AppColors.emerald;
+    final gold = dark ? AppColors.goldDark : AppColors.gold;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.alphaBlend(accent.withValues(alpha: 0.35), base),
+            base,
+            Color.alphaBlend(gold.withValues(alpha: 0.22), base),
+          ],
+        ),
+      ),
+      child: child,
     );
   }
 }

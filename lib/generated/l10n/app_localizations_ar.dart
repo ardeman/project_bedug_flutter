@@ -782,6 +782,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'اعرض الصلوات الأربع التي تلي الصلاة التالية البارزة على أدوات iPhone المتوسطة والكبيرة وأدوات Android العريضة.';
 
   @override
+  String get widgetTransparent => 'خلفية شفافة';
+
+  @override
+  String get widgetTransparentDescription =>
+      'أظهِر خلفية الشاشة الرئيسية من خلال أداتي الصلاة ورمضان.';
+
+  @override
   String get widgetAppearanceHelp =>
       'ينطبق على أدوات الشاشة الرئيسية في iPhone وAndroid. اختر الأداة أو غيّر حجمها من الشاشة الرئيسية.';
 

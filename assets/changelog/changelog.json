@@ -11,6 +11,19 @@
             "android"
           ],
           "text": {
+            "en": "Home screen prayer and Ramadan widgets can use a transparent background so the wallpaper shows through.",
+            "id": "Widget salat dan Ramadan di layar utama bisa memakai latar transparan agar wallpaper tetap terlihat.",
+            "ms": "Widget solat dan Ramadan pada skrin utama boleh menggunakan latar telus supaya kertas dinding tetap kelihatan.",
+            "ar": "يمكن لأداتي الصلاة ورمضان على الشاشة الرئيسية استخدام خلفية شفافة لتظهر خلفية الشاشة من خلالها."
+          }
+        },
+        {
+          "type": "new",
+          "platforms": [
+            "ios",
+            "android"
+          ],
+          "text": {
             "en": "CarPlay and Android Auto show the next prayer, a countdown, today's times, and Ramadan imsak/iftar when relevant (prototype; store car listing needs category approval).",
             "id": "CarPlay dan Android Auto menampilkan salat berikutnya, hitung mundur, jadwal hari ini, dan imsak/iftar Ramadan bila relevan (prototipe; daftar di mobil di toko masih menunggu persetujuan kategori).",
             "ms": "CarPlay dan Android Auto memaparkan solat seterusnya, kira detik, waktu hari ini, dan imsak/iftar Ramadan bila berkaitan (prototaip; penyenaraian kereta di kedai masih menunggu kelulusan kategori).",

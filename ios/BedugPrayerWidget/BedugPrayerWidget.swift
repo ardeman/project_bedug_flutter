@@ -138,6 +138,8 @@ struct PrayerWidgetData: Decodable {
     let showAnalog: Bool?
     let showSchedule: Bool?
     let showCurrent: Bool?
+    /// Missing in data written before the transparent option existed.
+    let transparent: Bool?
     /// Missing in data written before Ramadan mode.
     let ramadan: RamadanWidgetData?
     let location: String
@@ -406,7 +408,9 @@ struct PrayerWidgetView: View {
         .foregroundStyle(renderingMode == .fullColor
             ? color(dark ? entry.data?.darkText : entry.data?.lightText) : .primary)
         .containerBackground(for: .widget) {
-            if let data = entry.data {
+            if entry.data?.transparent == true {
+                Color.clear
+            } else if let data = entry.data {
                 color(dark ? data.darkBackground : data.lightBackground)
             } else {
                 Color(uiColor: .systemBackground)

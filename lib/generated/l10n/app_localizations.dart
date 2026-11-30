@@ -1500,6 +1500,18 @@ abstract class AppLocalizations {
   /// **'Tampilkan empat salat setelah salat berikutnya yang ditonjolkan pada widget iPhone sedang dan besar serta widget Android lebar.'**
   String get widgetScheduleDescription;
 
+  /// No description provided for @widgetTransparent.
+  ///
+  /// In id, this message translates to:
+  /// **'Latar transparan'**
+  String get widgetTransparent;
+
+  /// No description provided for @widgetTransparentDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Biarkan wallpaper layar utama terlihat di balik widget salat dan Ramadan.'**
+  String get widgetTransparentDescription;
+
   /// No description provided for @widgetAppearanceHelp.
   ///
   /// In id, this message translates to:

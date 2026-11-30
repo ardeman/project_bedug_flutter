@@ -19,6 +19,7 @@ void main() {
       expect(container.read(widgetAppearanceProvider).showAnalog, isTrue);
       expect(container.read(widgetAppearanceProvider).showSchedule, isTrue);
       expect(container.read(widgetAppearanceProvider).showCurrent, isFalse);
+      expect(container.read(widgetAppearanceProvider).transparent, isFalse);
       await container
           .read(widgetAppearanceProvider.notifier)
           .setShowCurrent(true);
@@ -30,6 +31,9 @@ void main() {
           .setShowSchedule(false);
       await container
           .read(widgetAppearanceProvider.notifier)
+          .setTransparent(true);
+      await container
+          .read(widgetAppearanceProvider.notifier)
           .setShowAnalog(true);
       container.dispose();
       final reopened = create();
@@ -37,6 +41,7 @@ void main() {
       expect(reopened.read(widgetAppearanceProvider).showAnalog, isTrue);
       expect(reopened.read(widgetAppearanceProvider).showCurrent, isTrue);
       expect(reopened.read(widgetAppearanceProvider).showSchedule, isFalse);
+      expect(reopened.read(widgetAppearanceProvider).transparent, isTrue);
     },
   );
 }

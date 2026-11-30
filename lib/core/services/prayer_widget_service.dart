@@ -94,6 +94,7 @@ Map<String, Object> buildPrayerWidgetData({
     'showAnalog': appearance.showAnalog,
     'showSchedule': appearance.showSchedule,
     'showCurrent': appearance.showCurrent,
+    'transparent': appearance.transparent,
     'ramadan': buildRamadanWidgetData(
       times: times,
       l10n: l10n,

@@ -187,7 +187,9 @@ struct RamadanWidgetView: View {
         .foregroundStyle(renderingMode == .fullColor
             ? color(dark ? entry.data?.darkText : entry.data?.lightText) : .primary)
         .containerBackground(for: .widget) {
-            if let data = entry.data {
+            if entry.data?.transparent == true {
+                Color.clear
+            } else if let data = entry.data {
                 color(dark ? data.darkBackground : data.lightBackground)
             } else {
                 Color(uiColor: .systemBackground)

@@ -275,6 +275,9 @@ void main() {
       expect(container.read(widgetAppearanceProvider).showSchedule, isFalse);
       expect(find.text('Asr'), findsNothing);
       expect(find.text('01:30:00'), findsNWidgets(3));
+      await tester.tap(find.byKey(const ValueKey('widget_transparent_switch')));
+      await tester.pumpAndSettle();
+      expect(container.read(widgetAppearanceProvider).transparent, isTrue);
       // Re-enable the dial while keeping the schedule hidden, then inspect the
       // large preview at the bottom of the page for layout overflow.
       await tester.tap(find.byKey(const ValueKey('widget_analog_switch')));
@@ -283,6 +286,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(container.read(widgetAppearanceProvider).showAnalog, isTrue);
       expect(container.read(widgetAppearanceProvider).showSchedule, isFalse);
+      expect(container.read(widgetAppearanceProvider).transparent, isTrue);
       expect(tester.takeException(), isNull);
       expect(tester.takeException(), isNull);
     },

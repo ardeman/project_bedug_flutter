@@ -773,6 +773,13 @@ class AppLocalizationsMs extends AppLocalizations {
       'Paparkan empat solat selepas solat seterusnya yang ditonjolkan pada widget iPhone sederhana dan besar serta widget Android lebar.';
 
   @override
+  String get widgetTransparent => 'Latar telus';
+
+  @override
+  String get widgetTransparentDescription =>
+      'Benarkan kertas dinding skrin utama kelihatan di sebalik widget solat dan Ramadan.';
+
+  @override
   String get widgetAppearanceHelp =>
       'Digunakan untuk widget skrin utama iPhone dan Android. Pilih atau ubah saiz widget pada skrin utama.';
 

@@ -257,6 +257,8 @@
   "widgetAnalogDescription": "Show a circular timer alongside the digital countdown.",
   "widgetSchedule": "Upcoming prayer times",
   "widgetScheduleDescription": "Show the four prayers after the featured next prayer on medium and large iPhone widgets and wide Android widgets.",
+  "widgetTransparent": "Transparent background",
+  "widgetTransparentDescription": "Let the home screen wallpaper show through the prayer and Ramadan widgets.",
   "widgetAppearanceHelp": "Applies to home screen widgets on iPhone and Android. Choose or resize the widget on your home screen.",
   "widgetPreview": "Preview",
   "widgetPreviewHelp": "Sample times illustrate the layout. Native widgets may look slightly different. Changes are saved automatically.",

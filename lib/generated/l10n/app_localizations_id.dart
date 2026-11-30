@@ -774,6 +774,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Tampilkan empat salat setelah salat berikutnya yang ditonjolkan pada widget iPhone sedang dan besar serta widget Android lebar.';
 
   @override
+  String get widgetTransparent => 'Latar transparan';
+
+  @override
+  String get widgetTransparentDescription =>
+      'Biarkan wallpaper layar utama terlihat di balik widget salat dan Ramadan.';
+
+  @override
   String get widgetAppearanceHelp =>
       'Berlaku untuk widget layar utama iPhone dan Android. Pilih atau ubah ukuran widget di layar utama.';
 
