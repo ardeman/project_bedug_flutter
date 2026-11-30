@@ -1,4 +1,5 @@
 <id>
+• Widget utama transparan.
 • Jadwal salat Android Auto (prototipe).
 • Cek pembaruan saat dibuka.
 • Panduan yang menjelaskan setiap kontrol.
@@ -13,6 +14,7 @@
 • Hitung mundur stabil setelah ganti zona.
 </id>
 <en-US>
+• Transparent home widgets.
 • Android Auto prayer times (prototype).
 • Checks for updates on launch.
 • A tour explains each control.
@@ -27,6 +29,7 @@
 • Countdown stable after time zone changes.
 </en-US>
 <ms-MY>
+• Widget utama telus.
 • Waktu solat Android Auto (prototaip).
 • Semak kemas kini bila dibuka.
 • Panduan yang menerangkan setiap kawalan.
@@ -41,6 +44,7 @@
 • Kiraan detik stabil selepas tukar zon.
 </ms-MY>
 <ar>
+• أدوات رئيسية شفافة.
 • أوقات الصلاة على Android Auto (تجريبي).
 • يتحقق من التحديثات عند الفتح.
 • جولة تشرح كل عنصر تحكم.

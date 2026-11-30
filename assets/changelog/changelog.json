@@ -15,6 +15,12 @@
             "id": "Widget salat dan Ramadan di layar utama bisa memakai latar transparan agar wallpaper tetap terlihat.",
             "ms": "Widget solat dan Ramadan pada skrin utama boleh menggunakan latar telus supaya kertas dinding tetap kelihatan.",
             "ar": "يمكن لأداتي الصلاة ورمضان على الشاشة الرئيسية استخدام خلفية شفافة لتظهر خلفية الشاشة من خلالها."
+          },
+          "store": {
+            "en": "Transparent home widgets.",
+            "id": "Widget utama transparan.",
+            "ms": "Widget utama telus.",
+            "ar": "أدوات رئيسية شفافة."
           }
         },
         {
