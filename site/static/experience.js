@@ -1,7 +1,21 @@
 // Progressive enhancement: content is visible before scripts run and when
-// observers or animation APIs are unavailable. Scroll only toggles header state.
+// observers or animation APIs are unavailable. Scroll only toggles header state
+// and, when needed, drives chapter scrub variables as a CSS timeline fallback.
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const desktop = window.matchMedia("(min-width: 900px)");
 const animations = new Set();
+const chapterVars = [
+  "--chapter-progress",
+  "--chapter-copy-opacity",
+  "--chapter-copy-y",
+  "--chapter-shot-opacity",
+  "--chapter-shot-y",
+  "--chapter-shot-scale",
+];
+
+function supportsViewTimeline() {
+  return typeof CSS !== "undefined" && CSS.supports && CSS.supports("animation-timeline", "view()");
+}
 
 function reveal(element, delay = 0) {
   if (motion.matches || !element.animate) return;
@@ -14,6 +28,58 @@ function reveal(element, delay = 0) {
   );
   animations.add(animation);
   animation.finished.catch(() => {}).finally(() => animations.delete(animation));
+}
+
+function clearChapterScrub(features, chapters) {
+  if (features) features.classList.remove("js-chapter-scrub");
+  for (const chapter of chapters) {
+    for (const name of chapterVars) chapter.style.removeProperty(name);
+  }
+}
+
+function chapterProgress(chapter) {
+  const rect = chapter.getBoundingClientRect();
+  const travel = Math.max(rect.height - window.innerHeight, 1);
+  return Math.min(1, Math.max(0, -rect.top / travel));
+}
+
+function applyChapterScrub(chapter, progress) {
+  const peak = 1 - Math.min(1, Math.abs(progress - 0.5) * 2.4);
+  chapter.style.setProperty("--chapter-progress", progress.toFixed(4));
+  chapter.style.setProperty("--chapter-copy-opacity", (0.2 + peak * 0.8).toFixed(4));
+  chapter.style.setProperty("--chapter-copy-y", `${((0.5 - progress) * 40).toFixed(2)}px`);
+  chapter.style.setProperty("--chapter-shot-opacity", (0.4 + peak * 0.6).toFixed(4));
+  chapter.style.setProperty("--chapter-shot-y", `${((0.5 - progress) * -32).toFixed(2)}px`);
+  chapter.style.setProperty("--chapter-shot-scale", (0.9 + peak * 0.12).toFixed(4));
+}
+
+function setupChapterScrub() {
+  const features = document.querySelector(".features");
+  const chapters = [...document.querySelectorAll(".feature")];
+  if (!features || chapters.length === 0) return null;
+
+  let frame = 0;
+  function update() {
+    frame = 0;
+    if (motion.matches || !desktop.matches || supportsViewTimeline()) {
+      clearChapterScrub(features, chapters);
+      return;
+    }
+    features.classList.add("js-chapter-scrub");
+    for (const chapter of chapters) applyChapterScrub(chapter, chapterProgress(chapter));
+  }
+
+  function schedule() {
+    if (frame) return;
+    frame = requestAnimationFrame(update);
+  }
+
+  update();
+  motion.addEventListener("change", schedule);
+  desktop.addEventListener("change", schedule);
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  return { update: schedule, clear() { clearChapterScrub(features, chapters); } };
 }
 
 motion.addEventListener("change", () => {
@@ -30,6 +96,8 @@ if (!window.location.hash && window.scrollY < 80) {
   });
 }
 
+setupChapterScrub();
+
 if ("IntersectionObserver" in window) {
   const reveals = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -38,7 +106,11 @@ if ("IntersectionObserver" in window) {
       reveals.unobserve(entry.target);
     }
   }, { threshold: 0.08 });
-  document.querySelectorAll(".features-intro, .feature, .facts > div, .pledge-inner, .stores > li, .plan > div")
+  // Sticky desktop chapters scrub via CSS or the JS fallback above; stacked
+  // mobile chapters and the sections after the dark stage still fade in once.
+  const revealTargets = [".features-intro", ".facts > div", ".pledge-inner", ".stores > li", ".plan > div"];
+  if (!desktop.matches) revealTargets.push(".feature-stage");
+  document.querySelectorAll(revealTargets.join(", "))
     .forEach((element) => reveals.observe(element));
 
   function trackSections(selector, followTab = false) {

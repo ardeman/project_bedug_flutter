@@ -154,6 +154,18 @@ class LandingPageTest(unittest.TestCase):
                     for feature in self.site.strings[locale]['features']['showcase']
                 ])
 
+    def test_feature_chapters_use_sticky_stage_markup(self):
+        for locale in self.site.locales:
+            with self.subTest(locale=locale):
+                source = self.site.home(locale)
+                self.assertIn('class="features-chapters"', source)
+                for feature in self.site.strings[locale]['features']['showcase']:
+                    chapter = source.split(f'id="feature-{feature["screen"]}"', 1)[1]
+                    stage = chapter.split('<div class="feature-stage">', 1)[1].split('</article>', 1)[0]
+                    self.assertIn('class="feature-copy"', stage)
+                    self.assertIn('class="shot-stage"', stage)
+                    self.assertIn(f'/assets/screens/{feature["screen"]}', stage)
+
     def test_language_selector_is_in_footer_on_every_page(self):
         for locale in self.site.locales:
             for render in (self.site.home, self.site.privacy, self.site.terms, self.site.changelog):

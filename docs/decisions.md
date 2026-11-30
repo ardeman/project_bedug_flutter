@@ -78,3 +78,5 @@ Architectural choices, one line each: date, decision, reason. Add new ones here.
 - 2026-11-06: The landing page counts home-page visits by source (`utm_source`, else the referrer) and country in the Worker with Workers Analytics Engine, storing no IP or identifier, so visits from Instagram and other links can be measured without cookies, client scripts or a third-party analytics service.
 
 - 2026-11-16: Direct builds redeem Bedug infaq codes through Dahlunas (`cryptography` for Ed25519, `POST /activations` with a random install ID), because Windows and Linux have no store billing and codes must stay on one device at a time.
+
+- 2026-12-01: The landing page's feature chapters are sticky cinematic scroll stages on a continuous dark canvas (CSS view timelines, with an `experience.js` progress fallback), so the home page feels immersive like product storytelling pages without adding animation libraries or breaking progressive enhancement.

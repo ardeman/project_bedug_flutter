@@ -5,14 +5,36 @@ import test from 'node:test';
 
 const source = readFileSync(new URL('../site/static/experience.js', import.meta.url), 'utf8');
 
-function setup({ reduced = false, observers = true, hash = '', scrollY = 0, home = true } = {}) {
+function setup({
+  reduced = false,
+  desktop = false,
+  viewTimeline = false,
+  observers = true,
+  hash = '',
+  scrollY = 0,
+  home = true,
+  chapterRect = { top: -400, height: 1600 },
+} = {}) {
   const events = {};
+  const mediaListeners = {};
   const observersCreated = [];
   const animations = [];
-  const motion = { matches: reduced, addEventListener: (_, fn) => { events.motion = fn; } };
+  const raf = [];
+  const motion = {
+    matches: reduced,
+    addEventListener: (name, fn) => { (mediaListeners.motion ??= []).push(fn); events.motion = fn; },
+  };
+  const desktopQuery = {
+    matches: desktop,
+    addEventListener: (name, fn) => { (mediaListeners.desktop ??= []).push(fn); },
+  };
   function element(id) {
     return {
-      id, hash: `#${id}`, attributes: {},
+      id, hash: `#${id}`, attributes: {}, style: {
+        props: {},
+        setProperty(name, value) { this.props[name] = value; },
+        removeProperty(name) { delete this.props[name]; },
+      },
       setAttribute(key, value) { this.attributes[key] = value; },
       removeAttribute(key) { delete this.attributes[key]; },
       animate(frames, options) {
@@ -23,9 +45,18 @@ function setup({ reduced = false, observers = true, hash = '', scrollY = 0, home
     };
   }
   const header = { classes: new Set(), inert: false, classList: { toggle(name, value) { if (value) header.classes.add(name); else header.classes.delete(name); } } };
+  const features = {
+    classes: new Set(),
+    classList: {
+      add(name) { features.classes.add(name); },
+      remove(name) { features.classes.delete(name); },
+    },
+  };
   const hero = element('hero');
   const feature = element('features');
   const download = element('download');
+  const featureChapter = element('feature-quran');
+  featureChapter.getBoundingClientRect = () => chapterRect;
   const links = [element('features'), element('download')];
   const chapterLinks = [element('feature-quran'), element('feature-dzikir')];
   const menuScrolls = [];
@@ -35,7 +66,8 @@ function setup({ reduced = false, observers = true, hash = '', scrollY = 0, home
     link.rect = { left: 28, right: 250, width: 222 };
     link.getBoundingClientRect = () => link.rect;
   }
-  const chapters = { 'feature-quran': element('feature-quran'), 'feature-dzikir': element('feature-dzikir') };
+  const chapters = { 'feature-quran': featureChapter, 'feature-dzikir': element('feature-dzikir') };
+  chapters['feature-dzikir'].getBoundingClientRect = () => chapterRect;
   const summary = { focused: false, focus() { this.focused = true; } };
   const language = { open: true, contains: target => target === summary, querySelector: () => summary };
   const document = {
@@ -43,9 +75,15 @@ function setup({ reduced = false, observers = true, hash = '', scrollY = 0, home
       if (selector.startsWith('.hero-copy')) return [hero];
       if (selector.startsWith('.top-nav')) return links;
       if (selector.startsWith('.feature-links')) return chapterLinks;
+      if (selector === '.feature') return home ? [featureChapter, chapters['feature-dzikir']] : [];
       return [feature];
     },
-    querySelector: selector => selector === '.top-home' ? (home ? header : null) : language,
+    querySelector(selector) {
+      if (selector === '.top-home') return home ? header : null;
+      if (selector === '.features') return home ? features : null;
+      if (selector === '.lang') return language;
+      return null;
+    },
     getElementById: id => ({ features: feature, download, ...chapters })[id],
     addEventListener: (name, fn) => { events[name] = fn; },
   };
@@ -54,10 +92,33 @@ function setup({ reduced = false, observers = true, hash = '', scrollY = 0, home
     observe(target) { this.targets.add(target); }
     unobserve(target) { this.targets.delete(target); }
   }
-  const window = { matchMedia: () => motion, location: { hash }, scrollY, addEventListener: (name, fn) => { events['window-' + name] = fn; } };
+  const window = {
+    matchMedia: query => query.includes('min-width') ? desktopQuery : motion,
+    location: { hash },
+    scrollY,
+    innerHeight: 800,
+    addEventListener: (name, fn) => {
+      const key = 'window-' + name;
+      (events[key + ':all'] ??= []).push(fn);
+      events[key] = (...args) => {
+        for (const listener of events[key + ':all']) listener(...args);
+      };
+    },
+    requestAnimationFrame: fn => { raf.push(fn); return raf.length; },
+  };
+  const CSS = {
+    supports: (property, value) => viewTimeline && property === 'animation-timeline' && value === 'view()',
+  };
   if (observers) window.IntersectionObserver = Observer;
-  runInNewContext(source, { window, document, IntersectionObserver: Observer });
-  return { events, window, header, motion, animations, observersCreated, hero, feature, download, links, chapterLinks, chapters, menuScrolls, language, summary };
+  runInNewContext(source, { window, document, IntersectionObserver: Observer, CSS, requestAnimationFrame: window.requestAnimationFrame });
+  function flushRaf() {
+    while (raf.length) raf.shift()();
+  }
+  return {
+    events, window, header, motion, desktopQuery, mediaListeners, animations, observersCreated,
+    hero, feature, download, links, chapterLinks, chapters, featureChapter, features, menuScrolls,
+    language, summary, flushRaf, chapterRect,
+  };
 }
 
 test('reduced motion skips entrances and scroll animations', () => {
@@ -77,7 +138,7 @@ test('reveals once and cancels running motion when the preference changes', () =
   assert.equal(s.animations.length, 2);
   assert.equal(observer.targets.has(s.feature), false);
   s.motion.matches = true;
-  s.events.motion();
+  for (const fn of s.mediaListeners.motion) fn();
   assert.ok(s.animations.every(a => a.cancelled));
 });
 
@@ -177,4 +238,27 @@ test('visible tabs stay put and reduced motion scrolls clipped tabs immediately'
     { target: s.chapters['feature-dzikir'], isIntersecting: true },
   ]);
   assert.equal(s.menuScrolls[0].behavior, 'instant');
+});
+
+test('desktop without view timelines scrubs chapter progress from scroll', () => {
+  const s = setup({ desktop: true, viewTimeline: false, chapterRect: { top: -400, height: 1600 } });
+  assert.equal(s.features.classes.has('js-chapter-scrub'), true);
+  assert.equal(s.featureChapter.style.props['--chapter-progress'], '0.5000');
+  assert.equal(s.featureChapter.style.props['--chapter-copy-opacity'], '1.0000');
+  assert.equal(s.featureChapter.style.props['--chapter-shot-scale'], '1.0200');
+  s.chapterRect.top = 0;
+  s.events['window-scroll']();
+  s.flushRaf();
+  assert.equal(s.featureChapter.style.props['--chapter-progress'], '0.0000');
+  assert.equal(s.featureChapter.style.props['--chapter-copy-y'], '20.00px');
+});
+
+test('view timelines and reduced motion leave chapter scrub variables alone', () => {
+  const withTimeline = setup({ desktop: true, viewTimeline: true });
+  assert.equal(withTimeline.features.classes.has('js-chapter-scrub'), false);
+  assert.deepEqual(withTimeline.featureChapter.style.props, {});
+
+  const reduced = setup({ desktop: true, viewTimeline: false, reduced: true });
+  assert.equal(reduced.features.classes.has('js-chapter-scrub'), false);
+  assert.deepEqual(reduced.featureChapter.style.props, {});
 });

@@ -786,31 +786,46 @@ img {
   font-size: 15px;
 }
 
-/* Features: Apple-like full-bleed chapters --------------------------- */
+/* Features: sticky cinematic chapters on a continuous dark stage ---- */
 
 .features {
+  --accent: #4fbf8f; /* emeraldDark against the night-green stage */
+  --accent-strong: #6fd3a7;
+  --on-accent: #08130e;
+  --text: #e8efeb;
+  --muted: #b9cbc0;
+  --surface: #17201c;
+  --line: rgba(232, 239, 235, 0.2);
+  --tint: rgba(79, 191, 143, 0.12);
+  --chapter-progress: 0.5;
   padding-block: 24px 0;
+  background: #0e1512;
+  color: var(--text);
+}
+
+.features-chapters {
+  position: relative;
 }
 
 .feature {
-  display: grid;
-  justify-items: center;
-  gap: 40px;
   position: relative;
-  min-height: 100svh;
-  padding: 96px var(--gutter) 72px;
-  background: var(--bg);
+  min-height: 0;
   text-align: center;
 }
 
-.feature:nth-of-type(even) {
-  background: var(--bg-alt);
+.feature-stage {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 40px;
+  padding: 72px var(--gutter) 56px;
 }
 
 .feature-copy {
   display: grid;
   justify-items: center;
   max-width: 22em;
+  will-change: transform, opacity;
 }
 
 .feature-eyebrow {
@@ -860,25 +875,62 @@ img {
   border-radius: 36px;
   border: 1px solid var(--line);
   background: var(--surface);
-  box-shadow: 0 40px 80px -36px rgba(22, 32, 27, 0.45);
+  box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.7);
+  will-change: transform, opacity;
 }
 
-@media (prefers-color-scheme: dark) {
-  .shot {
-    box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.7);
-  }
-}
-
-@media (max-width: 759px) {
-  .feature {
-    min-height: 0;
+@media (max-width: 899px) {
+  .feature-stage {
     gap: 28px;
-    padding-block: 72px 56px;
+    padding-block: 64px 48px;
   }
 
   .shot {
     width: min(280px, 100%);
     border-radius: 28px;
+  }
+}
+
+/* Desktop: tall scroll tracks with a pinned viewport stage. */
+@media (min-width: 900px) {
+  .feature {
+    min-height: 200svh;
+  }
+
+  .feature-stage {
+    position: sticky;
+    /* Leave room for the fixed header and the floating chapter menu. */
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+    box-sizing: border-box;
+    align-content: center;
+    gap: clamp(16px, 2.4vh, 32px);
+    /* 72px header gap + ~52px menu + breathing room */
+    padding: 140px var(--gutter) 40px;
+    overflow: hidden;
+  }
+
+  .feature-copy {
+    max-width: 24em;
+  }
+
+  .feature h2 {
+    font-size: clamp(36px, 4.6vw, 64px);
+  }
+
+  .shot-stage {
+    width: min(360px, 100%);
+    max-height: min(520px, 48svh);
+    padding: 0;
+  }
+
+  .shot {
+    width: auto;
+    max-width: 100%;
+    max-height: min(520px, 48svh);
+    height: auto;
+    object-fit: contain;
   }
 }
 
@@ -1321,36 +1373,39 @@ img {
 .features-intro {
   max-width: 780px;
   margin-inline: auto;
-  padding-block: 24px 32px;
+  padding-block: 48px 40px;
   text-align: center;
 }
 
 .features-intro h2 {
-  max-width: 18em;
+  max-width: 16em;
   margin-inline: auto;
-  font-size: clamp(30px, 4vw, 46px);
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
 .feature-links {
   position: sticky;
-  /* Clear the single-row header, plus a small floating gap. */
-  top: 80px;
+  /* Clear the fixed header; stays pinned through the chapter tracks. */
+  top: 72px;
   z-index: 5;
   display: flex;
   gap: 4px;
   width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 40px;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin: 0 auto 8px;
   padding: 6px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: color-mix(in srgb, #0e1512 72%, transparent);
   backdrop-filter: saturate(1.4) blur(18px);
   -webkit-backdrop-filter: saturate(1.4) blur(18px);
-  box-shadow: var(--shadow);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   scrollbar-width: none;
 }
 
@@ -1358,12 +1413,8 @@ img {
   display: none;
 }
 
-/* Anchor destinations must also clear the floating feature links. */
-.feature { scroll-margin-top: 88px; }
-
-@media (min-width: 860px) {
-  .feature-links { top: 80px; }
-}
+/* Deep links clear the fixed header and the floating chapter menu. */
+.feature { scroll-margin-top: 136px; }
 
 .feature-links a {
   flex: none;
@@ -1377,6 +1428,7 @@ img {
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 .hero h1 {
@@ -1384,7 +1436,6 @@ img {
 }
 
 .top-nav a,
-.feature-links a,
 .lang summary,
 .lang li a {
   transition: background-color 180ms ease, color 180ms ease;
@@ -1395,6 +1446,10 @@ img {
 .feature-links a[aria-current="location"] {
   color: var(--accent);
   background: var(--tint);
+}
+
+.feature-links a[aria-current="location"] {
+  transform: translateY(-1px);
 }
 
 .top-nav a,
@@ -1514,8 +1569,11 @@ img {
 }
 
 @media (min-width: 900px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr) 390px; }
-  .features-intro { padding-block: 88px 40px; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr) 390px; gap: 88px; }
+  .features-intro { padding-block: 88px 48px; }
+  .hero h1 { font-size: clamp(44px, 5.4vw, 76px); }
+  .hero .lead { margin-top: 28px; }
+  .hero .btn-row { margin-top: 36px; }
 }
 
 @media (max-width: 759px) {
@@ -1526,6 +1584,7 @@ img {
   .hero h1 { font-size: clamp(40px, 9vw, 64px); }
 }
 
+/* Scroll-scrubbed hero exit and sticky chapter handoffs (desktop). */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
     .hero { view-timeline-name: --hero; }
@@ -1534,9 +1593,19 @@ img {
       animation-timeline: --hero;
       animation-range: exit 0% exit 100%;
     }
+    .hero-stage {
+      animation: hero-phone-exit linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
     .feature { view-timeline-name: --chapter; }
+    .feature-copy {
+      animation: chapter-copy linear both;
+      animation-timeline: --chapter;
+      animation-range: entry 0% exit 100%;
+    }
     .shot {
-      animation: chapter-rise linear both;
+      animation: chapter-shot linear both;
       animation-timeline: --chapter;
       animation-range: entry 0% exit 100%;
     }
@@ -1544,12 +1613,36 @@ img {
 }
 
 @keyframes atmosphere-shift {
-  to { transform: translateY(18%) scale(1.12); opacity: 0.35; }
+  to { transform: translateY(18%) scale(1.12); opacity: 0.28; }
 }
-@keyframes chapter-rise {
-  from { transform: translateY(48px) scale(0.94); opacity: 0.7; }
-  45% { transform: translateY(0) scale(1); opacity: 1; }
-  to { transform: translateY(-28px) scale(1.02); opacity: 1; }
+@keyframes hero-phone-exit {
+  to { transform: translateY(12%) scale(0.92); opacity: 0.35; }
+}
+@keyframes chapter-copy {
+  from { transform: translateY(36px); opacity: 0.15; }
+  18% { transform: translateY(0); opacity: 1; }
+  72% { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-28px); opacity: 0.2; }
+}
+@keyframes chapter-shot {
+  from { transform: translateY(56px) scale(0.9); opacity: 0.45; }
+  22% { transform: translateY(0) scale(1); opacity: 1; }
+  70% { transform: translateY(-8px) scale(1.02); opacity: 1; }
+  to { transform: translateY(-40px) scale(1.04); opacity: 0.35; }
+}
+
+/* JS fallback when scroll-driven animations are unavailable. */
+.features.js-chapter-scrub .feature-copy,
+.features.js-chapter-scrub .shot {
+  transition: none;
+}
+.features.js-chapter-scrub .feature-copy {
+  opacity: var(--chapter-copy-opacity, 1);
+  transform: translateY(var(--chapter-copy-y, 0px));
+}
+.features.js-chapter-scrub .shot {
+  opacity: var(--chapter-shot-opacity, 1);
+  transform: translateY(var(--chapter-shot-y, 0px)) scale(var(--chapter-shot-scale, 1));
 }
 
 /* The home page opens on a single screen. The fixed header enters on scroll. */
