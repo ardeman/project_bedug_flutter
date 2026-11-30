@@ -1,9 +1,13 @@
+• CarPlay memaparkan solat seterusnya, kira detik, waktu hari ini, dan imsak/iftar Ramadan bila berkaitan (prototaip; penyenaraian CarPlay masih menunggu kelulusan kategori Apple).
 • Bedug menyemak kemas kini semasa dibuka (boleh dimatikan dalam Apa yang Baharu), dan Apa yang Baharu boleh membuka App Store apabila ada versi baharu.
 • Panduan aplikasi menyerlahkan setiap kawalan, menatalnya ke paparan dan menerangkannya dalam gelembung kecil berhampiran. Permintaan kebenaran tetap menunggu persetujuan anda.
+• Tetingkap Mac dan kad desktop menggunakan sudut yang lebih ketat, dan ikon bar sisi lebih menghampiri telaga berwarna System Settings.
+• Pada Mac, tab berada pada bar sisi seperti System Settings, dan tetingkap lebar mengekalkan senarai pada lebar yang mudah dibaca.
 • Tetapan → Apa yang Baharu menunjukkan perubahan versi ini dan semak kemas kini di satu tempat; log perubahan penuh kekal di laman web.
 • Tarikh Hijrah kini mengikut kalendar MABIMS secara lalai, seperti yang digunakan di Malaysia, Brunei, Indonesia dan Singapura. Umm al-Qura masih tersedia dalam Tetapan.
 • Ikon Subuh menggunakan simbol tidur dan Maghrib simbol matahari terbenam secara konsisten dalam aplikasi, laman web, widget skrin utama dan widget skrin kunci.
 • Pada iPhone Duo yang separuh terlipat, halaman mushaf al-Quran kini memenuhi skrin.
+• Butang tukar paparan Al-Quran kekal di tepi kanan, jadi ketukan kedua selepas keluar mod halaman tidak lagi mengenai besarkan teks secara tidak sengaja.
 • Jika kebenaran lokasi ditolak secara kekal, mengaktifkan semula pengesanan lokasi automatik kini menawarkan untuk membuka tetapan aplikasi Bedug.
 • Jika pemberitahuan dimatikan dalam tetapan sistem, memilih Teruskan kini membuka tetapan pemberitahuan Bedug.
 • Suis pemberitahuan kini mengikut kebenaran sistem, termasuk selepas memilih Nanti sahaja atau kembali daripada tetapan sistem.

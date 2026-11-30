@@ -224,6 +224,7 @@ Updates after the first release, roughly in this order. None of them blocks it.
 7. **Scheduled alerts on Windows and Linux** (Phase 1, item 2).
 8. **Native Linux chrome** ([Linux](#linux-follow-the-desktop-environment), step 2).
 9. **Infaq through Dahlunas on direct builds** ([Revenue: infaq](#revenue-infaq), Phase 2); Trakteer and Ko-fi links until then.
+10. **CarPlay and Android Auto (prototype):** glanceable next prayer, countdown, today's times, and Ramadan imsak/iftar from the same `prayer_widget` cache as home-screen widgets. Native templates only; Apple Driving Task and Android Auto Weather category approval still required before store car listing. See [`docs/car.md`](docs/car.md).
 ### Features: support daily Muslim activity
 
 Bedug grows from a prayer-times app into a companion for a Muslim's day, week and year. Phases ship in order; each one is usable on its own.
@@ -480,6 +481,7 @@ Each topic has one home. Update that file instead of copying its content somewhe
 | `CLAUDE.md`, `GEMINI.md` | Claude Code, Gemini CLI | Only an import of `AGENTS.md` |
 | `.github/copilot-instructions.md` | GitHub Copilot (chat, code review) | Only a pointer to `AGENTS.md`; `copilot-setup-steps.yml` installs Flutter for its coding agent |
 | `docs/apple-ui.md` | AI coding agents and contributors | Liquid Glass, macOS window and nav bar, and sheet rules for iOS and macOS |
+| `docs/car.md` | AI coding agents and contributors | CarPlay and Android Auto templates, shared cache, store categories and device checks |
 | `docs/releasing.md` | AI coding agents and contributors | Release notes and store notes, release builds, iPhone delivery, app icons, version and build number |
 | `docs/website.md` | AI coding agents and contributors | Landing page rules and the external projects file |
 | `docs/decisions.md` | Everyone | Architectural decisions, one line each |

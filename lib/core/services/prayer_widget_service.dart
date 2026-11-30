@@ -87,6 +87,8 @@ Map<String, Object> buildPrayerWidgetData({
     'location': location ?? '',
     'locale': l10n.localeName,
     'title': l10n.nextPrayer,
+    // CarPlay / Android Auto tab and list chrome; widgets ignore unknown keys.
+    'today': l10n.today,
     'refresh': l10n.widgetRefresh,
     'themeMode': themeMode,
     'showAnalog': appearance.showAnalog,

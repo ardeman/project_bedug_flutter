@@ -65,6 +65,8 @@ Architectural choices, one line each: date, decision, reason. Add new ones here.
 - 2026-11-29: Bedug already has iOS and macOS both Ready for Distribution, so Apple treats it as a universal purchase: a single platform cannot be removed from the app record, and Designed for iPad on Mac is not available while a native macOS version is approved. Do not use Remove from Sale for macOS alone (that would pull iOS too). Resume desktop UI polish on macOS, Windows and Linux with a Settings-style sidebar instead of phone tab bars; keep shipping macOS updates to the Mac App Store, and Windows/Linux via GitHub releases.
 - 2026-11-29: Desktop shells use a System Settings–style `DesktopSidebar` (icon + label source list) on macOS, Windows and Linux, and `DesktopContentFrame` caps list width on wide windows, so desktop builds feel like Finder/Settings rather than a stretched phone tab bar.
 
+- 2026-11-30: CarPlay and Android Auto read the same `prayer_widget` App Group / SharedPreferences cache as home-screen widgets (native templates, no Flutter engine while driving), requesting Apple Driving Task and Android Auto Weather categories because neither store has a prayer-times car category; see `docs/car.md`.
+
 - 2026-11-18: While Android is in Google Play closed testing, the landing page's Play row links a CLOSED TESTING badge to the TesBareng invite instead of "coming soon", so testers can join from the site; the GitHub APK stays as a fallback.
 
 - 2026-11-03: The Hijri calendar defaults to MABIMS (Umm al-Qura stays a choice in Settings), because most of Bedug's users are in Indonesia, Malaysia, Brunei and Singapore, which reckon their dates by it.

@@ -101,6 +101,10 @@
         "body": "Notifikasi untuk tiap salat, bisa lebih awal, dengan suara bedug atau nada dari ponselmu. Widget layar utama untuk salat berikutnya, ayat hari ini, dan Ramadan."
       },
       {
+        "title": "CarPlay dan Android Auto",
+        "body": "Di layar mobil: salat berikutnya, hitung mundur langsung, jadwal hari ini, dan imsak atau iftar Ramadan saat relevan — bisa dilirik saat berkendara tanpa membuka kunci ponsel."
+      },
+      {
         "title": "Kalender Hijriah",
         "body": "Umm al-Qura atau MABIMS, bisa digeser hingga dua hari, dengan hari besar Islam dan pengingat saat Magrib sehari sebelumnya."
       },
@@ -222,7 +226,8 @@
           "<strong>Kompas.</strong> Kompas kiblat membaca sensor arah perangkatmu. Hasilnya hanya digunakan di perangkatmu.",
           "<strong>Pengaturan dan data ibadahmu.</strong> Metode perhitungan, kota, bahasa, tema dan pilihan notifikasimu, penanda Al-Qur'an, posisi bacaan terakhir dan rencana khatam, serta catatan puasamu disimpan di perangkatmu dan terhapus saat kamu menghapus aplikasi. Kalkulator zakat hanya menyimpan harga emas dan besaran fitrah yang kamu masukkan; harta yang kamu miliki tidak pernah disimpan.",
           "<strong>Notifikasi.</strong> Pengingat salat, dzikir, puasa dan hari besar Hijriah dijadwalkan di perangkatmu. Tidak ada server yang mengirimkannya.",
-          "<strong>Widget layar utama.</strong> Aplikasi memberikan jadwal salat dan ayat beberapa hari ke depan ke widget-nya di perangkatmu. Data itu tetap di perangkatmu."
+          "<strong>Widget layar utama.</strong> Aplikasi memberikan jadwal salat dan ayat beberapa hari ke depan ke widget-nya di perangkatmu. Data itu tetap di perangkatmu.",
+          "<strong>CarPlay dan Android Auto.</strong> Saat ponsel terhubung ke layar mobil, Bedug menampilkan salat berikutnya, hitung mundur, dan jadwal hari ini dari jadwal di perangkat yang sama dengan widget. Tidak ada yang dikirim keluar perangkat untuk itu."
         ]
       },
       {

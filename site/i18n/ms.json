@@ -101,6 +101,10 @@
         "body": "Pemberitahuan untuk setiap solat, boleh lebih awal, dengan bunyi beduk atau nada daripada telefon anda. Widget skrin utama untuk solat seterusnya, ayat hari ini dan Ramadan."
       },
       {
+        "title": "CarPlay dan Android Auto",
+        "body": "Pada paparan kereta: solat seterusnya, kira detik langsung, waktu hari ini, dan imsak atau iftar Ramadan bila berkaitan — boleh dilirik semasa memandu tanpa membuka kunci telefon."
+      },
+      {
         "title": "Kalendar Hijrah",
         "body": "Umm al-Qura atau MABIMS, boleh dilaraskan hingga dua hari, dengan hari kebesaran Islam dan peringatan pada waktu Maghrib sehari sebelumnya."
       },
@@ -222,7 +226,8 @@
           "<strong>Kompas.</strong> Kompas kiblat membaca penderia arah peranti anda. Bacaannya digunakan pada peranti anda sahaja.",
           "<strong>Tetapan dan data ibadah anda.</strong> Kaedah pengiraan, bandar, bahasa, tema dan pilihan pemberitahuan anda, penanda al-Quran, kedudukan bacaan terakhir dan pelan khatam, serta catatan puasa anda disimpan pada peranti anda dan dipadam apabila anda menyahpasang aplikasi. Kalkulator zakat hanya menyimpan harga emas dan kadar fitrah yang anda masukkan; harta anda tidak pernah disimpan.",
           "<strong>Pemberitahuan.</strong> Peringatan solat, zikir, puasa dan peristiwa Hijrah dijadualkan pada peranti anda. Tiada pelayan yang menghantarnya.",
-          "<strong>Widget skrin utama.</strong> Aplikasi menghantar waktu solat dan ayat untuk beberapa hari akan datang kepada widgetnya pada peranti anda. Data itu kekal pada peranti anda."
+          "<strong>Widget skrin utama.</strong> Aplikasi menghantar waktu solat dan ayat untuk beberapa hari akan datang kepada widgetnya pada peranti anda. Data itu kekal pada peranti anda.",
+          "<strong>CarPlay dan Android Auto.</strong> Apabila telefon anda disambungkan ke paparan kereta, Bedug memaparkan solat seterusnya, kira detik dan waktu hari ini daripada jadual pada peranti yang sama digunakan oleh widget. Tiada data dihantar keluar peranti untuk itu."
         ]
       },
       {

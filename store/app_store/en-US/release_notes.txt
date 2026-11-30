@@ -1,9 +1,13 @@
+• CarPlay shows the next prayer, a countdown, today's times, and Ramadan imsak/iftar when relevant (prototype; CarPlay listing needs Apple category approval).
 • Bedug checks for updates when it opens (you can turn this off in What's New), and What's New can open the App Store when a new version is out.
 • A control-by-control app tour highlights each feature, scrolls it into view and explains it in a small nearby bubble. Permission requests still wait for your acknowledgement.
+• The Mac window and desktop cards use tighter corners, and sidebar icons match System Settings’ colored wells more closely.
+• On Mac, tabs sit in a sidebar like System Settings, and wide windows keep lists at a readable width.
 • Settings → What's New shows this version's changes and check for updates in one place; the full changelog stays on the website.
 • Hijri dates follow the MABIMS calendar by default, as Indonesia, Malaysia, Brunei and Singapore reckon them. Umm al-Qura stays available in Settings.
 • Subuh uses a bedtime icon and Maghrib a sunset icon consistently in the app, website, home screen widgets and lock screen widgets.
 • On a half-folded iPhone Duo, the Quran's mushaf pages fill the screen.
+• The Quran view-mode switch stays on the trailing edge, so a second tap after leaving page mode no longer hits enlarge-text by accident.
 • If location access was permanently denied, turning automatic location back on now offers to open Bedug's app settings.
 • If notifications are disabled in system settings, choosing Continue now opens Bedug's notification settings.
 • Notification switches now reflect system permission, including after choosing Not now or returning from system settings.

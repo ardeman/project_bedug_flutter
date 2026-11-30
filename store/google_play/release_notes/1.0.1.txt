@@ -1,48 +1,56 @@
 <id>
+• Jadwal salat Android Auto (prototipe).
 • Cek pembaruan saat dibuka.
 • Panduan yang menjelaskan setiap kontrol.
 • Yang Baru: versi ini dan pembaruan.
-• Tanggal Hijriah memakai MABIMS secara bawaan.
-• Ikon Subuh dan Magrib seragam di aplikasi dan widget.
-• Lokasi ditolak: auto lokasi tawarkan pengaturan aplikasi.
-• Lanjutkan buka pengaturan notifikasi jika nonaktif.
+• Tanggal Hijriah bawaan MABIMS.
+• Ikon Subuh dan Magrib seragam.
+• Tombol tampilan Al-Qur'an di tepi kanan.
+• Lokasi ditolak: tawarkan pengaturan aplikasi.
+• Lanjutkan buka pengaturan notifikasi.
 • Sakelar notifikasi mengikuti izin sistem.
-• Pengingat yang terlewat saat ponsel mati tidak lagi menumpuk.
-• Hitung mundur tidak lagi berulang setelah pindah zona waktu.
+• Pengingat terlewat tidak menumpuk.
+• Hitung mundur stabil setelah ganti zona.
 </id>
 <en-US>
+• Android Auto prayer times (prototype).
 • Checks for updates on launch.
 • A tour explains each control.
 • What's New: this version and updates.
-• Hijri dates use MABIMS by default.
-• Matching Subuh and Maghrib icons in the app and widgets.
-• Denied location: auto location offers app settings.
-• Continue opens notification settings when they are off.
+• Hijri dates default to MABIMS.
+• Matching Subuh and Maghrib icons.
+• Quran view switch stays trailing.
+• Denied location offers app settings.
+• Continue opens notification settings when off.
 • Notification switches match system permission.
-• Reminders missed while the phone was off no longer pile up.
-• The countdown no longer restarts after a time zone change.
+• Missed reminders no longer pile up.
+• Countdown stable after time zone changes.
 </en-US>
 <ms-MY>
+• Waktu solat Android Auto (prototaip).
 • Semak kemas kini bila dibuka.
 • Panduan yang menerangkan setiap kawalan.
 • Apa yang Baharu: versi ini dan kemas kini.
-• Tarikh Hijrah menggunakan MABIMS secara lalai.
-• Ikon Subuh dan Maghrib seragam di app dan widget.
-• Lokasi ditolak: lokasi automatik tawarkan tetapan aplikasi.
-• Teruskan buka tetapan pemberitahuan jika dimatikan.
+• Tarikh Hijrah lalai MABIMS.
+• Ikon Subuh dan Maghrib seragam.
+• Butang paparan Al-Quran di tepi kanan.
+• Lokasi ditolak: tawarkan tetapan aplikasi.
+• Teruskan buka tetapan pemberitahuan.
 • Suis pemberitahuan mengikut kebenaran sistem.
-• Peringatan terlepas semasa telefon off tidak bertimbun.
-• Kiraan detik tidak berulang selepas tukar zon waktu.
+• Peringatan terlepas tidak bertimbun.
+• Kiraan detik stabil selepas tukar zon.
 </ms-MY>
 <ar>
+• أوقات الصلاة على Android Auto (تجريبي).
 • يتحقق من التحديثات عند الفتح.
 • جولة تشرح كل عنصر تحكم.
 • ما الجديد: هذا الإصدار والتحديثات.
-• التواريخ الهجرية تتبع MABIMS افتراضياً.
-• أيقونات موحدة للفجر والمغرب في التطبيق والأدوات.
-• رفض الموقع: التلقائي يعرض إعدادات التطبيق.
-• متابعة تفتح إعدادات الإشعارات عند إيقافها.
+• التواريخ الهجرية افتراضيًا MABIMS.
+• أيقونات موحدة للفجر والمغرب.
+• زر عرض القرآن على الحافة الخارجية.
+• رفض الموقع يعرض إعدادات التطبيق.
+• متابعة تفتح إعدادات الإشعارات.
 • مفاتيح الإشعارات تطابق إذن النظام.
-• لم تعد التذكيرات الفائتة أثناء إيقاف الهاتف تتراكم.
-• لم يعد العد التنازلي يبدأ من جديد بعد تغيير المنطقة الزمنية.
+• التذكيرات الفائتة لا تتراكم.
+• العد التنازلي مستقر بعد تغيير المنطقة.
 </ar>

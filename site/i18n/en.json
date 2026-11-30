@@ -101,6 +101,10 @@
         "body": "A notification for each prayer, early if you like, with the bedug drum or a tone from your phone. Home screen widgets for the next prayer, the ayah of the day and Ramadan."
       },
       {
+        "title": "CarPlay and Android Auto",
+        "body": "On the car display: the next prayer, a live countdown, today's times, and Ramadan imsak or iftar when it matters — glanceable while you drive, without unlocking the phone."
+      },
+      {
         "title": "Hijri calendar",
         "body": "Umm al-Qura or MABIMS, adjustable by up to two days, with Islamic holidays and a reminder at Maghrib the evening before."
       },
@@ -222,7 +226,8 @@
           "<strong>Compass.</strong> The Qibla compass reads your device's heading sensor. The reading is used on your device only.",
           "<strong>Settings and your worship data.</strong> Your calculation method, city, language, theme and notification choices, your Quran bookmarks, last-read position and khatam plan, and your fasting log are stored on your device and are deleted when you uninstall the app. The zakat calculator saves only the gold price and the fitrah amount you enter; what you own is never stored.",
           "<strong>Notifications.</strong> Prayer, dzikir, fasting and Hijri event reminders are scheduled on your device. No server sends them.",
-          "<strong>Home screen widgets.</strong> The app passes the coming days' prayer times and ayahs to its widgets on your device. They stay on your device."
+          "<strong>Home screen widgets.</strong> The app passes the coming days' prayer times and ayahs to its widgets on your device. They stay on your device.",
+          "<strong>CarPlay and Android Auto.</strong> When your phone is connected to a car display, Bedug shows the next prayer, a countdown and today's times from the same on-device schedule the widgets use. Nothing is sent off the device for that."
         ]
       },
       {

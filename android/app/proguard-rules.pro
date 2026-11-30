@@ -8,3 +8,7 @@
 -keep class kotlin.Result { *; }
 -keep class kotlin.Result$Failure { *; }
 -keep class kotlin.Unit { *; }
+
+# Android Auto Car App Library hosts bind this service by class name.
+-keep class com.ardeman.bedug.car.** { *; }
+

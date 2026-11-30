@@ -5,12 +5,43 @@
       "date": null,
       "changes": [
         {
+          "type": "new",
+          "platforms": [
+            "ios",
+            "android"
+          ],
+          "text": {
+            "en": "CarPlay and Android Auto show the next prayer, a countdown, today's times, and Ramadan imsak/iftar when relevant (prototype; store car listing needs category approval).",
+            "id": "CarPlay dan Android Auto menampilkan salat berikutnya, hitung mundur, jadwal hari ini, dan imsak/iftar Ramadan bila relevan (prototipe; daftar di mobil di toko masih menunggu persetujuan kategori).",
+            "ms": "CarPlay dan Android Auto memaparkan solat seterusnya, kira detik, waktu hari ini, dan imsak/iftar Ramadan bila berkaitan (prototaip; penyenaraian kereta di kedai masih menunggu kelulusan kategori).",
+            "ar": "يعرض CarPlay وAndroid Auto الصلاة التالية وعدًّا تنازليًا وأوقات اليوم وإمساك/إفطار رمضان عند الحاجة (نموذج أولي؛ إدراج السيارة في المتجر ينتظر موافقة الفئة)."
+          },
+          "store": {
+            "en": "Android Auto prayer times (prototype).",
+            "id": "Jadwal salat Android Auto (prototipe).",
+            "ms": "Waktu solat Android Auto (prototaip).",
+            "ar": "أوقات الصلاة على Android Auto (تجريبي)."
+          },
+          "apple": {
+            "en": "CarPlay shows the next prayer, a countdown, today's times, and Ramadan imsak/iftar when relevant (prototype; CarPlay listing needs Apple category approval).",
+            "id": "CarPlay menampilkan salat berikutnya, hitung mundur, jadwal hari ini, dan imsak/iftar Ramadan bila relevan (prototipe; daftar CarPlay masih menunggu persetujuan kategori Apple).",
+            "ms": "CarPlay memaparkan solat seterusnya, kira detik, waktu hari ini, dan imsak/iftar Ramadan bila berkaitan (prototaip; penyenaraian CarPlay masih menunggu kelulusan kategori Apple).",
+            "ar": "يعرض CarPlay الصلاة التالية وعدًّا تنازليًا وأوقات اليوم وإمساك/إفطار رمضان عند الحاجة (نموذج أولي؛ إدراج CarPlay ينتظر موافقة فئة Apple)."
+          }
+        },
+        {
           "type": "fixed",
           "text": {
             "en": "The Quran view-mode switch stays on the trailing edge, so a second tap after leaving page mode no longer hits enlarge-text by accident.",
             "id": "Tombol ganti tampilan Al-Qur'an tetap di tepi kanan, jadi ketukan kedua setelah keluar mode halaman tidak lagi mengenai perbesar teks secara tidak sengaja.",
             "ms": "Butang tukar paparan Al-Quran kekal di tepi kanan, jadi ketukan kedua selepas keluar mod halaman tidak lagi mengenai besarkan teks secara tidak sengaja.",
             "ar": "يبقى زر تبديل عرض القرآن على الحافة الخارجية، فلا يصيب الضغط الثاني بعد مغادرة وضع الصفحات زر تكبير النص سهوًا."
+          },
+          "store": {
+            "en": "Quran view switch stays trailing.",
+            "id": "Tombol tampilan Al-Qur'an di tepi kanan.",
+            "ms": "Butang paparan Al-Quran di tepi kanan.",
+            "ar": "زر عرض القرآن على الحافة الخارجية."
           }
         },
         {
@@ -129,10 +160,10 @@
             "ar": "إذا رُفض إذن الموقع نهائياً، يعرض تفعيل اكتشاف الموقع تلقائياً مجدداً الآن فتح إعدادات تطبيق Bedug."
           },
           "store": {
-            "en": "Denied location: auto location offers app settings.",
-            "id": "Lokasi ditolak: auto lokasi tawarkan pengaturan aplikasi.",
-            "ms": "Lokasi ditolak: lokasi automatik tawarkan tetapan aplikasi.",
-            "ar": "رفض الموقع: التلقائي يعرض إعدادات التطبيق."
+            "en": "Denied location offers app settings.",
+            "id": "Lokasi ditolak: tawarkan pengaturan aplikasi.",
+            "ms": "Lokasi ditolak: tawarkan tetapan aplikasi.",
+            "ar": "رفض الموقع يعرض إعدادات التطبيق."
           }
         },
         {
@@ -144,10 +175,10 @@
             "ar": "إذا كانت الإشعارات متوقفة في إعدادات النظام، يؤدي اختيار متابعة الآن إلى فتح إعدادات إشعارات Bedug."
           },
           "store": {
-            "en": "Continue opens notification settings when they are off.",
-            "id": "Lanjutkan buka pengaturan notifikasi jika nonaktif.",
-            "ms": "Teruskan buka tetapan pemberitahuan jika dimatikan.",
-            "ar": "متابعة تفتح إعدادات الإشعارات عند إيقافها."
+            "en": "Continue opens notification settings when off.",
+            "id": "Lanjutkan buka pengaturan notifikasi.",
+            "ms": "Teruskan buka tetapan pemberitahuan.",
+            "ar": "متابعة تفتح إعدادات الإشعارات."
           }
         },
         {
@@ -189,10 +220,10 @@
             "ar": "تتبع التواريخ الهجرية تقويم MABIMS افتراضياً كما تعتمده إندونيسيا وماليزيا وبروناي وسنغافورة، ويبقى تقويم أم القرى متاحاً في الإعدادات."
           },
           "store": {
-            "en": "Hijri dates use MABIMS by default.",
-            "id": "Tanggal Hijriah memakai MABIMS secara bawaan.",
-            "ms": "Tarikh Hijrah menggunakan MABIMS secara lalai.",
-            "ar": "التواريخ الهجرية تتبع MABIMS افتراضياً."
+            "en": "Hijri dates default to MABIMS.",
+            "id": "Tanggal Hijriah bawaan MABIMS.",
+            "ms": "Tarikh Hijrah lalai MABIMS.",
+            "ar": "التواريخ الهجرية افتراضيًا MABIMS."
           }
         },
         {
@@ -207,10 +238,10 @@
             "ar": "يتجاوز أندرويد التذكيرات الفائتة أثناء إيقاف الهاتف بدلاً من إرسالها جميعاً بعد إعادة تشغيله."
           },
           "store": {
-            "en": "Reminders missed while the phone was off no longer pile up.",
-            "id": "Pengingat yang terlewat saat ponsel mati tidak lagi menumpuk.",
-            "ms": "Peringatan terlepas semasa telefon off tidak bertimbun.",
-            "ar": "لم تعد التذكيرات الفائتة أثناء إيقاف الهاتف تتراكم."
+            "en": "Missed reminders no longer pile up.",
+            "id": "Pengingat terlewat tidak menumpuk.",
+            "ms": "Peringatan terlepas tidak bertimbun.",
+            "ar": "التذكيرات الفائتة لا تتراكم."
           }
         },
         {
@@ -222,10 +253,10 @@
             "ar": "تستخدم صلاة الفجر أيقونة النوم والمغرب أيقونة الغروب بشكل موحد في التطبيق والموقع وأدوات الشاشة الرئيسية وشاشة القفل."
           },
           "store": {
-            "en": "Matching Subuh and Maghrib icons in the app and widgets.",
-            "id": "Ikon Subuh dan Magrib seragam di aplikasi dan widget.",
-            "ms": "Ikon Subuh dan Maghrib seragam di app dan widget.",
-            "ar": "أيقونات موحدة للفجر والمغرب في التطبيق والأدوات."
+            "en": "Matching Subuh and Maghrib icons.",
+            "id": "Ikon Subuh dan Magrib seragam.",
+            "ms": "Ikon Subuh dan Maghrib seragam.",
+            "ar": "أيقونات موحدة للفجر والمغرب."
           }
         },
         {
@@ -369,10 +400,10 @@
             "ar": "لم يعد العد التنازلي للصلاة التالية يبدأ من جديد مراراً بعد انتقالك إلى منطقة زمنية أخرى."
           },
           "store": {
-            "en": "The countdown no longer restarts after a time zone change.",
-            "id": "Hitung mundur tidak lagi berulang setelah pindah zona waktu.",
-            "ms": "Kiraan detik tidak berulang selepas tukar zon waktu.",
-            "ar": "لم يعد العد التنازلي يبدأ من جديد بعد تغيير المنطقة الزمنية."
+            "en": "Countdown stable after time zone changes.",
+            "id": "Hitung mundur stabil setelah ganti zona.",
+            "ms": "Kiraan detik stabil selepas tukar zon.",
+            "ar": "العد التنازلي مستقر بعد تغيير المنطقة."
           }
         },
         {

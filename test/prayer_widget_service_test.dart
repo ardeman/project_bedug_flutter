@@ -96,6 +96,12 @@ void main() {
     },
   );
 
+  test('car chrome labels ride along with the widget payload', () {
+    final data = build(schedule: times);
+    expect(data['today'], 'Today');
+    expect(data['title'], 'Next Prayer');
+  });
+
   test('seven independently calculated days, five prayers, no sunrise', () {
     final data = build(schedule: times);
     final prayers = data['prayers'] as List<Map<String, Object>>;
