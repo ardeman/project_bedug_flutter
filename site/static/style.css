@@ -867,16 +867,88 @@ img {
   width: min(420px, 100%);
   padding: 24px 16px 8px;
   background: transparent;
+  perspective: 1800px;
+  perspective-origin: 50% 45%;
+  transform-style: preserve-3d;
+}
+
+.shot-float {
+  width: min(360px, 100%);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.shot-book {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .shot {
-  width: min(360px, 100%);
+  width: 100%;
   height: auto;
   border-radius: 36px;
   border: 1px solid var(--line);
   background: var(--surface);
   box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.7);
-  will-change: transform, opacity;
+}
+
+.shot-base,
+.shot-leaf-front {
+  display: block;
+}
+
+/* Mushaf page turn: hinge on the right, cream verso during the flip. */
+.shot-leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--shot-flip, 0deg));
+  pointer-events: none;
+  will-change: transform;
+}
+
+.shot-leaf-front,
+.shot-leaf-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.shot-leaf-front {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  /* Soft contact shadow while the leaf turns; avoid filter() which flattens 3D. */
+  box-shadow: -18px 10px 28px rgba(0, 0, 0, 0.4);
+  object-fit: contain;
+}
+
+.shot-leaf-back {
+  background:
+    linear-gradient(90deg, rgba(22, 32, 27, 0.12), transparent 18%),
+    #f3e6c8;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 1px rgba(201, 154, 59, 0.18);
+  transform: rotateY(180deg);
+}
+
+[data-motion="tap"] .shot-book {
+  transform: scale(var(--shot-tap, 1));
+}
+
+[data-motion="turn"] .shot-book {
+  transform: rotate(var(--shot-turn, 0deg));
+}
+
+[data-motion="check"] .shot-book {
+  transform: translateY(var(--shot-check-y, 0px)) scale(var(--shot-check-scale, 1));
 }
 
 @media (max-width: 899px) {
@@ -885,8 +957,17 @@ img {
     padding-block: 64px 48px;
   }
 
-  .shot {
+  .shot-float,
+  .shot-book {
     width: min(280px, 100%);
+  }
+
+  .shot {
+    border-radius: 28px;
+  }
+
+  .shot-leaf-front,
+  .shot-leaf-back {
     border-radius: 28px;
   }
 }
@@ -919,13 +1000,33 @@ img {
     font-size: clamp(36px, 4.6vw, 64px);
   }
 
+  .feature:has([data-motion="flip"]) .feature-stage {
+    /* Let the turning leaf clear the stage without being clipped mid-flip. */
+    overflow: visible;
+  }
+
   .shot-stage {
     width: min(360px, 100%);
     max-height: min(520px, 48svh);
     padding: 0;
   }
 
+  .shot-float,
+  .shot-book {
+    width: auto;
+    max-width: 100%;
+    max-height: min(520px, 48svh);
+  }
+
   .shot {
+    width: auto;
+    max-width: 100%;
+    max-height: min(520px, 48svh);
+    height: auto;
+    object-fit: contain;
+  }
+
+  .shot-leaf-front {
     width: auto;
     max-width: 100%;
     max-height: min(520px, 48svh);
@@ -1604,11 +1705,12 @@ img {
       animation-timeline: --chapter;
       animation-range: entry 0% exit 100%;
     }
-    .shot {
+    .shot-float {
       animation: chapter-shot linear both;
       animation-timeline: --chapter;
       animation-range: entry 0% exit 100%;
     }
+    /* Shot motions (flip/tap/turn) are driven by experience.js on .shot-book. */
   }
 }
 
@@ -1624,24 +1726,24 @@ img {
   72% { transform: translateY(0); opacity: 1; }
   to { transform: translateY(-28px); opacity: 0.2; }
 }
+/* Opacity is omitted so 3D mushaf flips inside .shot-book are not flattened. */
 @keyframes chapter-shot {
-  from { transform: translateY(56px) scale(0.9); opacity: 0.45; }
-  22% { transform: translateY(0) scale(1); opacity: 1; }
-  70% { transform: translateY(-8px) scale(1.02); opacity: 1; }
-  to { transform: translateY(-40px) scale(1.04); opacity: 0.35; }
+  from { transform: translateY(56px) scale(0.9); }
+  22% { transform: translateY(0) scale(1); }
+  70% { transform: translateY(-8px) scale(1.02); }
+  to { transform: translateY(-40px) scale(1.04); }
 }
 
 /* JS fallback when scroll-driven animations are unavailable. */
 .features.js-chapter-scrub .feature-copy,
-.features.js-chapter-scrub .shot {
+.features.js-chapter-scrub .shot-float {
   transition: none;
 }
 .features.js-chapter-scrub .feature-copy {
   opacity: var(--chapter-copy-opacity, 1);
   transform: translateY(var(--chapter-copy-y, 0px));
 }
-.features.js-chapter-scrub .shot {
-  opacity: var(--chapter-shot-opacity, 1);
+.features.js-chapter-scrub .shot-float {
   transform: translateY(var(--chapter-shot-y, 0px)) scale(var(--chapter-shot-scale, 1));
 }
 

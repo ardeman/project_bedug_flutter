@@ -155,6 +155,12 @@ class LandingPageTest(unittest.TestCase):
                 ])
 
     def test_feature_chapters_use_sticky_stage_markup(self):
+        motions = {
+            'quran': 'flip',
+            'dzikir': 'tap',
+            'qibla': 'turn',
+            'fasting': 'check',
+        }
         for locale in self.site.locales:
             with self.subTest(locale=locale):
                 source = self.site.home(locale)
@@ -162,9 +168,17 @@ class LandingPageTest(unittest.TestCase):
                 for feature in self.site.strings[locale]['features']['showcase']:
                     chapter = source.split(f'id="feature-{feature["screen"]}"', 1)[1]
                     stage = chapter.split('<div class="feature-stage">', 1)[1].split('</article>', 1)[0]
+                    motion = motions[feature['screen']]
                     self.assertIn('class="feature-copy"', stage)
-                    self.assertIn('class="shot-stage"', stage)
+                    self.assertIn(f'data-motion="{motion}"', stage)
+                    self.assertIn('class="shot-float"', stage)
+                    self.assertIn('class="shot-book"', stage)
                     self.assertIn(f'/assets/screens/{feature["screen"]}', stage)
+                    if motion == 'flip':
+                        self.assertIn('class="shot-leaf"', stage)
+                        self.assertIn('class="shot-leaf-back"', stage)
+                    else:
+                        self.assertNotIn('class="shot-leaf"', stage)
 
     def test_language_selector_is_in_footer_on_every_page(self):
         for locale in self.site.locales:

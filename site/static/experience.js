@@ -1,6 +1,7 @@
 // Progressive enhancement: content is visible before scripts run and when
-// observers or animation APIs are unavailable. Scroll only toggles header state
-// and, when needed, drives chapter scrub variables as a CSS timeline fallback.
+// observers or animation APIs are unavailable. Scroll toggles header state,
+// scrubs sticky chapter copy when view timelines are missing, and drives
+// per-shot motions (mushaf flip, dzikir tap, qibla turn, fasting check).
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const desktop = window.matchMedia("(min-width: 900px)");
 const animations = new Set();
@@ -11,6 +12,11 @@ const chapterVars = [
   "--chapter-shot-opacity",
   "--chapter-shot-y",
   "--chapter-shot-scale",
+  "--shot-flip",
+  "--shot-tap",
+  "--shot-turn",
+  "--shot-check-y",
+  "--shot-check-scale",
 ];
 
 function supportsViewTimeline() {
@@ -43,9 +49,52 @@ function chapterProgress(chapter) {
   return Math.min(1, Math.max(0, -rect.top / travel));
 }
 
-function applyChapterScrub(chapter, progress) {
-  const peak = 1 - Math.min(1, Math.abs(progress - 0.5) * 2.4);
+function easeInOut(t) {
+  return t * t * (3 - 2 * t);
+}
+
+// Three discrete mushaf turns across the sticky track; hinge angle is degrees.
+function mushafFlipAngle(progress) {
+  const start = 0.16;
+  const end = 0.78;
+  const t = Math.min(1, Math.max(0, (progress - start) / (end - start)));
+  const pages = 3;
+  const x = t * pages;
+  const local = x - Math.floor(x);
+  // Hold briefly closed at the end of the last page.
+  if (t >= 1) return 0;
+  return -(easeInOut(local) * 180);
+}
+
+function applyShotMotion(chapter, progress) {
+  const kind = chapter.querySelector(".shot-stage")?.dataset.motion;
+  if (kind === "flip") {
+    chapter.style.setProperty("--shot-flip", `${mushafFlipAngle(progress).toFixed(2)}deg`);
+    return;
+  }
+  if (kind === "tap") {
+    // Soft counting pulses while the chapter is pinned mid-scroll.
+    const pulse = 0.5 + 0.5 * Math.sin(progress * Math.PI * 8);
+    const mid = 1 - Math.min(1, Math.abs(progress - 0.5) * 2.2);
+    chapter.style.setProperty("--shot-tap", (1 + pulse * mid * 0.045).toFixed(4));
+    return;
+  }
+  if (kind === "turn") {
+    chapter.style.setProperty("--shot-turn", `${((progress - 0.5) * 28).toFixed(2)}deg`);
+    return;
+  }
+  if (kind === "check") {
+    const mid = 1 - Math.min(1, Math.abs(progress - 0.5) * 2.2);
+    chapter.style.setProperty("--shot-check-y", `${((0.5 - progress) * 20).toFixed(2)}px`);
+    chapter.style.setProperty("--shot-check-scale", (0.96 + mid * 0.06).toFixed(4));
+  }
+}
+
+function applyChapterScrub(chapter, progress, scrubCopy) {
   chapter.style.setProperty("--chapter-progress", progress.toFixed(4));
+  applyShotMotion(chapter, progress);
+  if (!scrubCopy) return;
+  const peak = 1 - Math.min(1, Math.abs(progress - 0.5) * 2.4);
   chapter.style.setProperty("--chapter-copy-opacity", (0.2 + peak * 0.8).toFixed(4));
   chapter.style.setProperty("--chapter-copy-y", `${((0.5 - progress) * 40).toFixed(2)}px`);
   chapter.style.setProperty("--chapter-shot-opacity", (0.4 + peak * 0.6).toFixed(4));
@@ -61,12 +110,23 @@ function setupChapterScrub() {
   let frame = 0;
   function update() {
     frame = 0;
-    if (motion.matches || !desktop.matches || supportsViewTimeline()) {
+    if (motion.matches || !desktop.matches) {
       clearChapterScrub(features, chapters);
       return;
     }
-    features.classList.add("js-chapter-scrub");
-    for (const chapter of chapters) applyChapterScrub(chapter, chapterProgress(chapter));
+    const scrubCopy = !supportsViewTimeline();
+    features.classList.toggle("js-chapter-scrub", scrubCopy);
+    if (!scrubCopy) {
+      // Drop copy/shot fallback vars; keep motion vars from applyShotMotion.
+      for (const chapter of chapters) {
+        for (const name of chapterVars) {
+          if (name.startsWith("--shot-")) continue;
+          if (name === "--chapter-progress") continue;
+          chapter.style.removeProperty(name);
+        }
+      }
+    }
+    for (const chapter of chapters) applyChapterScrub(chapter, chapterProgress(chapter), scrubCopy);
   }
 
   function schedule() {

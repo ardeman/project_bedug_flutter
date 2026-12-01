@@ -50,6 +50,11 @@ function setup({
     classList: {
       add(name) { features.classes.add(name); },
       remove(name) { features.classes.delete(name); },
+      toggle(name, force) {
+        if (force) features.classes.add(name);
+        else features.classes.delete(name);
+        return force;
+      },
     },
   };
   const hero = element('hero');
@@ -57,6 +62,7 @@ function setup({
   const download = element('download');
   const featureChapter = element('feature-quran');
   featureChapter.getBoundingClientRect = () => chapterRect;
+  featureChapter.querySelector = selector => selector === '.shot-stage' ? { dataset: { motion: 'flip' } } : null;
   const links = [element('features'), element('download')];
   const chapterLinks = [element('feature-quran'), element('feature-dzikir')];
   const menuScrolls = [];
@@ -68,6 +74,7 @@ function setup({
   }
   const chapters = { 'feature-quran': featureChapter, 'feature-dzikir': element('feature-dzikir') };
   chapters['feature-dzikir'].getBoundingClientRect = () => chapterRect;
+  chapters['feature-dzikir'].querySelector = selector => selector === '.shot-stage' ? { dataset: { motion: 'tap' } } : null;
   const summary = { focused: false, focus() { this.focused = true; } };
   const language = { open: true, contains: target => target === summary, querySelector: () => summary };
   const document = {
@@ -253,11 +260,20 @@ test('desktop without view timelines scrubs chapter progress from scroll', () =>
   assert.equal(s.featureChapter.style.props['--chapter-copy-y'], '20.00px');
 });
 
-test('view timelines and reduced motion leave chapter scrub variables alone', () => {
-  const withTimeline = setup({ desktop: true, viewTimeline: true });
-  assert.equal(withTimeline.features.classes.has('js-chapter-scrub'), false);
-  assert.deepEqual(withTimeline.featureChapter.style.props, {});
+test('view timelines still scrub mushaf flip while skipping copy fallback vars', () => {
+  const s = setup({ desktop: true, viewTimeline: true, chapterRect: { top: -400, height: 1600 } });
+  assert.equal(s.features.classes.has('js-chapter-scrub'), false);
+  assert.equal(s.featureChapter.style.props['--chapter-progress'], '0.5000');
+  assert.match(s.featureChapter.style.props['--shot-flip'], /^-\d+\.\d+deg$/);
+  assert.notEqual(s.featureChapter.style.props['--shot-flip'], '0.00deg');
+  assert.equal(s.featureChapter.style.props['--chapter-copy-opacity'], undefined);
+  s.chapterRect.top = 0;
+  s.events['window-scroll']();
+  s.flushRaf();
+  assert.equal(s.featureChapter.style.props['--shot-flip'], '0.00deg');
+});
 
+test('reduced motion leaves chapter scrub variables alone', () => {
   const reduced = setup({ desktop: true, viewTimeline: false, reduced: true });
   assert.equal(reduced.features.classes.has('js-chapter-scrub'), false);
   assert.deepEqual(reduced.featureChapter.style.props, {});

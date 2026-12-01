@@ -322,20 +322,53 @@ class Site:
         s = self.strings[loc]
         # Screens exist in Indonesian and English (site/screens.sh).
         suffix = "-id" if loc == "id" else ""
-        return "".join(
-            render_template(
-                'showcase.html',
-                screen=f['screen'],
-                suffix=suffix,
-                alt_attr=attr(f['alt']),
-                width=SHOT_SIZE[0],
-                height=SHOT_SIZE[1],
-                label=f['label'],
-                title=f['title'],
-                body=f['body'],
+        # Scroll-scrubbed shot motions: mushaf flip, dzikir tap, qibla turn,
+        # fasting check. Unknown screens stay still.
+        motions = {
+            "quran": "flip",
+            "dzikir": "tap",
+            "qibla": "turn",
+            "fasting": "check",
+        }
+        w, h = SHOT_SIZE
+        chapters = []
+        for f in s["features"]["showcase"]:
+            screen = f["screen"]
+            motion = motions.get(screen, "still")
+            src = f"/assets/screens/{screen}{suffix}.webp"
+            alt_attr = attr(f["alt"])
+            img = (
+                f'<img class="shot" src="{src}" alt="{alt_attr}" '
+                f'width="{w}" height="{h}" loading="lazy">'
             )
-            for f in s["features"]["showcase"]
-        )
+            if motion == "flip":
+                # Leaf reuses the same mushaf frame; the cream back sells the turn.
+                book = (
+                    f'<div class="shot-book">'
+                    f'<img class="shot shot-base" src="{src}" alt="{alt_attr}" '
+                    f'width="{w}" height="{h}" loading="lazy">'
+                    f'<div class="shot-leaf" aria-hidden="true">'
+                    f'<img class="shot-leaf-front" src="{src}" alt="" '
+                    f'width="{w}" height="{h}" loading="lazy">'
+                    f'<span class="shot-leaf-back"></span>'
+                    f"</div></div>"
+                )
+            else:
+                book = f'<div class="shot-book">{img}</div>'
+            # Float carries enter/exit motion; the book carries flip/tap/turn.
+            shot = f'<div class="shot-float">{book}</div>'
+            chapters.append(
+                render_template(
+                    "showcase.html",
+                    screen=screen,
+                    motion=motion,
+                    shot=shot,
+                    label=f["label"],
+                    title=f["title"],
+                    body=f["body"],
+                )
+            )
+        return "".join(chapters)
 
     def home(self, loc):
         s = self.strings[loc]
