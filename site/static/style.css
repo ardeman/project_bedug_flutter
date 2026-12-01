@@ -910,13 +910,15 @@ img {
   filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55));
 }
 
-/* Dzikir: stacked counter frames, scrubbed like the mushaf flipbook. */
-.shot-count {
+/* Dzikir / Qibla: stacked device frames, scrubbed like the mushaf flipbook. */
+.shot-count,
+.shot-turn {
   display: grid;
   place-items: center;
 }
 
-.shot-count > .shot {
+.shot-count > .shot,
+.shot-turn > .shot {
   grid-area: 1 / 1;
   margin: 0;
   opacity: 0;
@@ -924,7 +926,8 @@ img {
   will-change: opacity;
 }
 
-.shot-count > .shot.is-on {
+.shot-count > .shot.is-on,
+.shot-turn > .shot.is-on {
   opacity: 1;
 }
 
@@ -995,10 +998,6 @@ img {
 [data-motion="tap"] .shot-book,
 [data-motion="count"] .shot-book {
   transform: scale(var(--shot-tap, 1));
-}
-
-[data-motion="turn"] .shot-book {
-  transform: rotate(var(--shot-turn, 0deg));
 }
 
 [data-motion="check"] .shot-book {
@@ -1090,9 +1089,10 @@ img {
     object-fit: contain;
   }
 
-  /* Quran + Dzikir: center copy + devices as one stack under the pills. */
+  /* Quran + Dzikir + Qibla: center copy + devices as one stack under the pills. */
   .feature:has([data-motion="flip"]) .feature-stage,
-  .feature:has([data-motion="count"]) .feature-stage {
+  .feature:has([data-motion="count"]) .feature-stage,
+  .feature:has([data-motion="turn"]) .feature-stage {
     grid-template-rows: auto auto;
     align-content: center;
     gap: clamp(12px, 2vh, 20px);
@@ -1120,7 +1120,8 @@ img {
     max-height: none;
   }
 
-  .feature:has([data-motion="count"]) .shot-stage {
+  .feature:has([data-motion="count"]) .shot-stage,
+  .feature:has([data-motion="turn"]) .shot-stage {
     width: min(100%, 26rem);
     height: auto;
     max-height: none;
@@ -1128,13 +1129,16 @@ img {
   }
 
   .feature:has([data-motion="count"]) .shot-float,
-  .feature:has([data-motion="count"]) .shot-framed {
+  .feature:has([data-motion="count"]) .shot-framed,
+  .feature:has([data-motion="turn"]) .shot-float,
+  .feature:has([data-motion="turn"]) .shot-framed {
     width: auto;
     max-width: min(100%, 26rem);
     max-height: min(70svh, 40rem);
   }
 
-  .feature:has([data-motion="count"]) .shot-framed .shot {
+  .feature:has([data-motion="count"]) .shot-framed .shot,
+  .feature:has([data-motion="turn"]) .shot-framed .shot {
     width: auto;
     max-width: 100%;
     max-height: min(70svh, 40rem);

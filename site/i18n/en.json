@@ -83,7 +83,7 @@
       {
         "screen": "qibla",
         "label": "Qibla",
-        "alt": "The Qibla compass in Jakarta, pointing 295 degrees, 7,920 km from the Kaaba",
+        "alt": "The Qibla compass in Jakarta turning from north until the Kaaba is straight up, 7,920 km away",
         "title": "Find it with or without a compass.",
         "body": "On a phone, turn until the Kaaba crowns the dial. On a computer, get the bearing, distance and where it sits from the sun."
       },

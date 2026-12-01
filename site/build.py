@@ -81,8 +81,14 @@ PHONE_FLIP_SIZE = PHONE_FRAME_SIZE
 QURAN_FLIP_FRAMES = 81
 # Al-Ikhlas counter steps (0..3) from dzikir_count_frames_test.dart.
 DZIKIR_COUNT_FRAMES = 4
-# Single-phone chapters that ship with the Apple bezel already baked in.
-FRAMED_PHONE_SCREENS = frozenset({"dzikir"})
+# Compass turn into the Jakarta Qibla from qibla_turn_frames_test.dart.
+QIBLA_TURN_FRAMES = 81
+# Single-phone chapters that ship Apple-bezel scrub stacks.
+# screen -> (motion class, frame count, webp prefix, stack class)
+FRAMED_PHONE_SCRUBS = {
+    "dzikir": ("count", DZIKIR_COUNT_FRAMES, "dzikir-count", "shot-count"),
+    "qibla": ("turn", QIBLA_TURN_FRAMES, "qibla-turn", "shot-turn"),
+}
 
 PAGES = ("home", "privacy", "terms", "changelog")
 
@@ -334,13 +340,15 @@ class Site:
         s = self.strings[loc]
         # Screens exist in Indonesian and English (site/screens.sh).
         suffix = "-id" if loc == "id" else ""
-        # Scroll-scrubbed shot motions. Quran scrubs real mushaf flip frames.
+        # Scroll-scrubbed shot motions. Quran/Dzikir/Qibla scrub real frames.
         motions = {
             "quran": "flip",
             "dzikir": "count",
             "qibla": "turn",
             "fasting": "check",
         }
+        for screen, (motion_name, _, _, _) in FRAMED_PHONE_SCRUBS.items():
+            motions[screen] = motion_name
         w, h = SHOT_SIZE
         pw, ph = PHONE_FLIP_SIZE
         fw, fh = PHONE_FRAME_SIZE
@@ -386,22 +394,23 @@ class Site:
                     f"{flip_stack('phone', pw, ph, alt_attr)}"
                     f"</div>"
                 )
-            elif screen in FRAMED_PHONE_SCREENS:
-                # Counter steps in the same Apple iPhone bezel as Quran phones.
+            elif screen in FRAMED_PHONE_SCRUBS:
+                # Counter / compass steps in the same Apple iPhone bezel.
+                _, frame_count, prefix, stack = FRAMED_PHONE_SCRUBS[screen]
                 frames = []
-                for i in range(DZIKIR_COUNT_FRAMES):
+                for i in range(frame_count):
                     on = " is-on" if i == 0 else ""
                     frame_alt = alt_attr if i == 0 else ""
                     hidden = "" if i == 0 else ' aria-hidden="true"'
                     frames.append(
                         f'<img class="shot{on}" data-frame="{i}" '
-                        f'src="/assets/screens/dzikir-count-{i}{suffix}.webp" '
+                        f'src="/assets/screens/{prefix}-{i}{suffix}.webp" '
                         f'alt="{frame_alt}" width="{fw}" height="{fh}" '
                         f'loading="eager"{hidden}>'
                     )
                 book = (
-                    f'<div class="shot-book shot-framed shot-count" '
-                    f'data-frames="{DZIKIR_COUNT_FRAMES}">'
+                    f'<div class="shot-book shot-framed {stack}" '
+                    f'data-frames="{frame_count}">'
                     f'{"".join(frames)}</div>'
                 )
             else:

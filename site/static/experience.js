@@ -39,7 +39,7 @@ function clearChapterScrub(features, chapters) {
   if (features) features.classList.remove("js-chapter-scrub");
   for (const chapter of chapters) {
     for (const name of chapterVars) chapter.style.removeProperty(name);
-    // Rest flip/count stacks on the opening frame when scrubbing is off.
+    // Rest flip/count/turn stacks on the opening frame when scrubbing is off.
     const flip = chapter.querySelector(".shot-duo[data-frames]");
     if (flip) {
       delete flip.dataset.activeFrame;
@@ -49,6 +49,11 @@ function clearChapterScrub(features, chapters) {
     if (count) {
       delete count.dataset.activeFrame;
       applyCountFrames(chapter, 0);
+    }
+    const turn = chapter.querySelector(".shot-turn[data-frames]");
+    if (turn) {
+      delete turn.dataset.activeFrame;
+      applyTurnFrames(chapter, 0);
     }
   }
 }
@@ -105,6 +110,13 @@ function applyCountFrames(chapter, progress) {
   setActiveFrame(book, flipFrameIndex(progress, frameCount));
 }
 
+function applyTurnFrames(chapter, progress) {
+  const book = chapter.querySelector(".shot-turn[data-frames]");
+  if (!book) return;
+  const frameCount = Number(book.dataset.frames) || 1;
+  setActiveFrame(book, flipFrameIndex(progress, frameCount));
+}
+
 function applyShotMotion(chapter, progress) {
   const kind = chapter.querySelector(".shot-stage")?.dataset.motion;
   if (kind === "flip") {
@@ -123,7 +135,7 @@ function applyShotMotion(chapter, progress) {
     return;
   }
   if (kind === "turn") {
-    chapter.style.setProperty("--shot-turn", `${((progress - 0.5) * 28).toFixed(2)}deg`);
+    applyTurnFrames(chapter, progress);
     return;
   }
   if (kind === "check") {

@@ -75,7 +75,11 @@ function setup({
     return null;
   };
   const links = [element('features'), element('download')];
-  const chapterLinks = [element('feature-quran'), element('feature-dzikir')];
+  const chapterLinks = [
+    element('feature-quran'),
+    element('feature-dzikir'),
+    element('feature-qibla'),
+  ];
   const menuScrolls = [];
   const menu = { getBoundingClientRect: () => ({ left: 20, right: 370, width: 350 }), scrollBy: options => menuScrolls.push(options) };
   for (const link of chapterLinks) {
@@ -83,7 +87,11 @@ function setup({
     link.rect = { left: 28, right: 250, width: 222 };
     link.getBoundingClientRect = () => link.rect;
   }
-  const chapters = { 'feature-quran': featureChapter, 'feature-dzikir': element('feature-dzikir') };
+  const chapters = {
+    'feature-quran': featureChapter,
+    'feature-dzikir': element('feature-dzikir'),
+    'feature-qibla': element('feature-qibla'),
+  };
   const countBook = {
     dataset: { frames: '4' },
     querySelectorAll: () => [],
@@ -93,9 +101,23 @@ function setup({
     if (selector === '.shot-stage') return { dataset: { motion: 'count' } };
     if (selector === '.shot-count[data-frames]') return countBook;
     if (selector === '.shot-duo[data-frames]') return null;
+    if (selector === '.shot-turn[data-frames]') return null;
     return null;
   };
   chapters['feature-dzikir']._countBook = countBook;
+  const turnBook = {
+    dataset: { frames: '81' },
+    querySelectorAll: () => [],
+  };
+  chapters['feature-qibla'].getBoundingClientRect = () => chapterRect;
+  chapters['feature-qibla'].querySelector = selector => {
+    if (selector === '.shot-stage') return { dataset: { motion: 'turn' } };
+    if (selector === '.shot-turn[data-frames]') return turnBook;
+    if (selector === '.shot-duo[data-frames]') return null;
+    if (selector === '.shot-count[data-frames]') return null;
+    return null;
+  };
+  chapters['feature-qibla']._turnBook = turnBook;
   const summary = { focused: false, focus() { this.focused = true; } };
   const language = { open: true, contains: target => target === summary, querySelector: () => summary };
   const document = {
@@ -104,7 +126,11 @@ function setup({
       if (selector.startsWith('.hero-copy')) return [hero];
       if (selector.startsWith('.top-nav')) return links;
       if (selector.startsWith('.feature-links')) return chapterLinks;
-      if (selector === '.feature') return home ? [featureChapter, chapters['feature-dzikir']] : [];
+      if (selector === '.feature') {
+        return home
+          ? [featureChapter, chapters['feature-dzikir'], chapters['feature-qibla']]
+          : [];
+      }
       return [feature];
     },
     querySelector(selector) {
@@ -213,7 +239,7 @@ test('chapter navigation tracks the visible app screen independently of main nav
   const observer = s.observersCreated[2];
   const quran = s.chapters['feature-quran'];
   const dzikir = s.chapters['feature-dzikir'];
-  assert.equal(observer.targets.size, 2);
+  assert.equal(observer.targets.size, 3);
   observer.callback([{ target: quran, isIntersecting: true }]);
   assert.equal(s.chapterLinks[0].attributes['aria-current'], 'location');
   observer.callback([{ target: quran, isIntersecting: false }, { target: dzikir, isIntersecting: true }]);
@@ -320,6 +346,17 @@ test('view timelines still scrub quran flip while skipping copy fallback vars', 
 test('view timelines scrub dzikir counter frames while skipping copy fallback vars', () => {
   const s = setup({ desktop: true, viewTimeline: true, chapterRect: { top: -400, height: 1600 } });
   const book = s.chapters['feature-dzikir']._countBook;
+  assert.match(book.dataset.activeFrame, /^\d+$/);
+  assert.notEqual(book.dataset.activeFrame, '0');
+  s.chapterRect.top = 0;
+  s.events['window-scroll']();
+  s.flushRaf();
+  assert.equal(book.dataset.activeFrame, '0');
+});
+
+test('view timelines scrub qibla turn frames while skipping copy fallback vars', () => {
+  const s = setup({ desktop: true, viewTimeline: true, chapterRect: { top: -400, height: 1600 } });
+  const book = s.chapters['feature-qibla']._turnBook;
   assert.match(book.dataset.activeFrame, /^\d+$/);
   assert.notEqual(book.dataset.activeFrame, '0');
   s.chapterRect.top = 0;

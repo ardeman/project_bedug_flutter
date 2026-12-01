@@ -73,7 +73,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf -- "${tmp:?}"' EXIT
 
 # Soft CSS phone chrome (border-radius) until these chapters get real frames.
-for screen in quran qibla fasting; do
+for screen in quran fasting; do
   for suffix in "" -id; do
     # 600 px wide shows sharp at the page's 300 px on 2x screens.
     cwebp -quiet -q 78 -resize 600 0 "$src/iphone/$screen$suffix.png" -o "$out/$screen$suffix.webp"
@@ -97,6 +97,22 @@ done
 # Still export a single framed still for any non-scrub callers.
 cp "$out/dzikir-count-0.webp" "$out/dzikir.webp"
 cp "$out/dzikir-count-0-id.webp" "$out/dzikir-id.webp"
+
+# Qibla compass turn: same Apple iPhone bezel.
+# Goldens from tool/screenshots/qibla_turn_frames_test.dart.
+rm -f "$out"/qibla-turn-*.webp
+for frame in $(seq 0 80); do
+  for suffix in "" -id; do
+    frame_device iphone \
+      "$src/iphone/qibla-turn-$frame$suffix.png" \
+      "$tmp/qibla-turn-$frame$suffix.png"
+    cwebp -quiet -q 78 -resize 420 0 \
+      "$tmp/qibla-turn-$frame$suffix.png" \
+      -o "$out/qibla-turn-$frame$suffix.webp"
+  done
+done
+cp "$out/qibla-turn-0.webp" "$out/qibla.webp"
+cp "$out/qibla-turn-0-id.webp" "$out/qibla-id.webp"
 
 # Real mushaf page-turn frames in iPhone + iPad product bezels.
 # Drop older shorter sequences so stale frames cannot linger in dist.

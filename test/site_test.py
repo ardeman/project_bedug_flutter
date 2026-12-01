@@ -194,6 +194,15 @@ class LandingPageTest(unittest.TestCase):
                         self.assertIn('height="859"', stage)
                         self.assertNotIn('class="shot-duo"', stage)
                         self.assertNotIn('class="shot-leaf"', stage)
+                    elif feature['screen'] == 'qibla':
+                        self.assertIn('class="shot-book shot-framed shot-turn"', stage)
+                        self.assertIn('data-frames="81"', stage)
+                        self.assertIn('/assets/screens/qibla-turn-0', stage)
+                        self.assertIn('/assets/screens/qibla-turn-80', stage)
+                        self.assertIn('width="420"', stage)
+                        self.assertIn('height="859"', stage)
+                        self.assertNotIn('class="shot-duo"', stage)
+                        self.assertNotIn('class="shot-leaf"', stage)
                     else:
                         self.assertIn(f'/assets/screens/{feature["screen"]}', stage)
                         self.assertIn('class="shot-book"', stage)
