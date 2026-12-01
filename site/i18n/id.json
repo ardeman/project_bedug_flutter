@@ -16,7 +16,7 @@
   },
   "meta": {
     "title": "Bedug · Jadwal salat, Al-Qur'an, kiblat dan kalender Hijriah",
-    "description": "Bedug adalah aplikasi jadwal salat gratis dengan pengingat, Al-Qur'an, dzikir dan doa, kalender Hijriah, hitung mundur Ramadan, kalkulator zakat dan kompas kiblat. Privat, offline, dan pas di iPhone, iPad, Android dan Mac."
+    "description": "Bedug adalah aplikasi jadwal salat gratis dengan pengingat, Al-Qur'an, zikir dan doa, kalender Hijriah, hitung mundur Ramadan, kalkulator zakat dan kompas kiblat. Privat, offline, dan pas di iPhone, iPad, Android dan Mac."
   },
   "prayers": {
     "fajr": "Subuh",
@@ -57,7 +57,7 @@
   "hero": {
     "eyebrow": "Ritme yang lebih tenang, setiap hari",
     "title": "Bedug masjid, di sakumu.",
-    "lead": "Sebelum azan, masjid di seluruh Nusantara menabuh bedug. Aplikasi ini melakukan tugas yang sama: memberi tahu kapan salat berikutnya di mana pun kamu berada, dan menyimpan Al-Qur'an, dzikir, dan arah kiblat di dekatmu untuk waktu di antaranya.",
+    "lead": "Sebelum azan, masjid di seluruh Nusantara menabuh bedug. Aplikasi ini melakukan tugas yang sama: memberi tahu kapan salat berikutnya di mana pun kamu berada, dan menyimpan Al-Qur'an, zikir, dan arah kiblat di dekatmu untuk waktu di antaranya.",
     "cta_download": "Unduh",
     "cta_infaq": "Berinfak",
     "note": "Gratis di iPhone, iPad, Android dan Mac. Tanpa iklan, tanpa akun, dan bisa dipakai tanpa internet."
@@ -75,8 +75,8 @@
       },
       {
         "screen": "dzikir",
-        "label": "Dzikir",
-        "alt": "Kartu dzikir pagi berisi Ayat Kursi, transliterasinya, dan hitungan satu",
+        "label": "Zikir",
+        "alt": "Kartu zikir pagi untuk Al-Ikhlas dengan transliterasinya dan penghitung 3×",
         "title": "Hitungannya ada di kartu.",
         "body": "Kumpulan pagi dan petang dengan Arab, transliterasi, dan terjemahan — ketuk untuk menghitung, tekan lama untuk mulai lagi."
       },
@@ -115,7 +115,7 @@
       },
       {
         "title": "Doa dan Asmaul Husna",
-        "body": "Dzikir setelah salat, doa harian untuk bangun tidur, makan, dan bepergian, serta 99 nama Allah."
+        "body": "Zikir setelah salat, doa harian untuk bangun tidur, makan, dan bepergian, serta 99 nama Allah."
       },
       {
         "title": "Zakat",
@@ -230,7 +230,7 @@
           "<strong>Lokasi.</strong> Saat deteksi otomatis aktif, Bedug meminta lokasi dari perangkatmu untuk menghitung jadwal salat dan arah kiblat. Koordinat itu digunakan di perangkatmu dan tidak dikirim kepada kami. Untuk menampilkan nama kotamu, Bedug memakai layanan geocoding bawaan perangkat, yang mengirim koordinat ke Apple (di iOS dan macOS) atau Google (di Android); lihat kebijakan privasi <a href=\"{apple_privacy}\">Apple</a> dan <a href=\"{google_privacy}\">Google</a>. Jika kamu mematikan deteksi otomatis dan memilih kota, Bedug tidak menggunakan lokasimu.",
           "<strong>Kompas.</strong> Kompas kiblat membaca sensor arah perangkatmu. Hasilnya hanya digunakan di perangkatmu.",
           "<strong>Pengaturan dan data ibadahmu.</strong> Metode perhitungan, kota, bahasa, tema dan pilihan notifikasimu, penanda Al-Qur'an, posisi bacaan terakhir dan rencana khatam, serta catatan puasamu disimpan di perangkatmu dan terhapus saat kamu menghapus aplikasi. Kalkulator zakat hanya menyimpan harga emas dan besaran fitrah yang kamu masukkan; harta yang kamu miliki tidak pernah disimpan.",
-          "<strong>Notifikasi.</strong> Pengingat salat, dzikir, puasa dan hari besar Hijriah dijadwalkan di perangkatmu. Tidak ada server yang mengirimkannya.",
+          "<strong>Notifikasi.</strong> Pengingat salat, zikir, puasa dan hari besar Hijriah dijadwalkan di perangkatmu. Tidak ada server yang mengirimkannya.",
           "<strong>Widget layar utama.</strong> Aplikasi memberikan jadwal salat dan ayat beberapa hari ke depan ke widget-nya di perangkatmu. Data itu tetap di perangkatmu.",
           "<strong>CarPlay dan Android Auto.</strong> Saat ponsel terhubung ke layar mobil, Bedug menampilkan salat berikutnya, hitung mundur, dan jadwal hari ini dari jadwal di perangkat yang sama dengan widget. Tidak ada yang dikirim keluar perangkat untuk itu."
         ]
@@ -309,7 +309,7 @@
       {
         "heading": "Teks Al-Qur'an dan konten lainnya",
         "body": [
-          "Teks Al-Qur'an adalah teks Utsmani dari <a href=\"{tanzil}\">Tanzil</a>, ditampilkan apa adanya dengan lisensi Creative Commons Attribution 3.0. Terjemahannya berasal dari Tanzil untuk penggunaan nonkomersial, dan dzikir, doa, serta konten lainnya berasal dari sumber yang dicantumkan di aplikasi. Masing-masing tetap mengikuti lisensinya sendiri, jadi jangan menyalinnya dari Bedug untuk keperluan komersial."
+          "Teks Al-Qur'an adalah teks Utsmani dari <a href=\"{tanzil}\">Tanzil</a>, ditampilkan apa adanya dengan lisensi Creative Commons Attribution 3.0. Terjemahannya berasal dari Tanzil untuk penggunaan nonkomersial, dan zikir, doa, serta konten lainnya berasal dari sumber yang dicantumkan di aplikasi. Masing-masing tetap mengikuti lisensinya sendiri, jadi jangan menyalinnya dari Bedug untuk keperluan komersial."
         ]
       },
       {

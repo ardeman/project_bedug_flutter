@@ -160,7 +160,7 @@ class LandingPageTest(unittest.TestCase):
     def test_feature_chapters_use_sticky_stage_markup(self):
         motions = {
             'quran': 'flip',
-            'dzikir': 'tap',
+            'dzikir': 'count',
             'qibla': 'turn',
             'fasting': 'check',
         }
@@ -185,10 +185,20 @@ class LandingPageTest(unittest.TestCase):
                         self.assertIn('/assets/screens/quran-ipad-flip-0', stage)
                         self.assertIn('/assets/screens/quran-flip-80', stage)
                         self.assertNotIn('class="shot-leaf"', stage)
+                    elif feature['screen'] == 'dzikir':
+                        self.assertIn('class="shot-book shot-framed shot-count"', stage)
+                        self.assertIn('data-frames="4"', stage)
+                        self.assertIn('/assets/screens/dzikir-count-0', stage)
+                        self.assertIn('/assets/screens/dzikir-count-3', stage)
+                        self.assertIn('width="420"', stage)
+                        self.assertIn('height="859"', stage)
+                        self.assertNotIn('class="shot-duo"', stage)
+                        self.assertNotIn('class="shot-leaf"', stage)
                     else:
                         self.assertIn(f'/assets/screens/{feature["screen"]}', stage)
                         self.assertIn('class="shot-book"', stage)
                         self.assertNotIn('class="shot-duo"', stage)
+                        self.assertNotIn('class="shot-framed"', stage)
                         self.assertNotIn('class="shot-leaf"', stage)
 
     def test_language_selector_is_in_footer_on_every_page(self):

@@ -84,8 +84,18 @@ function setup({
     link.getBoundingClientRect = () => link.rect;
   }
   const chapters = { 'feature-quran': featureChapter, 'feature-dzikir': element('feature-dzikir') };
+  const countBook = {
+    dataset: { frames: '4' },
+    querySelectorAll: () => [],
+  };
   chapters['feature-dzikir'].getBoundingClientRect = () => chapterRect;
-  chapters['feature-dzikir'].querySelector = selector => selector === '.shot-stage' ? { dataset: { motion: 'tap' } } : null;
+  chapters['feature-dzikir'].querySelector = selector => {
+    if (selector === '.shot-stage') return { dataset: { motion: 'count' } };
+    if (selector === '.shot-count[data-frames]') return countBook;
+    if (selector === '.shot-duo[data-frames]') return null;
+    return null;
+  };
+  chapters['feature-dzikir']._countBook = countBook;
   const summary = { focused: false, focus() { this.focused = true; } };
   const language = { open: true, contains: target => target === summary, querySelector: () => summary };
   const document = {
@@ -305,6 +315,17 @@ test('view timelines still scrub quran flip while skipping copy fallback vars', 
   s.events['window-scroll']();
   s.flushRaf();
   assert.equal(s.featureChapter.querySelector('.shot-duo[data-frames]').dataset.activeFrame, '0');
+});
+
+test('view timelines scrub dzikir counter frames while skipping copy fallback vars', () => {
+  const s = setup({ desktop: true, viewTimeline: true, chapterRect: { top: -400, height: 1600 } });
+  const book = s.chapters['feature-dzikir']._countBook;
+  assert.match(book.dataset.activeFrame, /^\d+$/);
+  assert.notEqual(book.dataset.activeFrame, '0');
+  s.chapterRect.top = 0;
+  s.events['window-scroll']();
+  s.flushRaf();
+  assert.equal(book.dataset.activeFrame, '0');
 });
 
 test('reduced motion leaves chapter scrub variables alone', () => {

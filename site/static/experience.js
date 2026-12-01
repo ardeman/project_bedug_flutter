@@ -1,7 +1,7 @@
 // Progressive enhancement: content is visible before scripts run and when
 // observers or animation APIs are unavailable. Scroll toggles header state,
 // scrubs sticky chapter copy when view timelines are missing, and drives
-// per-shot motions (quran flip frames, dzikir tap, qibla turn, fasting check).
+// per-shot motions (quran flip frames, dzikir count, qibla turn, fasting check).
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const desktop = window.matchMedia("(min-width: 900px)");
 const animations = new Set();
@@ -39,11 +39,16 @@ function clearChapterScrub(features, chapters) {
   if (features) features.classList.remove("js-chapter-scrub");
   for (const chapter of chapters) {
     for (const name of chapterVars) chapter.style.removeProperty(name);
-    // Rest flip stacks on the opening frame when scrubbing is off.
-    const book = chapter.querySelector(".shot-duo[data-frames]");
-    if (book) {
-      delete book.dataset.activeFrame;
+    // Rest flip/count stacks on the opening frame when scrubbing is off.
+    const flip = chapter.querySelector(".shot-duo[data-frames]");
+    if (flip) {
+      delete flip.dataset.activeFrame;
       applyFlipFrames(chapter, 0);
+    }
+    const count = chapter.querySelector(".shot-count[data-frames]");
+    if (count) {
+      delete count.dataset.activeFrame;
+      applyCountFrames(chapter, 0);
     }
   }
 }
@@ -58,25 +63,24 @@ function easeInOut(t) {
   return t * t * (3 - 2 * t);
 }
 
-// Continuous mushaf flip: scrub dense framed device shots like a flipbook.
+// Scrub framed device shots like a flipbook (mushaf curl or dzikir counts).
 function flipFrameIndex(progress, frameCount) {
   const start = 0.02;
   const end = 0.98;
   const t = Math.min(1, Math.max(0, (progress - start) / (end - start)));
-  // Nearest frame — dissolving between curl poses ghosts and looks jumpy.
+  // Nearest frame — dissolving between poses ghosts and looks jumpy.
   return Math.min(frameCount - 1, Math.round(t * Math.max(frameCount - 1, 0)));
 }
 
-function applyFlipFrames(chapter, progress) {
-  const book = chapter.querySelector(".shot-duo[data-frames]");
-  if (!book) return;
-  const frameCount = Number(book.dataset.frames) || 1;
-  const active = flipFrameIndex(progress, frameCount);
+function setActiveFrame(book, active) {
   const key = String(active);
   if (book.dataset.activeFrame === key) return;
   book.dataset.activeFrame = key;
-  for (const stack of book.querySelectorAll(".shot-flip-stack")) {
-    for (const img of stack.querySelectorAll("[data-frame]")) {
+  const roots = book.querySelectorAll(".shot-flip-stack").length
+    ? book.querySelectorAll(".shot-flip-stack")
+    : [book];
+  for (const root of roots) {
+    for (const img of root.querySelectorAll("[data-frame]")) {
       const on = Number(img.dataset.frame) === active;
       img.style.opacity = on ? "1" : "0";
       img.style.zIndex = on ? "1" : "0";
@@ -87,10 +91,28 @@ function applyFlipFrames(chapter, progress) {
   }
 }
 
+function applyFlipFrames(chapter, progress) {
+  const book = chapter.querySelector(".shot-duo[data-frames]");
+  if (!book) return;
+  const frameCount = Number(book.dataset.frames) || 1;
+  setActiveFrame(book, flipFrameIndex(progress, frameCount));
+}
+
+function applyCountFrames(chapter, progress) {
+  const book = chapter.querySelector(".shot-count[data-frames]");
+  if (!book) return;
+  const frameCount = Number(book.dataset.frames) || 1;
+  setActiveFrame(book, flipFrameIndex(progress, frameCount));
+}
+
 function applyShotMotion(chapter, progress) {
   const kind = chapter.querySelector(".shot-stage")?.dataset.motion;
   if (kind === "flip") {
     applyFlipFrames(chapter, progress);
+    return;
+  }
+  if (kind === "count") {
+    applyCountFrames(chapter, progress);
     return;
   }
   if (kind === "tap") {
@@ -251,6 +273,14 @@ if ("IntersectionObserver" in window) {
     return true;
   }
 
+  // Re-measure after layout/hash settling so the stage ends flush at top: 0
+  // instead of the half-entered state (intro still visible, copy at the fold).
+  function pinFeature(id) {
+    if (!scrollToFeature(id, "instant")) return false;
+    requestAnimationFrame(() => scrollToFeature(id, "instant"));
+    return true;
+  }
+
   for (const link of document.querySelectorAll('.feature-links a[href^="#feature-"]')) {
     link.addEventListener("click", (event) => {
       const id = link.hash.slice(1);
@@ -262,7 +292,7 @@ if ("IntersectionObserver" in window) {
 
   if (/^#feature-/.test(window.location.hash)) {
     const id = window.location.hash.slice(1);
-    const pin = () => scrollToFeature(id, "instant");
+    const pin = () => pinFeature(id);
     if (document.readyState === "complete") requestAnimationFrame(pin);
     else window.addEventListener("load", () => requestAnimationFrame(pin));
   }

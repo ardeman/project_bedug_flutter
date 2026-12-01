@@ -896,6 +896,38 @@ img {
   box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.7);
 }
 
+/* Single-phone chapters with the Apple bezel already in the WebP. */
+.shot-framed,
+.shot-framed .shot {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.shot-framed .shot {
+  /* drop-shadow follows the device alpha, not a rectangular box. */
+  filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55));
+}
+
+/* Dzikir: stacked counter frames, scrubbed like the mushaf flipbook. */
+.shot-count {
+  display: grid;
+  place-items: center;
+}
+
+.shot-count > .shot {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.shot-count > .shot.is-on {
+  opacity: 1;
+}
+
 /* Quran: overlapping framed iPad + iPhone product shots (bezels baked in). */
 .shot-duo {
   position: relative;
@@ -939,14 +971,15 @@ img {
 }
 
 .shot-duo .shot-pad {
-  inset-block: 2% 14%;
+  /* Keep the iPad low in the duo so a tall stage does not open a void under it. */
+  inset-block: 0% 4%;
   inset-inline-start: 0;
   width: 78%;
   z-index: 1;
 }
 
 .shot-duo .shot-phone {
-  inset-block: 4% 0;
+  inset-block: 2% 0;
   inset-inline-end: 1%;
   width: 34%;
   z-index: 2;
@@ -959,7 +992,8 @@ img {
   justify-self: end;
 }
 
-[data-motion="tap"] .shot-book {
+[data-motion="tap"] .shot-book,
+[data-motion="count"] .shot-book {
   transform: scale(var(--shot-tap, 1));
 }
 
@@ -1056,27 +1090,56 @@ img {
     object-fit: contain;
   }
 
-  /* Quran flip: stretch the duo into the leftover stage height.
-     Absolute stacks inside .shot-duo collapse content height, so
-     percentage height only works when the float is stretched, not centered. */
+  /* Quran + Dzikir: center copy + devices as one stack under the pills. */
+  .feature:has([data-motion="flip"]) .feature-stage,
+  .feature:has([data-motion="count"]) .feature-stage {
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: clamp(12px, 2vh, 20px);
+  }
+
   .feature:has([data-motion="flip"]) .shot-stage {
-    width: min(100%, 38rem);
+    width: min(100%, 36rem);
+    height: auto;
+    max-height: none;
     overflow: visible;
-    align-items: stretch;
-    justify-items: center;
+    place-items: center;
   }
 
   .feature:has([data-motion="flip"]) .shot-float {
-    width: min(100%, 38rem);
+    width: min(100%, 36rem);
     height: auto;
     max-height: none;
-    align-self: stretch;
+    align-self: center;
   }
 
   .feature:has([data-motion="flip"]) .shot-duo {
-    width: 100%;
-    height: 100%;
+    width: min(100%, 36rem);
+    /* Cap to the product-shot aspect — stretching opens a void under the iPad. */
+    height: min(52svh, 25rem);
     max-height: none;
+  }
+
+  .feature:has([data-motion="count"]) .shot-stage {
+    width: min(100%, 26rem);
+    height: auto;
+    max-height: none;
+    place-items: center;
+  }
+
+  .feature:has([data-motion="count"]) .shot-float,
+  .feature:has([data-motion="count"]) .shot-framed {
+    width: auto;
+    max-width: min(100%, 26rem);
+    max-height: min(70svh, 40rem);
+  }
+
+  .feature:has([data-motion="count"]) .shot-framed .shot {
+    width: auto;
+    max-width: 100%;
+    max-height: min(70svh, 40rem);
+    height: auto;
+    object-fit: contain;
   }
 }
 

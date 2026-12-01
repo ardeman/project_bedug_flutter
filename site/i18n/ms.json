@@ -76,7 +76,7 @@
       {
         "screen": "dzikir",
         "label": "Zikir",
-        "alt": "Kad zikir pagi dengan Ayat Kursi, transliterasinya dan kiraan satu",
+        "alt": "Kad zikir pagi untuk Al-Ikhlas dengan transliterasinya dan kiraan 3×",
         "title": "Kiraannya ada pada kad.",
         "body": "Kumpulan pagi dan petang dengan Arab, transliterasi dan terjemahan — ketik untuk mengira, tekan lama untuk bermula semula."
       },
@@ -274,7 +274,7 @@
   },
   "terms": {
     "meta_title": "Terma penggunaan · Bedug",
-    "meta_description": "Terma penggunaan Bedug: percuma tanpa iklan, waktu solat ialah hasil kiraan, dan infaq adalah sukarela.",
+    "meta_description": "Terma penggunaan Bedug: percuma tanpa iklan, waktu solat ialah hasil kiraan, dan infak adalah sukarela.",
     "title": "Terma penggunaan",
     "updated": "Berkuat kuasa 4 November 2026",
     "intro": "Terma ini terpakai pada aplikasi Bedug dan laman web ini, yang diterbitkan oleh Ardeman. Dengan menggunakan Bedug, anda bersetuju dengannya. Cara Bedug mengendalikan data anda diterangkan dalam dasar privasi.",
@@ -282,7 +282,7 @@
     "summary": [
       "Bedug percuma, tanpa iklan dan tanpa akaun.",
       "Waktu solat, arah kiblat dan tarikh Hijrah ialah hasil kiraan. Ikut masjid setempat atau pihak berkuasa agama jika berbeza.",
-      "Infaq adalah sukarela, menyokong pembangunan Bedug dan tidak membuka sebarang ciri.",
+      "Infak adalah sukarela, menyokong pembangunan Bedug dan tidak membuka sebarang ciri.",
       "Teks al-Quran, terjemahan dan kandungan lain kekal di bawah lesen masing-masing.",
       "Kod sumber Bedug terbuka di bawah Lesen MIT."
     ],
@@ -302,10 +302,10 @@
         ]
       },
       {
-        "heading": "Infaq",
+        "heading": "Infak",
         "body": [
-          "Infaq adalah sukarela. Ia menyokong pembangunan Bedug dan tidak disalurkan kepada badan amal atau pihak lain. Ia tidak membuka sebarang ciri: Bedug berfungsi sama dengan atau tanpanya.",
-          "Dalam aplikasi Android dan Apple, infaq ialah pembelian dalam aplikasi yang dijual oleh Google Play atau App Store di bawah terma mereka, dan merekalah yang mengendalikan pembayaran dan bayaran balik. Infaq melalui <a href=\"{trakteer}\">Trakteer</a> atau <a href=\"{kofi}\">Ko-fi</a> mengikut terma perkhidmatan tersebut."
+          "Infak adalah sukarela. Ia menyokong pembangunan Bedug dan tidak disalurkan kepada badan amal atau pihak lain. Ia tidak membuka sebarang ciri: Bedug berfungsi sama dengan atau tanpanya.",
+          "Dalam aplikasi Android dan Apple, infak ialah pembelian dalam aplikasi yang dijual oleh Google Play atau App Store di bawah terma mereka, dan merekalah yang mengendalikan pembayaran dan bayaran balik. Infak melalui <a href=\"{trakteer}\">Trakteer</a> atau <a href=\"{kofi}\">Ko-fi</a> mengikut terma perkhidmatan tersebut."
         ]
       },
       {

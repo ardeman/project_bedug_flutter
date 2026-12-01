@@ -73,10 +73,16 @@ def material_icon(name):
 SHOT_SIZE = (600, 1305)
 # Framed landscape iPad flip shots (3000×2300 → 640 wide) from site/screens.sh.
 IPAD_FLIP_SIZE = (640, 491)
-# Framed iPhone flip shots (1350×2760 → 420 wide) from site/screens.sh.
-PHONE_FLIP_SIZE = (420, 859)
+# Framed iPhone shots (1350×2760 → 420 wide) from site/screens.sh.
+PHONE_FRAME_SIZE = (420, 859)
+# Alias kept for the Quran flip stacks (same framed iPhone size).
+PHONE_FLIP_SIZE = PHONE_FRAME_SIZE
 # Dense mid-turn poses + settled next page from quran_flip_frames_test.dart.
 QURAN_FLIP_FRAMES = 81
+# Al-Ikhlas counter steps (0..3) from dzikir_count_frames_test.dart.
+DZIKIR_COUNT_FRAMES = 4
+# Single-phone chapters that ship with the Apple bezel already baked in.
+FRAMED_PHONE_SCREENS = frozenset({"dzikir"})
 
 PAGES = ("home", "privacy", "terms", "changelog")
 
@@ -331,12 +337,13 @@ class Site:
         # Scroll-scrubbed shot motions. Quran scrubs real mushaf flip frames.
         motions = {
             "quran": "flip",
-            "dzikir": "tap",
+            "dzikir": "count",
             "qibla": "turn",
             "fasting": "check",
         }
         w, h = SHOT_SIZE
         pw, ph = PHONE_FLIP_SIZE
+        fw, fh = PHONE_FRAME_SIZE
         iw, ih = IPAD_FLIP_SIZE
         chapters = []
         for f in s["features"]["showcase"]:
@@ -344,10 +351,6 @@ class Site:
             motion = motions.get(screen, "still")
             src = f"/assets/screens/{screen}{suffix}.webp"
             alt_attr = attr(f["alt"])
-            img = (
-                f'<img class="shot" src="{src}" alt="{alt_attr}" '
-                f'width="{w}" height="{h}" loading="lazy">'
-            )
             if motion == "flip":
                 # Real iPhone + iPad flip frames (Apple bezels baked by
                 # site/screens.sh), scrubbed in sync on scroll.
@@ -383,7 +386,29 @@ class Site:
                     f"{flip_stack('phone', pw, ph, alt_attr)}"
                     f"</div>"
                 )
+            elif screen in FRAMED_PHONE_SCREENS:
+                # Counter steps in the same Apple iPhone bezel as Quran phones.
+                frames = []
+                for i in range(DZIKIR_COUNT_FRAMES):
+                    on = " is-on" if i == 0 else ""
+                    frame_alt = alt_attr if i == 0 else ""
+                    hidden = "" if i == 0 else ' aria-hidden="true"'
+                    frames.append(
+                        f'<img class="shot{on}" data-frame="{i}" '
+                        f'src="/assets/screens/dzikir-count-{i}{suffix}.webp" '
+                        f'alt="{frame_alt}" width="{fw}" height="{fh}" '
+                        f'loading="eager"{hidden}>'
+                    )
+                book = (
+                    f'<div class="shot-book shot-framed shot-count" '
+                    f'data-frames="{DZIKIR_COUNT_FRAMES}">'
+                    f'{"".join(frames)}</div>'
+                )
             else:
+                img = (
+                    f'<img class="shot" src="{src}" alt="{alt_attr}" '
+                    f'width="{w}" height="{h}" loading="lazy">'
+                )
                 book = f'<div class="shot-book">{img}</div>'
             # Float carries enter/exit motion; the book carries flip/tap/turn.
             shot = f'<div class="shot-float">{book}</div>'

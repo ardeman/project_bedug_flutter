@@ -22,6 +22,18 @@ class DzikirScreen extends ConsumerStatefulWidget {
   /// Shows [afterPrayerDzikirProvider] instead of the picked collection.
   final bool afterPrayer;
 
+  /// Holds the recitation count on the item at [itemIndex] in the visible
+  /// list for screenshot frames. [element] must be the screen's element.
+  @visibleForTesting
+  static void debugHoldCount(
+    Element element, {
+    required int itemIndex,
+    required int count,
+  }) {
+    final state = (element as StatefulElement).state as _DzikirScreenState;
+    state._debugHoldCount(itemIndex: itemIndex, count: count);
+  }
+
   @override
   ConsumerState<DzikirScreen> createState() => _DzikirScreenState();
 }
@@ -43,6 +55,32 @@ class _DzikirScreenState extends ConsumerState<DzikirScreen> {
     if (!_counts.containsKey(item)) return;
     SelectionFeedback.tick();
     setState(() => _counts.remove(item));
+  }
+
+  /// Holds a count on one visible item without ticking, for landing-page frames.
+  void _debugHoldCount({required int itemIndex, required int count}) {
+    final async = ref.read(
+      widget.afterPrayer
+          ? afterPrayerDzikirProvider
+          : selectedDzikirCollectionProvider,
+    );
+    final collection = async.asData?.value;
+    if (collection == null) {
+      throw StateError('Dzikir collection is not loaded yet');
+    }
+    final items = collection.hasSessions
+        ? collection.itemsFor(_session)
+        : collection.items;
+    if (itemIndex < 0 || itemIndex >= items.length) {
+      throw RangeError.index(itemIndex, items, 'itemIndex');
+    }
+    final item = items[itemIndex];
+    setState(() {
+      _counts
+        ..clear()
+        ..[item] = count.clamp(0, item.repeat);
+      if (count <= 0) _counts.remove(item);
+    });
   }
 
   String _badge(AppLocalizations l10n, DzikirItem item) {

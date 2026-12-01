@@ -171,7 +171,7 @@ abstract class AppLocalizations {
   /// No description provided for @prayerCategorySunnah.
   ///
   /// In id, this message translates to:
-  /// **'Salat sunnah'**
+  /// **'Salat sunah'**
   String get prayerCategorySunnah;
 
   /// No description provided for @prayerCategoryOther.

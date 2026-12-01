@@ -44,7 +44,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get prayerCategoryObligatory => 'Salat wajib';
 
   @override
-  String get prayerCategorySunnah => 'Salat sunnah';
+  String get prayerCategorySunnah => 'Salat sunah';
 
   @override
   String get prayerCategoryOther => 'Waktu lainnya';
