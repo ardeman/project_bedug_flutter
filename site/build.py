@@ -71,6 +71,12 @@ def material_icon(name):
 
 # The iPhone renders (1206 × 2622) scaled to 600 px wide by site/screens.sh.
 SHOT_SIZE = (600, 1305)
+# Framed landscape iPad flip shots (3000×2300 → 640 wide) from site/screens.sh.
+IPAD_FLIP_SIZE = (640, 491)
+# Framed iPhone flip shots (1350×2760 → 420 wide) from site/screens.sh.
+PHONE_FLIP_SIZE = (420, 859)
+# Dense mid-turn poses + settled next page from quran_flip_frames_test.dart.
+QURAN_FLIP_FRAMES = 81
 
 PAGES = ("home", "privacy", "terms", "changelog")
 
@@ -322,8 +328,7 @@ class Site:
         s = self.strings[loc]
         # Screens exist in Indonesian and English (site/screens.sh).
         suffix = "-id" if loc == "id" else ""
-        # Scroll-scrubbed shot motions: mushaf flip, dzikir tap, qibla turn,
-        # fasting check. Unknown screens stay still.
+        # Scroll-scrubbed shot motions. Quran scrubs real mushaf flip frames.
         motions = {
             "quran": "flip",
             "dzikir": "tap",
@@ -331,6 +336,8 @@ class Site:
             "fasting": "check",
         }
         w, h = SHOT_SIZE
+        pw, ph = PHONE_FLIP_SIZE
+        iw, ih = IPAD_FLIP_SIZE
         chapters = []
         for f in s["features"]["showcase"]:
             screen = f["screen"]
@@ -342,16 +349,39 @@ class Site:
                 f'width="{w}" height="{h}" loading="lazy">'
             )
             if motion == "flip":
-                # Leaf reuses the same mushaf frame; the cream back sells the turn.
+                # Real iPhone + iPad flip frames (Apple bezels baked by
+                # site/screens.sh), scrubbed in sync on scroll.
+                pad_alt = attr(f.get("alt_ipad", f["alt"]))
+
+                def flip_stack(kind, width, height, alt_text):
+                    frames = []
+                    for i in range(QURAN_FLIP_FRAMES):
+                        name = (
+                            f"quran-flip-{i}"
+                            if kind == "phone"
+                            else f"quran-ipad-flip-{i}"
+                        )
+                        on = " is-on" if i == 0 else ""
+                        frame_alt = alt_text if i == 0 else ""
+                        hidden = "" if i == 0 else ' aria-hidden="true"'
+                        # Eager: lazy frames flash blank the first time scrub
+                        # reaches them (cream mushaf on a dark stage).
+                        frames.append(
+                            f'<img class="shot{on}" data-frame="{i}" '
+                            f'src="/assets/screens/{name}{suffix}.webp" '
+                            f'alt="{frame_alt}" width="{width}" height="{height}" '
+                            f'loading="eager"{hidden}>'
+                        )
+                    return (
+                        f'<div class="shot-flip-stack shot-{kind}">'
+                        f'{"".join(frames)}</div>'
+                    )
+
                 book = (
-                    f'<div class="shot-book">'
-                    f'<img class="shot shot-base" src="{src}" alt="{alt_attr}" '
-                    f'width="{w}" height="{h}" loading="lazy">'
-                    f'<div class="shot-leaf" aria-hidden="true">'
-                    f'<img class="shot-leaf-front" src="{src}" alt="" '
-                    f'width="{w}" height="{h}" loading="lazy">'
-                    f'<span class="shot-leaf-back"></span>'
-                    f"</div></div>"
+                    f'<div class="shot-book shot-duo" data-frames="{QURAN_FLIP_FRAMES}">'
+                    f"{flip_stack('pad', iw, ih, pad_alt)}"
+                    f"{flip_stack('phone', pw, ph, alt_attr)}"
+                    f"</div>"
                 )
             else:
                 book = f'<div class="shot-book">{img}</div>'

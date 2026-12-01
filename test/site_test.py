@@ -121,7 +121,10 @@ class LandingPageTest(unittest.TestCase):
                     self.assertNotIn("style", attrs)
                     self.assertFalse(any(key.startswith("on") for key in attrs))
                     if "shot" in attrs.get("class", "").split():
-                        self.assertTrue(attrs["alt"])
+                        # Decorative flip frames stay empty + aria-hidden;
+                        # the active frame carries the alt text.
+                        if attrs.get("aria-hidden") != "true":
+                            self.assertTrue(attrs["alt"])
                         self.assertTrue((BUILD.SITE / "static" / attrs["src"].removeprefix("/assets/")).is_file())
                 self.assertIn(self.site.strings[locale]["hero"]["eyebrow"], source)
                 html = next(a for tag, a in page.elements if tag == "html")
@@ -172,12 +175,20 @@ class LandingPageTest(unittest.TestCase):
                     self.assertIn('class="feature-copy"', stage)
                     self.assertIn(f'data-motion="{motion}"', stage)
                     self.assertIn('class="shot-float"', stage)
-                    self.assertIn('class="shot-book"', stage)
-                    self.assertIn(f'/assets/screens/{feature["screen"]}', stage)
                     if motion == 'flip':
-                        self.assertIn('class="shot-leaf"', stage)
-                        self.assertIn('class="shot-leaf-back"', stage)
+                        self.assertIn('class="shot-book shot-duo"', stage)
+                        self.assertIn('class="shot-flip-stack shot-pad"', stage)
+                        self.assertIn('class="shot-flip-stack shot-phone"', stage)
+                        self.assertNotIn('class="device device-', stage)
+                        self.assertIn('data-frames="81"', stage)
+                        self.assertIn('/assets/screens/quran-flip-0', stage)
+                        self.assertIn('/assets/screens/quran-ipad-flip-0', stage)
+                        self.assertIn('/assets/screens/quran-flip-80', stage)
+                        self.assertNotIn('class="shot-leaf"', stage)
                     else:
+                        self.assertIn(f'/assets/screens/{feature["screen"]}', stage)
+                        self.assertIn('class="shot-book"', stage)
+                        self.assertNotIn('class="shot-duo"', stage)
                         self.assertNotIn('class="shot-leaf"', stage)
 
     def test_language_selector_is_in_footer_on_every_page(self):

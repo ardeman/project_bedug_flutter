@@ -56,6 +56,18 @@ class QuranMushafView extends StatefulWidget {
   static bool showsSpread(Size size) =>
       size.width > size.height && size.width >= spreadMinWidth;
 
+  /// Holds the leaf at [turn] (-1…1) for screenshot frames. [element] must
+  /// be the mushaf's element (e.g. from `find.byType(QuranMushafView)`).
+  @visibleForTesting
+  static void debugHoldTurn(
+    Element element, {
+    required double turn,
+    double grab = 0.92,
+  }) {
+    final state = (element as StatefulElement).state as _QuranMushafViewState;
+    state._debugHoldTurn(turn, grab: grab);
+  }
+
   @override
   State<QuranMushafView> createState() => _QuranMushafViewState();
 }
@@ -166,6 +178,15 @@ class _QuranMushafViewState extends State<QuranMushafView>
     _grab = 1;
     _lift = 0;
     _settle(step.toDouble());
+  }
+
+  /// Holds a mid-turn pose without settling, for landing-page flip frames.
+  void _debugHoldTurn(double turn, {required double grab}) {
+    _turn.stop();
+    _grab = grab.clamp(0.0, 1.0);
+    _lift = 0;
+    _dragTurn = _clampTurn(turn);
+    _turn.value = _dragTurn;
   }
 
   @override

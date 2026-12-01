@@ -816,8 +816,9 @@ img {
 .feature-stage {
   display: grid;
   justify-items: center;
-  align-content: center;
-  gap: 40px;
+  /* Sit under the sticky feature pills; avoid a dead band in the middle. */
+  align-content: start;
+  gap: 24px;
   padding: 72px var(--gutter) 56px;
 }
 
@@ -867,7 +868,7 @@ img {
   width: min(420px, 100%);
   padding: 24px 16px 8px;
   background: transparent;
-  perspective: 1800px;
+  perspective: 1600px;
   perspective-origin: 50% 45%;
   transform-style: preserve-3d;
 }
@@ -886,6 +887,7 @@ img {
 }
 
 .shot {
+  display: block;
   width: 100%;
   height: auto;
   border-radius: 36px;
@@ -894,49 +896,67 @@ img {
   box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.7);
 }
 
-.shot-base,
-.shot-leaf-front {
+/* Quran: overlapping framed iPad + iPhone product shots (bezels baked in). */
+.shot-duo {
+  position: relative;
   display: block;
+  /* Height-capped so the sticky stage never clips the phone. */
+  width: min(100%, 34rem);
+  height: min(54svh, 26rem);
+  margin-inline: auto;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
 }
 
-/* Mushaf page turn: hinge on the right, cream verso during the flip. */
-.shot-leaf {
+.shot-duo .shot-flip-stack {
   position: absolute;
-  inset: 0;
-  transform-origin: right center;
-  transform-style: preserve-3d;
-  transform: rotateY(var(--shot-flip, 0deg));
-  pointer-events: none;
-  will-change: transform;
+  margin: 0;
+  display: grid;
+  /* drop-shadow follows the device alpha, not a rectangular box. */
+  filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55));
 }
 
-.shot-leaf-front,
-.shot-leaf-back {
-  position: absolute;
-  inset: 0;
-  border-radius: 36px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.shot-leaf-front {
+.shot-duo .shot-flip-stack > .shot {
+  grid-area: 1 / 1;
   width: 100%;
   height: auto;
-  display: block;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  /* Soft contact shadow while the leaf turns; avoid filter() which flattens 3D. */
-  box-shadow: -18px 10px 28px rgba(0, 0, 0, 0.4);
+  max-height: 100%;
   object-fit: contain;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  /* Flipbook scrub sets opacity in JS; .is-on keeps frame 0 without JS. */
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
 }
 
-.shot-leaf-back {
-  background:
-    linear-gradient(90deg, rgba(22, 32, 27, 0.12), transparent 18%),
-    #f3e6c8;
-  border: 1px solid var(--line);
-  box-shadow: inset 0 0 0 1px rgba(201, 154, 59, 0.18);
-  transform: rotateY(180deg);
+.shot-duo .shot-flip-stack > .shot.is-on {
+  opacity: 1;
+}
+
+.shot-duo .shot-pad {
+  inset-block: 2% 14%;
+  inset-inline-start: 0;
+  width: 78%;
+  z-index: 1;
+}
+
+.shot-duo .shot-phone {
+  inset-block: 4% 0;
+  inset-inline-end: 1%;
+  width: 34%;
+  z-index: 2;
+}
+
+.shot-duo .shot-phone > .shot {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  justify-self: end;
 }
 
 [data-motion="tap"] .shot-book {
@@ -958,16 +978,19 @@ img {
   }
 
   .shot-float,
-  .shot-book {
+  .shot-book:not(.shot-duo) {
     width: min(280px, 100%);
   }
 
-  .shot {
-    border-radius: 28px;
+  .shot-stage:has(.shot-duo) {
+    width: min(100%, 22rem);
   }
 
-  .shot-leaf-front,
-  .shot-leaf-back {
+  .shot-duo {
+    width: min(100%, 22rem);
+  }
+
+  .shot {
     border-radius: 28px;
   }
 }
@@ -985,53 +1008,75 @@ img {
     height: 100svh;
     min-height: 0;
     box-sizing: border-box;
-    align-content: center;
-    gap: clamp(16px, 2.4vh, 32px);
-    /* 72px header gap + ~52px menu + breathing room */
-    padding: 140px var(--gutter) 40px;
+    /* Copy keeps natural height; the shot row eats the leftover viewport. */
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
+    justify-items: center;
+    gap: clamp(10px, 1.5vh, 16px);
+    /* 72px header + ~52px pills + small gap */
+    padding: 136px var(--gutter) 20px;
     overflow: hidden;
   }
 
   .feature-copy {
-    max-width: 24em;
+    max-width: 34em;
   }
 
   .feature h2 {
-    font-size: clamp(36px, 4.6vw, 64px);
+    font-size: clamp(32px, 4vw, 52px);
   }
 
-  .feature:has([data-motion="flip"]) .feature-stage {
-    /* Let the turning leaf clear the stage without being clipped mid-flip. */
-    overflow: visible;
+  .feature-copy > p:not(.feature-eyebrow) {
+    margin-top: 12px;
+    font-size: clamp(15px, 1.4vw, 18px);
   }
 
   .shot-stage {
     width: min(360px, 100%);
-    max-height: min(520px, 48svh);
+    height: 100%;
+    min-height: 0;
+    max-height: none;
     padding: 0;
+    /* Keep single-phone chapters centered in the leftover row. */
+    place-items: center;
   }
 
   .shot-float,
-  .shot-book {
+  .shot-book:not(.shot-duo) {
     width: auto;
     max-width: 100%;
-    max-height: min(520px, 48svh);
+    max-height: 100%;
   }
 
-  .shot {
+  .shot-book:not(.shot-duo) .shot {
     width: auto;
     max-width: 100%;
-    max-height: min(520px, 48svh);
+    max-height: 100%;
     height: auto;
     object-fit: contain;
   }
 
-  .shot-leaf-front {
-    width: auto;
-    max-width: 100%;
-    max-height: min(520px, 48svh);
+  /* Quran flip: stretch the duo into the leftover stage height.
+     Absolute stacks inside .shot-duo collapse content height, so
+     percentage height only works when the float is stretched, not centered. */
+  .feature:has([data-motion="flip"]) .shot-stage {
+    width: min(100%, 38rem);
+    overflow: visible;
+    align-items: stretch;
+    justify-items: center;
+  }
+
+  .feature:has([data-motion="flip"]) .shot-float {
+    width: min(100%, 38rem);
     height: auto;
-    object-fit: contain;
+    max-height: none;
+    align-self: stretch;
+  }
+
+  .feature:has([data-motion="flip"]) .shot-duo {
+    width: 100%;
+    height: 100%;
+    max-height: none;
   }
 }
 
@@ -1514,8 +1559,14 @@ img {
   display: none;
 }
 
-/* Deep links clear the fixed header and the floating chapter menu. */
+/* Mobile: clear the fixed header and floating chapter menu. Desktop sticky
+   stages already pad under those chrome; html scroll-padding (88px) would
+   leave the stage unpinned, so cancel it with a matching negative margin. */
 .feature { scroll-margin-top: 136px; }
+
+@media (min-width: 900px) {
+  .feature { scroll-margin-top: -88px; }
+}
 
 .feature-links a {
   flex: none;

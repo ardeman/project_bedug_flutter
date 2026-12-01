@@ -1,7 +1,7 @@
 // Progressive enhancement: content is visible before scripts run and when
 // observers or animation APIs are unavailable. Scroll toggles header state,
 // scrubs sticky chapter copy when view timelines are missing, and drives
-// per-shot motions (mushaf flip, dzikir tap, qibla turn, fasting check).
+// per-shot motions (quran flip frames, dzikir tap, qibla turn, fasting check).
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const desktop = window.matchMedia("(min-width: 900px)");
 const animations = new Set();
@@ -12,7 +12,6 @@ const chapterVars = [
   "--chapter-shot-opacity",
   "--chapter-shot-y",
   "--chapter-shot-scale",
-  "--shot-flip",
   "--shot-tap",
   "--shot-turn",
   "--shot-check-y",
@@ -40,6 +39,12 @@ function clearChapterScrub(features, chapters) {
   if (features) features.classList.remove("js-chapter-scrub");
   for (const chapter of chapters) {
     for (const name of chapterVars) chapter.style.removeProperty(name);
+    // Rest flip stacks on the opening frame when scrubbing is off.
+    const book = chapter.querySelector(".shot-duo[data-frames]");
+    if (book) {
+      delete book.dataset.activeFrame;
+      applyFlipFrames(chapter, 0);
+    }
   }
 }
 
@@ -53,23 +58,39 @@ function easeInOut(t) {
   return t * t * (3 - 2 * t);
 }
 
-// Three discrete mushaf turns across the sticky track; hinge angle is degrees.
-function mushafFlipAngle(progress) {
-  const start = 0.16;
-  const end = 0.78;
+// Continuous mushaf flip: scrub dense framed device shots like a flipbook.
+function flipFrameIndex(progress, frameCount) {
+  const start = 0.02;
+  const end = 0.98;
   const t = Math.min(1, Math.max(0, (progress - start) / (end - start)));
-  const pages = 3;
-  const x = t * pages;
-  const local = x - Math.floor(x);
-  // Hold briefly closed at the end of the last page.
-  if (t >= 1) return 0;
-  return -(easeInOut(local) * 180);
+  // Nearest frame — dissolving between curl poses ghosts and looks jumpy.
+  return Math.min(frameCount - 1, Math.round(t * Math.max(frameCount - 1, 0)));
+}
+
+function applyFlipFrames(chapter, progress) {
+  const book = chapter.querySelector(".shot-duo[data-frames]");
+  if (!book) return;
+  const frameCount = Number(book.dataset.frames) || 1;
+  const active = flipFrameIndex(progress, frameCount);
+  const key = String(active);
+  if (book.dataset.activeFrame === key) return;
+  book.dataset.activeFrame = key;
+  for (const stack of book.querySelectorAll(".shot-flip-stack")) {
+    for (const img of stack.querySelectorAll("[data-frame]")) {
+      const on = Number(img.dataset.frame) === active;
+      img.style.opacity = on ? "1" : "0";
+      img.style.zIndex = on ? "1" : "0";
+      img.classList.toggle("is-on", on);
+      if (on) img.removeAttribute("aria-hidden");
+      else img.setAttribute("aria-hidden", "true");
+    }
+  }
 }
 
 function applyShotMotion(chapter, progress) {
   const kind = chapter.querySelector(".shot-stage")?.dataset.motion;
   if (kind === "flip") {
-    chapter.style.setProperty("--shot-flip", `${mushafFlipAngle(progress).toFixed(2)}deg`);
+    applyFlipFrames(chapter, progress);
     return;
   }
   if (kind === "tap") {
@@ -209,6 +230,42 @@ if ("IntersectionObserver" in window) {
   }
   trackSections('.top-nav a[href^="#"]');
   trackSections('.feature-links a[href^="#"]', true);
+
+  // Feature pills: native hash scroll respects html scroll-padding and leaves
+  // sticky stages unpinned (title stranded below the pills). Scroll to the
+  // chapter origin on desktop so the stage pins flush under the chrome.
+  function featureScrollTop(section) {
+    const y = section.getBoundingClientRect().top + window.scrollY;
+    if (desktop.matches) return y;
+    // Stacked mobile layout: clear the fixed header + floating pills.
+    return Math.max(0, y - 136);
+  }
+
+  function scrollToFeature(id, behavior = "smooth") {
+    const section = document.getElementById(id);
+    if (!section?.classList.contains("feature")) return false;
+    window.scrollTo({
+      top: featureScrollTop(section),
+      behavior: motion.matches ? "instant" : behavior,
+    });
+    return true;
+  }
+
+  for (const link of document.querySelectorAll('.feature-links a[href^="#feature-"]')) {
+    link.addEventListener("click", (event) => {
+      const id = link.hash.slice(1);
+      if (!scrollToFeature(id)) return;
+      event.preventDefault();
+      window.history.pushState(null, "", link.hash);
+    });
+  }
+
+  if (/^#feature-/.test(window.location.hash)) {
+    const id = window.location.hash.slice(1);
+    const pin = () => scrollToFeature(id, "instant");
+    if (document.readyState === "complete") requestAnimationFrame(pin);
+    else window.addEventListener("load", () => requestAnimationFrame(pin));
+  }
 }
 
 const language = document.querySelector(".lang");

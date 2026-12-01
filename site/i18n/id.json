@@ -69,6 +69,7 @@
         "screen": "quran",
         "label": "Al-Qur'an",
         "alt": "Pembaca Al-Qur'an menampilkan halaman pertama Al-Baqarah",
+        "alt_ipad": "Pembaca Al-Qur'an di iPad menampilkan dua halaman mushaf berdampingan",
         "title": "Tersusun seperti mushaf.",
         "body": "Balik 604 halaman mushaf Madinah seperti kertas, atau baca ayat demi ayat dengan terjemahan, penanda, dan rencana khatam per juz."
       },

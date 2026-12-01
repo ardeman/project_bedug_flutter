@@ -69,6 +69,7 @@
         "screen": "quran",
         "label": "Quran",
         "alt": "The Quran reader showing the first page of Al-Baqara",
+        "alt_ipad": "The Quran reader on iPad showing a two-page mushaf spread",
         "title": "Laid out like the mushaf.",
         "body": "Turn the 604 Madinah pages like paper, or read ayah by ayah with a translation, bookmarks and a khatam plan by juz."
       },

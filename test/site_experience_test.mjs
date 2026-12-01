@@ -30,13 +30,16 @@ function setup({
   };
   function element(id) {
     return {
-      id, hash: `#${id}`, attributes: {}, style: {
+      id, hash: `#${id}`, attributes: {}, classList: { contains: name => name === 'feature' && id.startsWith('feature-') },
+      style: {
         props: {},
         setProperty(name, value) { this.props[name] = value; },
         removeProperty(name) { delete this.props[name]; },
       },
       setAttribute(key, value) { this.attributes[key] = value; },
       removeAttribute(key) { delete this.attributes[key]; },
+      addEventListener(name, fn) { (events[`el-${id}-${name}:all`] ??= []).push(fn); },
+      getBoundingClientRect: () => ({ top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 0 }),
       animate(frames, options) {
         const animation = { frames, options, cancelled: false, finished: new Promise(() => {}), cancel() { this.cancelled = true; } };
         animations.push(animation);
@@ -62,7 +65,15 @@ function setup({
   const download = element('download');
   const featureChapter = element('feature-quran');
   featureChapter.getBoundingClientRect = () => chapterRect;
-  featureChapter.querySelector = selector => selector === '.shot-stage' ? { dataset: { motion: 'flip' } } : null;
+  const flipBook = {
+    dataset: { frames: '8' },
+    querySelectorAll: () => [],
+  };
+  featureChapter.querySelector = selector => {
+    if (selector === '.shot-stage') return { dataset: { motion: 'flip' } };
+    if (selector === '.shot-duo[data-frames]') return flipBook;
+    return null;
+  };
   const links = [element('features'), element('download')];
   const chapterLinks = [element('feature-quran'), element('feature-dzikir')];
   const menuScrolls = [];
@@ -78,6 +89,7 @@ function setup({
   const summary = { focused: false, focus() { this.focused = true; } };
   const language = { open: true, contains: target => target === summary, querySelector: () => summary };
   const document = {
+    readyState: 'complete',
     querySelectorAll(selector) {
       if (selector.startsWith('.hero-copy')) return [hero];
       if (selector.startsWith('.top-nav')) return links;
@@ -99,11 +111,14 @@ function setup({
     observe(target) { this.targets.add(target); }
     unobserve(target) { this.targets.delete(target); }
   }
+  const scrolls = [];
   const window = {
     matchMedia: query => query.includes('min-width') ? desktopQuery : motion,
     location: { hash },
+    history: { pushState(_state, _title, url) { window.location.hash = String(url); } },
     scrollY,
     innerHeight: 800,
+    scrollTo(options) { scrolls.push(options); if (options?.top != null) window.scrollY = options.top; },
     addEventListener: (name, fn) => {
       const key = 'window-' + name;
       (events[key + ':all'] ??= []).push(fn);
@@ -124,7 +139,7 @@ function setup({
   return {
     events, window, header, motion, desktopQuery, mediaListeners, animations, observersCreated,
     hero, feature, download, links, chapterLinks, chapters, featureChapter, features, menuScrolls,
-    language, summary, flushRaf, chapterRect,
+    language, summary, flushRaf, chapterRect, scrolls,
   };
 }
 
@@ -199,6 +214,24 @@ test('chapter navigation tracks the visible app screen independently of main nav
   assert.equal(s.chapterLinks[1].attributes['aria-current'], undefined);
 });
 
+test('feature pills pin sticky chapters flush to the viewport on desktop', () => {
+  const s = setup({ desktop: true, scrollY: 200 });
+  s.featureChapter.getBoundingClientRect = () => ({ top: 400, left: 0, right: 0, bottom: 0, width: 0, height: 0 });
+  const prevented = { prevented: false, preventDefault() { this.prevented = true; } };
+  s.events['el-feature-quran-click:all'][0](prevented);
+  assert.equal(prevented.prevented, true);
+  assert.equal(s.scrolls.at(-1).top, 600);
+  assert.equal(s.window.location.hash, '#feature-quran');
+});
+
+test('feature pills clear header chrome when chapters are stacked on mobile', () => {
+  const s = setup({ desktop: false, scrollY: 50 });
+  s.featureChapter.getBoundingClientRect = () => ({ top: 400, left: 0, right: 0, bottom: 0, width: 0, height: 0 });
+  const prevented = { prevented: false, preventDefault() { this.prevented = true; } };
+  s.events['el-feature-quran-click:all'][0](prevented);
+  assert.equal(s.scrolls.at(-1).top, 314);
+});
+
 test('home navigation appears after scrolling and hides again at the top', () => {
   const s = setup();
   assert.equal(s.header.inert, true);
@@ -260,17 +293,18 @@ test('desktop without view timelines scrubs chapter progress from scroll', () =>
   assert.equal(s.featureChapter.style.props['--chapter-copy-y'], '20.00px');
 });
 
-test('view timelines still scrub mushaf flip while skipping copy fallback vars', () => {
+test('view timelines still scrub quran flip while skipping copy fallback vars', () => {
   const s = setup({ desktop: true, viewTimeline: true, chapterRect: { top: -400, height: 1600 } });
   assert.equal(s.features.classes.has('js-chapter-scrub'), false);
   assert.equal(s.featureChapter.style.props['--chapter-progress'], '0.5000');
-  assert.match(s.featureChapter.style.props['--shot-flip'], /^-\d+\.\d+deg$/);
-  assert.notEqual(s.featureChapter.style.props['--shot-flip'], '0.00deg');
   assert.equal(s.featureChapter.style.props['--chapter-copy-opacity'], undefined);
+  // Mid-chapter progress maps into an interior flip frame index.
+  assert.match(s.featureChapter.querySelector('.shot-duo[data-frames]').dataset.activeFrame, /^\d+$/);
+  assert.notEqual(s.featureChapter.querySelector('.shot-duo[data-frames]').dataset.activeFrame, '0');
   s.chapterRect.top = 0;
   s.events['window-scroll']();
   s.flushRaf();
-  assert.equal(s.featureChapter.style.props['--shot-flip'], '0.00deg');
+  assert.equal(s.featureChapter.querySelector('.shot-duo[data-frames]').dataset.activeFrame, '0');
 });
 
 test('reduced motion leaves chapter scrub variables alone', () => {
