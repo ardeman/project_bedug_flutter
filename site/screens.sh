@@ -101,7 +101,7 @@ cp "$out/dzikir-count-0-id.webp" "$out/dzikir-id.webp"
 # Qibla compass turn: same Apple iPhone bezel.
 # Goldens from tool/screenshots/qibla_turn_frames_test.dart.
 rm -f "$out"/qibla-turn-*.webp
-for frame in $(seq 0 80); do
+for frame in $(seq 0 161); do
   for suffix in "" -id; do
     frame_device iphone \
       "$src/iphone/qibla-turn-$frame$suffix.png" \

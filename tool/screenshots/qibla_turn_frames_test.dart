@@ -33,8 +33,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Turn from facing north into the Jakarta Qibla (~0.8° steps).
-const _turnFrames = 81;
+/// Turn from facing north into the Jakarta Qibla (~0.4° steps).
+const _turnFrames = 162;
 
 const _device = (
   name: 'iphone',
@@ -201,7 +201,8 @@ void main() {
               await _tab(tester, l10n.worship);
 
               expect(find.byType(QiblaCard), findsOneWidget);
-              await tester.ensureVisible(find.byType(QiblaCard));
+              // Stay at the natural top inset — ensureVisible centers the
+              // dial under the glass "Worship" title.
               await tester.pump(const Duration(milliseconds: 100));
 
               final error = relativeAngle(heading, qibla).abs();

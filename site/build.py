@@ -82,7 +82,7 @@ QURAN_FLIP_FRAMES = 81
 # Al-Ikhlas counter steps (0..3) from dzikir_count_frames_test.dart.
 DZIKIR_COUNT_FRAMES = 4
 # Compass turn into the Jakarta Qibla from qibla_turn_frames_test.dart.
-QIBLA_TURN_FRAMES = 81
+QIBLA_TURN_FRAMES = 162
 # Single-phone chapters that ship Apple-bezel scrub stacks.
 # screen -> (motion class, frame count, webp prefix, stack class)
 FRAMED_PHONE_SCRUBS = {

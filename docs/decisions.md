@@ -86,5 +86,5 @@ Architectural choices, one line each: date, decision, reason. Add new ones here.
 - 2026-12-01: Quran duo flip WebPs are composited into Apple iPhone/iPad product bezels by `site/screens.sh` (local `store/bezels/` only); the site ships the framed shots, never the raw Apple frame PNGs.
 - 2026-12-02: The Dzikir chapter uses the same framed iPhone WebP path as the Quran phone flips (`site/screens.sh`), so single-phone chapters match the product bezel instead of CSS chrome.
 - 2026-12-02: Dzikir scroll scrub steps real counter frames (Al-Ikhlas 0…3 from `dzikir_count_frames_test.dart`) instead of a CSS tap pulse, so the badge counts like the app.
-- 2026-12-02: Qibla scroll scrub steps real compass frames (north-up into the Jakarta Qibla from `qibla_turn_frames_test.dart`) instead of rotating the whole phone shot, so the dial turns like the app.
+- 2026-12-02: Qibla scroll scrub uses a 162-frame north-up → Jakarta Qibla flipbook (~0.4° steps from `qibla_turn_frames_test.dart`) instead of rotating the whole phone shot, so the dial turns like the app.
 - 2026-12-01: Quran flip scrub uses a dense 81-frame flipbook (nearest frame, no dissolve) so curl poses do not ghost between sparse samples.

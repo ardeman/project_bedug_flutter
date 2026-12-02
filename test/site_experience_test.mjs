@@ -106,7 +106,7 @@ function setup({
   };
   chapters['feature-dzikir']._countBook = countBook;
   const turnBook = {
-    dataset: { frames: '81' },
+    dataset: { frames: '162' },
     querySelectorAll: () => [],
   };
   chapters['feature-qibla'].getBoundingClientRect = () => chapterRect;
