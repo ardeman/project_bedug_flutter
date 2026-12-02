@@ -93,6 +93,20 @@
         "alt": "Catatan puasa Ramadan diisi hari demi hari sehingga 8 daripada 30 berpuasa dan 2 perlu diganti",
         "title": "Ramadan, dengan qada yang dibawa.",
         "body": "Tandakan setiap hari, simpan yang perlu diganti merentas tahun, dan dapatkan peringatan sahur, imsak, berbuka serta puasa sunat di sekelilingnya."
+      },
+      {
+        "screen": "car",
+        "label": "Kereta",
+        "alt": "Paparan kereta menunjukkan Asar pada 15:17 dengan 42 minit lagi di Jakarta",
+        "title": "Solat seterusnya pada paparan kereta.",
+        "body": "CarPlay dan Android Auto memaparkan solat seterusnya, kira detik langsung, waktu hari ini, dan imsak atau iftar Ramadan bila berkaitan — boleh dilirik semasa memandu. Prototaip; penyenaraian kereta di kedai masih menunggu kelulusan kategori.",
+        "mock": {
+          "eyebrow": "Solat seterusnya",
+          "prayer": "Asar",
+          "time": "15:17",
+          "countdown": "42 min lagi",
+          "city": "Jakarta"
+        }
       }
     ],
     "more_title": "Juga dalam Bedug",
@@ -104,10 +118,6 @@
       {
         "title": "Peringatan dan widget",
         "body": "Pemberitahuan untuk setiap solat, boleh lebih awal, dengan bunyi beduk atau nada daripada telefon anda. Widget skrin utama untuk solat seterusnya, ayat hari ini dan Ramadan."
-      },
-      {
-        "title": "CarPlay dan Android Auto",
-        "body": "Pada paparan kereta: solat seterusnya, kira detik langsung, waktu hari ini, dan imsak atau iftar Ramadan bila berkaitan — boleh dilirik semasa memandu tanpa membuka kunci telefon."
       },
       {
         "title": "Kalendar Hijrah",
@@ -161,9 +171,10 @@
     "title": "Tanpa iklan, tanpa akaun, tanpa pelayan",
     "body": "Waktu solat dikira pada peranti anda. Penanda, kedudukan bacaan dan catatan puasa anda kekal di situ, dan laman ini juga tidak menggunakan kuki. Bedug dibiayai oleh infak daripada penggunanya, dan setiap infak digunakan untuk pembangunannya, bukan disalurkan kepada badan amal atau pihak lain.",
     "privacy_link": "Baca dasar privasi",
-    "in_app": "Dalam aplikasi Android dan Apple, berinfak dari Tetapan melalui Google Play atau App Store. Di Windows dan Linux, gunakan pautan di sini.",
+    "in_app": "Dalam aplikasi Android dan Apple, berinfak dari Tetapan melalui Google Play atau App Store. Di Windows dan Linux, beli kod di Dahlunas lalu tebus dalam aplikasi, atau gunakan pautan lain di sini.",
     "links_soon": "Pautan infak dibuka bersama keluaran pertama.",
     "via": {
+      "dahlunas": "Infak melalui Dahlunas",
       "trakteer": "Infak melalui Trakteer",
       "kofi": "Infak melalui Ko-fi"
     }

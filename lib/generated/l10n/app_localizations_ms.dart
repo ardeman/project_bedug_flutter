@@ -25,6 +25,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get hijriCalendar => 'Kalendar Hijrah';
 
   @override
+  String get calendar => 'Kalendar';
+
+  @override
   String get settings => 'Tetapan';
 
   @override
@@ -1437,7 +1440,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get tourWorshipBody =>
-      'Buka Ibadah untuk arah kiblat, zikir, doa harian dan Asmaul Husna. Ketik kad zikir untuk mengira bacaan dan tekan lama untuk menetapkan semula. Peristiwa Islam, catatan puasa dan kalkulator zakat juga tersedia di sini.';
+      'Buka Ibadah untuk arah kiblat, zikir, doa harian dan Asmaul Husna. Ketik kad zikir untuk mengira bacaan dan tekan lama untuk menetapkan semula. Kalkulator zakat juga tersedia di sini.';
 
   @override
   String get tourQuranBody =>
@@ -1487,11 +1490,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get guideNavigation =>
-      'Tab ini membuka waktu solat, Ibadah, al-Quran dan Tetapan. Mari kenali kawalan utamanya.';
+      'Tab ini membuka waktu solat, Ibadah, al-Quran, Kalendar dan Tetapan. Mari kenali kawalan utamanya.';
 
   @override
   String get guideCalendar =>
-      'Pilih hari di sini. Buka paparan bulan untuk melihat kalendar Hijrah dan peristiwa Islam.';
+      'Semak kalendar Hijrah di sini. Ketik hari untuk melihat peristiwa, puasa sunat dan status Ramadan.';
 
   @override
   String get guideQibla =>

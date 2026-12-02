@@ -33,9 +33,21 @@ abstract final class DahlunasConfig {
       ? Uri.parse('https://dah-lunas-sandbox.web.app')
       : Uri.parse('https://dahlunas.ardeman.com');
 
+  /// Production Ed25519 public key hex for Bedug (key id from Dahlunas catalog).
+  /// Paste when Dahlunas adds Bedug to production; leave null until then so
+  /// release builds keep codes disabled rather than verifying with a wrong key.
+  static const String? productionKeyHex = null;
+
+  /// Production key id paired with [productionKeyHex] (Dahlunas catalog).
+  static const int? productionKeyId = null;
+
   static Map<int, List<int>> get publicKeys => {
     if (useSandbox) 1: DahlunasBase32.hex(sandboxKey1Hex),
-    // Production key id goes here once Dahlunas mints it.
+    if (!useSandbox &&
+        productionKeyId != null &&
+        productionKeyHex != null &&
+        productionKeyHex!.isNotEmpty)
+      productionKeyId!: DahlunasBase32.hex(productionKeyHex!),
   };
 
   static bool get codesEnabled => publicKeys.isNotEmpty;

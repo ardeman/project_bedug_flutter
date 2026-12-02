@@ -328,12 +328,24 @@ class Site:
     def infaq_links(self, loc):
         s = self.strings[loc]
         infaq = self.config["infaq"]
-        # Trakteer (QRIS, e-wallets) suits Indonesian readers; Ko-fi suits the rest.
-        order = ("trakteer", "kofi") if loc == "id" else ("kofi", "trakteer")
+        links = self.config["links"]
+        # Dahlunas first (Windows/Linux codes). Then Trakteer for Indonesian
+        # readers, Ko-fi for everyone else. Missing URLs are skipped.
+        order = (
+            ("dahlunas", "trakteer", "kofi")
+            if loc == "id"
+            else ("dahlunas", "kofi", "trakteer")
+        )
+
+        def href(key):
+            if key == "dahlunas":
+                return infaq.get("dahlunas") or links.get("dahlunas")
+            return infaq.get(key)
+
         buttons = [
-            f'<a class="btn btn-gold" href="{infaq[key]}">{icon("heart")}{s["infaq"]["via"][key]}</a>'
+            f'<a class="btn btn-gold" href="{href(key)}">{icon("heart")}{s["infaq"]["via"][key]}</a>'
             for key in order
-            if infaq.get(key)
+            if href(key)
         ]
         if not buttons:
             return f'<p class="note">{s["infaq"]["links_soon"]}</p>'
@@ -415,6 +427,21 @@ class Site:
                     f'<div class="shot-book shot-framed {stack}" '
                     f'data-frames="{frame_count}">'
                     f'{"".join(frames)}</div>'
+                )
+            elif screen == "car":
+                # Text-first car chapter: CSS head-unit mock until store
+                # categories are approved and Simulator/DHU frames exist.
+                mock = f.get("mock", {})
+                book = (
+                    '<div class="shot-book shot-car" role="img" '
+                    f'aria-label="{alt_attr}">'
+                    '<div class="car-display">'
+                    f'<p class="car-display-eyebrow">{attr(mock.get("eyebrow", ""))}</p>'
+                    f'<p class="car-display-prayer">{attr(mock.get("prayer", ""))}</p>'
+                    f'<p class="car-display-time">{attr(mock.get("time", ""))}</p>'
+                    f'<p class="car-display-countdown">{attr(mock.get("countdown", ""))}</p>'
+                    f'<p class="car-display-city">{attr(mock.get("city", ""))}</p>'
+                    "</div></div>"
                 )
             else:
                 img = (

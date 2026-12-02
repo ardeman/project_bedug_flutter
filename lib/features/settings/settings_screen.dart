@@ -355,7 +355,7 @@ class SettingsScreen extends ConsumerWidget {
       appBar: GlassTopBar(title: l10n.settings),
       body: DesktopContentFrame(
         child: ListView(
-          controller: TourAnchorScope.maybeOf(ctx)?.scrollControllers[3],
+          controller: TourAnchorScope.maybeOf(ctx)?.scrollControllers[4],
           children: [
             for (final (i, section) in sections.indexed) ...[
               // Glass sections are separate cards; Material ones need a rule.

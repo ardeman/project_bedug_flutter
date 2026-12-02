@@ -17,23 +17,23 @@ enum TourControl {
 
 const tourStops = <({int tab, TourControl control})>[
   (tab: 0, control: TourControl.navigation),
-  (tab: 0, control: TourControl.calendar),
   (tab: 1, control: TourControl.qibla),
   (tab: 1, control: TourControl.dzikir),
-  (tab: 1, control: TourControl.fasting),
   (tab: 2, control: TourControl.quranPlan),
   (tab: 2, control: TourControl.quranBrowse),
-  (tab: 3, control: TourControl.calculation),
-  (tab: 3, control: TourControl.notifications),
-  (tab: 3, control: TourControl.location),
-  (tab: 3, control: TourControl.language),
-  (tab: 3, control: TourControl.replay),
+  (tab: 3, control: TourControl.calendar),
+  (tab: 3, control: TourControl.fasting),
+  (tab: 4, control: TourControl.calculation),
+  (tab: 4, control: TourControl.notifications),
+  (tab: 4, control: TourControl.location),
+  (tab: 4, control: TourControl.language),
+  (tab: 4, control: TourControl.replay),
 ];
 
 /// Owned by Home, never shared across windows or widget trees.
 class TourAnchors {
   final keys = {for (final control in TourControl.values) control: GlobalKey()};
-  final scrollControllers = List.generate(4, (_) => ScrollController());
+  final scrollControllers = List.generate(5, (_) => ScrollController());
 
   void dispose() {
     for (final controller in scrollControllers) {

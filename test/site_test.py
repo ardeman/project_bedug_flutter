@@ -163,6 +163,7 @@ class LandingPageTest(unittest.TestCase):
             'dzikir': 'count',
             'qibla': 'turn',
             'fasting': 'check',
+            'car': 'still',
         }
         for locale in self.site.locales:
             with self.subTest(locale=locale):
@@ -212,6 +213,13 @@ class LandingPageTest(unittest.TestCase):
                         self.assertIn('height="859"', stage)
                         self.assertNotIn('class="shot-duo"', stage)
                         self.assertNotIn('class="shot-leaf"', stage)
+                    elif feature['screen'] == 'car':
+                        self.assertIn('class="shot-book shot-car"', stage)
+                        self.assertIn('class="car-display"', stage)
+                        self.assertIn('car-display-prayer', stage)
+                        self.assertNotIn('/assets/screens/car', stage)
+                        self.assertNotIn('class="shot-duo"', stage)
+                        self.assertNotIn('class="shot-framed"', stage)
                     else:
                         self.assertIn(f'/assets/screens/{feature["screen"]}', stage)
                         self.assertIn('class="shot-book"', stage)
@@ -245,6 +253,16 @@ class LandingPageTest(unittest.TestCase):
                     self.assertEqual({a['hreflang'] for a in links}, set(self.site.locales))
                     for link in links:
                         self.assertEqual(link['href'], self.site.url(link['hreflang'], render.__name__))
+
+    def test_infaq_section_links_dahlunas_first(self):
+        shop = self.site.config['links']['dahlunas']
+        for locale in self.site.locales:
+            with self.subTest(locale=locale):
+                source = self.site.home(locale)
+                section = source.split('id="infaq"', 1)[1].split('</section>', 1)[0]
+                self.assertIn(shop, section)
+                self.assertIn(self.site.strings[locale]['infaq']['via']['dahlunas'], section)
+                self.assertNotIn(self.site.strings[locale]['infaq']['links_soon'], section)
 
     def test_unreleased_notes_keep_all_languages(self):
         latest = json.loads(BUILD.CHANGELOG.read_text())["releases"][0]

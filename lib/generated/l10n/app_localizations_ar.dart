@@ -25,6 +25,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hijriCalendar => 'التقويم الهجري';
 
   @override
+  String get calendar => 'التقويم';
+
+  @override
   String get settings => 'الإعدادات';
 
   @override
@@ -1459,7 +1462,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tourWorshipBody =>
-      'افتح تبويب العبادة لاتجاه القبلة والأذكار والأدعية اليومية وأسماء الله الحسنى. انقر على بطاقة الذكر لعدّ التكرارات واضغط مطولاً لتصفير العدّاد. ستجد هنا أيضاً المناسبات الإسلامية وسجل الصيام وحاسبة الزكاة.';
+      'افتح تبويب العبادة لاتجاه القبلة والأذكار والأدعية اليومية وأسماء الله الحسنى. انقر على بطاقة الذكر لعدّ التكرارات واضغط مطولاً لتصفير العدّاد. وحاسبة الزكاة أيضاً هنا.';
 
   @override
   String get tourQuranBody =>
@@ -1509,11 +1512,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guideNavigation =>
-      'تفتح علامات التبويب مواقيت الصلاة والعبادة والقرآن والإعدادات. لنتعرّف على عناصر التحكم الأساسية.';
+      'تفتح علامات التبويب مواقيت الصلاة والعبادة والقرآن والتقويم والإعدادات. لنتعرّف على عناصر التحكم الأساسية.';
 
   @override
   String get guideCalendar =>
-      'اختر يوماً هنا، وافتح عرض الشهر لتصفّح التقويم الهجري والمناسبات الإسلامية.';
+      'تصفّح التقويم الهجري هنا. انقر يوماً لرؤية المناسبات وصيام السنة وحالة رمضان.';
 
   @override
   String get guideQibla =>

@@ -132,6 +132,12 @@ abstract class AppLocalizations {
   /// **'Kalender Hijriah'**
   String get hijriCalendar;
 
+  /// Calendar tab label
+  ///
+  /// In id, this message translates to:
+  /// **'Kalender'**
+  String get calendar;
+
   /// No description provided for @settings.
   ///
   /// In id, this message translates to:
@@ -2601,7 +2607,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourWorshipBody.
   ///
   /// In id, this message translates to:
-  /// **'Buka Ibadah untuk arah kiblat, zikir, doa harian, dan Asmaulhusna. Ketuk kartu zikir untuk menghitung bacaan dan tekan lama untuk mengatur ulang. Peristiwa Islam, catatan puasa, dan kalkulator zakat juga tersedia di sini.'**
+  /// **'Buka Ibadah untuk arah kiblat, zikir, doa harian, dan Asmaulhusna. Ketuk kartu zikir untuk menghitung bacaan dan tekan lama untuk mengatur ulang. Kalkulator zakat juga tersedia di sini.'**
   String get tourWorshipBody;
 
   /// No description provided for @tourQuranBody.
@@ -2685,13 +2691,13 @@ abstract class AppLocalizations {
   /// No description provided for @guideNavigation.
   ///
   /// In id, this message translates to:
-  /// **'Tab ini membuka jadwal salat, Ibadah, Al-Qur’an, dan Pengaturan. Mari kenali kontrol utamanya.'**
+  /// **'Tab ini membuka jadwal salat, Ibadah, Al-Qur’an, Kalender, dan Pengaturan. Mari kenali kontrol utamanya.'**
   String get guideNavigation;
 
   /// No description provided for @guideCalendar.
   ///
   /// In id, this message translates to:
-  /// **'Pilih hari di sini. Buka tampilan bulan untuk melihat kalender Hijriah dan peristiwa Islam.'**
+  /// **'Jelajahi kalender Hijriah di sini. Ketuk hari untuk melihat peristiwa, puasa sunah, dan status Ramadan.'**
   String get guideCalendar;
 
   /// No description provided for @guideQibla.

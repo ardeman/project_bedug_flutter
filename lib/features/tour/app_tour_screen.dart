@@ -153,12 +153,12 @@ class _AppTourOverlayState extends State<AppTourOverlay> {
     final control = tourStops[widget.step].control;
     final (title, body) = switch (control) {
       TourControl.navigation => (l10n.appTour, l10n.guideNavigation),
-      TourControl.calendar => (l10n.prayerTimes, l10n.guideCalendar),
       TourControl.qibla => (l10n.worship, l10n.guideQibla),
       TourControl.dzikir => (l10n.dzikir, l10n.guideDzikir),
-      TourControl.fasting => (l10n.fastingLog, l10n.guideFasting),
       TourControl.quranPlan => (l10n.quran, l10n.guideQuranPlan),
       TourControl.quranBrowse => (l10n.quran, l10n.guideQuranBrowse),
+      TourControl.calendar => (l10n.calendar, l10n.guideCalendar),
+      TourControl.fasting => (l10n.fastingLog, l10n.guideFasting),
       TourControl.calculation => (
         l10n.calculationMethod,
         l10n.guideCalculation,

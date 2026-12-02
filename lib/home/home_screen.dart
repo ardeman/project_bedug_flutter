@@ -5,6 +5,7 @@ import '../core/constants/app_colors.dart';
 import '../core/design/adaptive_scaffold.dart';
 import '../core/design/platform_capabilities.dart';
 import '../core/design/liquid_glass.dart';
+import '../features/calendar/calendar_screen.dart';
 import '../features/prayer_times/prayer_times_screen.dart';
 import '../features/quran/quran_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -71,6 +72,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
       AdaptiveNavigationDestination(
         icon: PlatformCapabilities.isApple
+            ? 'calendar'
+            : Icons.calendar_month_outlined,
+        selectedIcon: PlatformCapabilities.isApple
+            ? 'calendar.circle.fill'
+            : Icons.calendar_month,
+        label: l10n.calendar,
+        badgeColor: dark ? AppColors.tealDark : AppColors.teal,
+      ),
+      AdaptiveNavigationDestination(
+        icon: PlatformCapabilities.isApple
             ? 'gearshape'
             : Icons.settings_outlined,
         selectedIcon: PlatformCapabilities.isApple
@@ -97,6 +108,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           const PrayerTimesScreen(),
           SideBarSafeArea(child: WorshipScreen(isActive: index == 1)),
           const SideBarSafeArea(child: QuranScreen()),
+          const SideBarSafeArea(child: CalendarScreen()),
           const SideBarSafeArea(child: SettingsScreen()),
         ],
       ),

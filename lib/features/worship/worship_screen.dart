@@ -13,14 +13,11 @@ import '../asmaul_husna/asmaul_husna_screen.dart';
 import '../duas/duas_screen.dart';
 import '../dzikir/dzikir.dart';
 import '../dzikir/dzikir_screen.dart';
-import '../fasting/fasting_log_screen.dart';
-import '../hijri_events/hijri_events_screen.dart';
 import '../qibla/widgets/qibla_card.dart';
 import '../zakat/zakat_screen.dart';
 
 /// Worship tab: Qibla, dzikir (morning and evening, and after prayer), daily
-/// duas, the Asmaul Husna, the Islamic events of the year, the fasting log
-/// and the zakat calculator.
+/// duas, the Asmaul Husna and the zakat calculator.
 class WorshipScreen extends StatelessWidget {
   const WorshipScreen({super.key, this.isActive = true});
 
@@ -63,21 +60,6 @@ class WorshipScreen extends StatelessWidget {
               title: l10n.asmaulHusna,
               subtitle: l10n.asmaulHusnaSubtitle,
               builder: (_) => const AsmaulHusnaScreen(),
-            ),
-            _WorshipEntry(
-              icon: Icons.event_outlined,
-              title: l10n.hijriEvents,
-              subtitle: l10n.hijriEventsSubtitle,
-              builder: (_) => const HijriEventsScreen(),
-            ),
-            TourTarget(
-              control: TourControl.fasting,
-              child: _WorshipEntry(
-                icon: Icons.nights_stay_outlined,
-                title: l10n.fastingLog,
-                subtitle: l10n.fastingLogSubtitle,
-                builder: (_) => const FastingLogScreen(),
-              ),
             ),
             _WorshipEntry(
               icon: Icons.savings_outlined,

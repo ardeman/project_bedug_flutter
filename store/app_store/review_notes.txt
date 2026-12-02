@@ -1,7 +1,9 @@
 Bedug is a free prayer-times app. There are no accounts, no ads, no analytics and no tracking. Prayer times, the Hijri calendar and the Qibla are calculated on the device; the Quran, dzikir and duas are bundled, so the app works offline. Location is optional (a city can be picked by hand instead) and is used only on the device to calculate prayer times; it is never sent anywhere.
 
-To try it: allow location or pick a city in Settings → Prayer times. The Worship tab holds the Qibla, dzikir, duas, the Hijri events, the fasting log and the zakat calculator; the Quran tab holds the reader.
+To try it: allow location or pick a city in Settings → Prayer times. The Worship tab holds the Qibla, dzikir, duas and the zakat calculator; the Calendar tab holds the Hijri month, Islamic events and the fasting log; the Quran tab holds the reader.
 
 In-app purchases: Settings → About → Infaq offers three non-consumable in-app purchases (infaq_small, infaq_medium, infaq_large). Infaq is a voluntary in-app purchase that funds Bedug's development. No money goes to a charity or a third party. It unlocks no features; the app only thanks the giver. Restore purchases is on the same screen.
+
+CarPlay (prototype; Driving Task entitlement may still be pending): open Bedug once on the iPhone so the prayer schedule is written to the App Group, then connect CarPlay (Simulator: I/O → External Displays → CarPlay). Expect a read-only next-prayer Information template, today's times as a List, and an optional Ramadan tab when the cache has an active fast. No messaging, media, maps, settings or account flows appear in CarPlay. Do not treat CarPlay as a public App Store car feature until Apple has granted Driving Task for App ID com.ardeman.bedug.
 
 Privacy policy: https://bedug.ardeman.com/en/privacy/

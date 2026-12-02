@@ -18,7 +18,6 @@ import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../generated/l10n/app_localizations.dart';
-import '../tour/tour_targets.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/design/desktop_content_frame.dart';
 import '../../core/design/glass_controls.dart';
@@ -328,19 +327,16 @@ class _PrayerTimesScreenState extends ConsumerState<PrayerTimesScreen> {
         ? next.key
         : null;
     return [
-      TourTarget(
-        control: TourControl.calendar,
-        child: PrayerDayPicker(
-          today: today,
-          selected: day,
-          liveHijriDate: ref.watch(liveHijriDateProvider),
-          events: ref.watch(hijriEventsProvider).value,
-          hijriReckoning: ref.watch(
-            settingsProvider.select((s) => s.hijriReckoning),
-          ),
-          onSelected: (picked) => setState(
-            () => _pickedDay = daysBetween(today, picked) == 0 ? null : picked,
-          ),
+      PrayerDayPicker(
+        today: today,
+        selected: day,
+        liveHijriDate: ref.watch(liveHijriDateProvider),
+        events: ref.watch(hijriEventsProvider).value,
+        hijriReckoning: ref.watch(
+          settingsProvider.select((s) => s.hijriReckoning),
+        ),
+        onSelected: (picked) => setState(
+          () => _pickedDay = daysBetween(today, picked) == 0 ? null : picked,
         ),
       ),
       // The countdown is about now, so only today shows it.

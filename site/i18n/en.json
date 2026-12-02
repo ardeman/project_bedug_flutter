@@ -93,6 +93,20 @@
         "alt": "Ramadan fasting log filling day by day until 8 of 30 are fasted and 2 need making up",
         "title": "Ramadan, with qada that carries over.",
         "body": "Mark each day, keep the days you owe across years, and get sahur, imsak, iftar and sunnah-fast reminders around it."
+      },
+      {
+        "screen": "car",
+        "label": "Car",
+        "alt": "A car display showing Asr at 15:17 with 42 minutes left in Jakarta",
+        "title": "Next prayer on the car display.",
+        "body": "CarPlay and Android Auto show the next prayer, a live countdown, today's times, and Ramadan imsak or iftar when it matters — glanceable while you drive. Prototype; store car listing needs category approval.",
+        "mock": {
+          "eyebrow": "Next prayer",
+          "prayer": "Asr",
+          "time": "15:17",
+          "countdown": "42 min left",
+          "city": "Jakarta"
+        }
       }
     ],
     "more_title": "Also in Bedug",
@@ -104,10 +118,6 @@
       {
         "title": "Reminders and widgets",
         "body": "A notification for each prayer, early if you like, with the bedug drum or a tone from your phone. Home screen widgets for the next prayer, the ayah of the day and Ramadan."
-      },
-      {
-        "title": "CarPlay and Android Auto",
-        "body": "On the car display: the next prayer, a live countdown, today's times, and Ramadan imsak or iftar when it matters — glanceable while you drive, without unlocking the phone."
       },
       {
         "title": "Hijri calendar",
@@ -161,9 +171,10 @@
     "title": "No ads, no account, no server",
     "body": "Prayer times are calculated on your device. Your bookmarks, reading position and fasting log stay on it, and this website sets no cookies. Bedug is paid for by infaq from the people who use it, and every infaq goes to its development, not to a charity or anyone else.",
     "privacy_link": "Read the privacy policy",
-    "in_app": "In the Android and Apple apps, give an infaq from Settings through Google Play or the App Store. On Windows and Linux, use the links here.",
+    "in_app": "In the Android and Apple apps, give an infaq from Settings through Google Play or the App Store. On Windows and Linux, buy a code at Dahlunas and redeem it in the app, or use the other links here.",
     "links_soon": "The infaq links open with the first release.",
     "via": {
+      "dahlunas": "Infaq via Dahlunas",
       "trakteer": "Infaq via Trakteer",
       "kofi": "Infaq via Ko-fi"
     }

@@ -90,3 +90,5 @@ Architectural choices, one line each: date, decision, reason. Add new ones here.
 - 2026-12-02: Fasting scroll scrub steps real log frames (empty → 8 of 29 fasted / 2 owed from `fasting_check_frames_test.dart`) instead of a CSS check bounce, so days fill like the app.
 - 2026-12-02: Qibla scroll scrub uses a 162-frame north-up → Jakarta Qibla flipbook (~0.4° steps from `qibla_turn_frames_test.dart`) instead of rotating the whole phone shot, so the dial turns like the app.
 - 2026-12-01: Quran flip scrub uses a dense 81-frame flipbook (nearest frame, no dissolve) so curl poses do not ghost between sparse samples.
+- 2026-12-02: The fifth tab is Calendar (Hijri month grid, day detail, Islamic events and fasting log); Worship keeps Qibla, dzikir, duas, Asmaul Husna and zakat, so the Islamic year has one hub and Worship stays for acts of worship.
+- 2026-12-02: The landing Car chapter is text-first with a CSS head-unit mock (no Simulator/DHU frames) until store car categories are approved, so the site can tell the story without claiming a listing.

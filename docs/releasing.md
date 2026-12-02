@@ -2,7 +2,7 @@
 
 Release notes, store builds, icons and versions.
 
-CarPlay and Android Auto store categories, entitlement request text and car device checks live in [`docs/car.md`](car.md). Do not claim car support in store listing copy until those categories are approved.
+CarPlay and Android Auto store categories, entitlement request text, operator checklist (Apple + Play), host allowlist and car device checks live in [`docs/car.md`](car.md). Do not claim car support in store listing copy, feature graphics or App Review marketing text until those categories are approved; follow the post-approval steps there before unlocking listing copy.
 
 ## Release notes
 

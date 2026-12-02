@@ -164,11 +164,12 @@ void main() {
     await pumpTour(
       tester,
       child: _TourHarness(
-        unavailable: const {TourControl.calendar},
+        unavailable: const {TourControl.qibla},
         onFinish: () async {},
       ),
     );
     await tapLabel(tester, 'Next');
+    // Nav is step 1; skipping Qibla lands on Dzikir as step 3 of 12.
     expect(find.text('Step 3 of ${tourStops.length}'), findsOneWidget);
     await tapLabel(tester, 'Back');
     expect(find.text('Step 1 of ${tourStops.length}'), findsOneWidget);

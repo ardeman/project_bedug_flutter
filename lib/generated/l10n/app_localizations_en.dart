@@ -26,6 +26,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hijriCalendar => 'Hijri Calendar';
 
   @override
+  String get calendar => 'Calendar';
+
+  @override
   String get settings => 'Settings';
 
   @override
@@ -1449,7 +1452,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tourWorshipBody =>
-      'Open Worship for the Qibla direction, dzikir, daily duas and the names of Allah. Tap a dzikir card to count recitations and hold it to reset. You can also find Islamic events, your fasting log and the zakat calculator here.';
+      'Open Worship for the Qibla direction, dzikir, daily duas and the names of Allah. Tap a dzikir card to count recitations and hold it to reset. The zakat calculator is here too.';
 
   @override
   String get tourQuranBody =>
@@ -1499,11 +1502,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideNavigation =>
-      'These tabs take you to prayer times, Worship, the Quran and Settings. Let’s look at the main controls.';
+      'These tabs take you to prayer times, Worship, the Quran, Calendar and Settings. Let’s look at the main controls.';
 
   @override
   String get guideCalendar =>
-      'Choose a day here. Open the month view to browse the Hijri calendar and Islamic events.';
+      'Browse the Hijri calendar here. Tap a day for its events, sunnah fasts and Ramadan status.';
 
   @override
   String get guideQibla =>
