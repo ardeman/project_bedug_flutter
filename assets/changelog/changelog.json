@@ -7,6 +7,21 @@
         {
           "type": "new",
           "text": {
+            "en": "The zakat calculator can fill the gold price per gram from the current spot market, and you can still type a price offline.",
+            "id": "Kalkulator zakat dapat mengisi harga emas per gram dari harga spot terkini, dan Anda tetap bisa mengisinya sendiri saat offline.",
+            "ms": "Kalkulator zakat boleh mengisi harga emas segram daripada harga spot semasa, dan anda masih boleh menaip harga semasa luar talian.",
+            "ar": "حاسبة الزكاة يمكنها تعبئة سعر غرام الذهب من السوق الفوري، ويمكنك إدخال السعر يدويًا دون اتصال."
+          },
+          "store": {
+            "en": "Fetch spot gold price for zakat nisab.",
+            "id": "Ambil harga emas spot untuk nisab zakat.",
+            "ms": "Ambil harga emas spot untuk nisab zakat.",
+            "ar": "جلب سعر الذهب الفوري لنصاب الزكاة."
+          }
+        },
+        {
+          "type": "new",
+          "text": {
             "en": "Hijri calendar sources now include KHGT (Muhammadiyah) and Diyanet beside Umm al-Qura and MABIMS.",
             "id": "Sumber kalender Hijriah kini mencakup KHGT (Muhammadiyah) dan Diyanet di samping Ummul Qura dan MABIMS.",
             "ms": "Sumber takwim Hijrah kini termasuk KHGT (Muhammadiyah) dan Diyanet di samping Ummul Qura dan MABIMS.",
@@ -19,6 +34,7 @@
             "ar": "التقويم الهجري KHGT وDiyanet."
           }
         },
+
         {
           "type": "new",
           "text": {

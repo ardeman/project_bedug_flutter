@@ -680,6 +680,16 @@
   "zakatFitrahDue": "Zakat fitrah",
   "zakatFitrahInKind": "Atau {kg} kg makanan pokok",
   "zakatPrivacyNote": "Jumlah yang Anda isi hanya ada di layar ini dan tidak pernah disimpan.",
+  "zakatFetchGoldPrice": "Gunakan harga emas terkini",
+  "zakatFetchingGoldPrice": "Mengambil harga emas…",
+  "zakatGoldFetchFailed": "Tidak dapat mengambil harga emas. Periksa koneksi atau isi sendiri.",
+  "zakatGoldFetchedAt": "Harga spot emas ({currency}) via goldprice.dev · {date}",
+  "@zakatGoldFetchedAt": {
+    "placeholders": {
+      "currency": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
   "appTour": "Panduan aplikasi",
   "tourSubtitle": "Kenali Bedug dan fitur utamanya.",
   "tourWelcomeTitle": "Selamat datang di Bedug",

@@ -2598,6 +2598,30 @@ abstract class AppLocalizations {
   /// **'Jumlah yang Anda isi hanya ada di layar ini dan tidak pernah disimpan.'**
   String get zakatPrivacyNote;
 
+  /// No description provided for @zakatFetchGoldPrice.
+  ///
+  /// In id, this message translates to:
+  /// **'Gunakan harga emas terkini'**
+  String get zakatFetchGoldPrice;
+
+  /// No description provided for @zakatFetchingGoldPrice.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengambil harga emas…'**
+  String get zakatFetchingGoldPrice;
+
+  /// No description provided for @zakatGoldFetchFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak dapat mengambil harga emas. Periksa koneksi atau isi sendiri.'**
+  String get zakatGoldFetchFailed;
+
+  /// No description provided for @zakatGoldFetchedAt.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga spot emas ({currency}) via goldprice.dev · {date}'**
+  String zakatGoldFetchedAt(String currency, String date);
+
   /// No description provided for @appTour.
   ///
   /// In id, this message translates to:

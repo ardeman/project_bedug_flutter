@@ -1436,6 +1436,21 @@ class AppLocalizationsMs extends AppLocalizations {
       'Jumlah yang anda masukkan hanya ada pada skrin ini dan tidak disimpan.';
 
   @override
+  String get zakatFetchGoldPrice => 'Gunakan harga emas semasa';
+
+  @override
+  String get zakatFetchingGoldPrice => 'Mengambil harga emas…';
+
+  @override
+  String get zakatGoldFetchFailed =>
+      'Tidak dapat mengambil harga emas. Semak sambungan atau masukkan sendiri.';
+
+  @override
+  String zakatGoldFetchedAt(String currency, String date) {
+    return 'Harga spot emas ($currency) via goldprice.dev · $date';
+  }
+
+  @override
   String get appTour => 'Panduan aplikasi';
 
   @override

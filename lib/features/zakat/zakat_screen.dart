@@ -1,6 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoTextField;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart' show NumberFormat;
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:material_3_expressive/material_3_expressive.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +9,7 @@ import '../../core/design/glass_controls.dart';
 import '../../core/design/liquid_glass.dart';
 import '../../core/design/platform_capabilities.dart';
 import '../../core/design/platform_design.dart';
+import '../../core/providers/locale_provider.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../generated/l10n/app_localizations.dart';
 import 'zakat.dart';
@@ -29,10 +30,12 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
   final _assets = <String, int>{};
   var _debts = 0;
   var _people = 1;
+  var _goldAutoFetchScheduled = false;
 
   @override
   Widget build(BuildContext ctx) {
     final l10n = AppLocalizations.of(ctx);
+    _scheduleGoldAutoFetchIfNeeded();
     return Scaffold(
       extendBodyBehindAppBar: PlatformCapabilities.isApple,
       appBar: GlassTopBar(title: l10n.zakat),
@@ -71,6 +74,20 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
     );
   }
 
+  /// One auto-fetch when maal needs a price or the locale currency changed.
+  void _scheduleGoldAutoFetchIfNeeded() {
+    if (_goldAutoFetchScheduled || _kind != _ZakatKind.maal) return;
+    _goldAutoFetchScheduled = true;
+    final language = ref.read(localeProvider).languageCode;
+    if (!ref.read(zakatPricesProvider.notifier).shouldAutoFetchGold(language)) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(zakatPricesProvider.notifier).refreshGoldPrice();
+    });
+  }
+
   List<Widget> _maal(BuildContext ctx, AppLocalizations l10n) {
     final prices = ref.watch(zakatPricesProvider);
     final maal = ZakatMaal(
@@ -82,6 +99,11 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
     final theme = Theme.of(ctx);
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
+    );
+    // Remount when a spot quote lands so the field shows the new amount;
+    // stay stable while the user types (fetchedAt cleared → 'manual').
+    final goldFieldKey = ValueKey(
+      'zakat-gold-price-${prices.goldFetchedAt?.toIso8601String() ?? 'manual'}',
     );
 
     Widget asset(String key, String label) => _AmountField(
@@ -95,14 +117,58 @@ class _ZakatScreenState extends ConsumerState<ZakatScreen> {
       _Note(text: l10n.zakatMaalHint),
       _Section(
         children: [
-          _AmountField(
+          // Stable outer key for tests; inner key remounts after a spot fetch.
+          KeyedSubtree(
             key: const ValueKey('zakat-gold-price'),
-            label: l10n.zakatGoldPrice,
-            initial: prices.goldPricePerGram,
-            onChanged: ref
-                .read(zakatPricesProvider.notifier)
-                .setGoldPricePerGram,
+            child: _AmountField(
+              key: goldFieldKey,
+              label: l10n.zakatGoldPrice,
+              initial: prices.goldPricePerGram,
+              onChanged: ref
+                  .read(zakatPricesProvider.notifier)
+                  .setGoldPricePerGram,
+            ),
           ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const ValueKey('zakat-fetch-gold'),
+              onPressed: prices.goldFetchLoading
+                  ? null
+                  : () => ref
+                        .read(zakatPricesProvider.notifier)
+                        .refreshGoldPrice(),
+              icon: prices.goldFetchLoading
+                  ? SizedBox(
+                      width: AppSpacing.md,
+                      height: AppSpacing.md,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.accentOf(ctx),
+                      ),
+                    )
+                  : const Icon(Icons.refresh),
+              label: Text(
+                prices.goldFetchLoading
+                    ? l10n.zakatFetchingGoldPrice
+                    : l10n.zakatFetchGoldPrice,
+              ),
+            ),
+          ),
+          if (prices.hasFetchedGoldQuote)
+            Text(
+              l10n.zakatGoldFetchedAt(
+                prices.goldQuoteCurrency!,
+                DateFormat.yMMMd(l10n.localeName)
+                    .format(prices.goldFetchedAt!.toLocal()),
+              ),
+              style: muted,
+            ),
+          if (prices.goldFetchFailed)
+            Text(
+              l10n.zakatGoldFetchFailed,
+              style: muted?.copyWith(color: theme.colorScheme.error),
+            ),
           if (maal.hasNisab)
             Text(
               l10n.zakatNisab(

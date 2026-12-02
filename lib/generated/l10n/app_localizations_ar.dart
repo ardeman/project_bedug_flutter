@@ -1458,6 +1458,21 @@ class AppLocalizationsAr extends AppLocalizations {
       'المبالغ التي تدخلها تبقى في هذه الشاشة ولا تُحفظ أبدًا.';
 
   @override
+  String get zakatFetchGoldPrice => 'استخدم سعر الذهب الحالي';
+
+  @override
+  String get zakatFetchingGoldPrice => 'جارٍ جلب سعر الذهب…';
+
+  @override
+  String get zakatGoldFetchFailed =>
+      'تعذّر جلب سعر الذهب. تحقق من الاتصال أو أدخله بنفسك.';
+
+  @override
+  String zakatGoldFetchedAt(String currency, String date) {
+    return 'سعر الذهب الفوري ($currency) عبر goldprice.dev · $date';
+  }
+
+  @override
   String get appTour => 'جولة في التطبيق';
 
   @override

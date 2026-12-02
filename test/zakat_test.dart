@@ -1,6 +1,7 @@
 import 'package:bedug/core/providers/locale_provider.dart';
 import 'package:bedug/core/theme/app_theme.dart';
 import 'package:bedug/core/theme/app_theme_scope.dart';
+import 'package:bedug/features/zakat/gold_price_client.dart';
 import 'package:bedug/features/zakat/zakat.dart';
 import 'package:bedug/features/zakat/zakat_screen.dart';
 import 'package:bedug/generated/l10n/app_localizations.dart';
@@ -8,6 +9,8 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -23,14 +26,38 @@ TextEditingValue _type(
   ),
 );
 
+GoldPriceClient _failingGoldClient() => GoldPriceClient(
+  httpClient: MockClient((_) async => http.Response('nope', 500)),
+);
+
+GoldPriceClient _quotingGoldClient({
+  int price = 2161139,
+  String currency = 'USD',
+}) => GoldPriceClient(
+  httpClient: MockClient(
+    (_) async => http.Response(
+      '{"from":"XAU","to":"$currency","amount":"1.0","result":"$price.0",'
+      '"unit":"gram","timestamp":"2026-12-02T15:07:00.93171Z"}',
+      200,
+    ),
+  ),
+);
+
 Future<ProviderContainer> _pump(
   WidgetTester tester, {
   Map<String, Object> prefs = const {},
+  GoldPriceClient? goldClient,
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
   final shared = await SharedPreferences.getInstance();
   final container = ProviderContainer(
-    overrides: [sharedPreferencesProvider.overrideWithValue(shared)],
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(shared),
+      // Avoid live network; default fails so manual entry tests stay stable.
+      goldPriceClientProvider.overrideWithValue(
+        goldClient ?? _failingGoldClient(),
+      ),
+    ],
   );
   addTearDown(container.dispose);
   tester.view.physicalSize = const Size(800, 2400);
@@ -53,6 +80,7 @@ Future<ProviderContainer> _pump(
       ),
     ),
   );
+  // Auto-fetch runs post-frame; let it finish before assertions.
   await tester.pumpAndSettle();
   return container;
 }
@@ -170,4 +198,79 @@ void main() {
     expect(find.text('188,000'), findsOneWidget);
     expect(find.text('Or 10 kg of staple food'), findsOneWidget);
   }, variant: _platforms);
+
+  group('GoldPriceClient', () {
+    test('maps locale to quote currency', () {
+      expect(goldQuoteCurrencyForLocale('id'), 'IDR');
+      expect(goldQuoteCurrencyForLocale('ms'), 'MYR');
+      expect(goldQuoteCurrencyForLocale('en'), 'USD');
+      expect(goldQuoteCurrencyForLocale('ar'), 'USD');
+    });
+
+    test('parses convert JSON into whole units', () async {
+      final client = _quotingGoldClient(price: 2161139, currency: 'IDR');
+      final quote = await client.fetchPerGram('IDR');
+      expect(quote, isNotNull);
+      expect(quote!.pricePerGram, 2161139);
+      expect(quote.currency, 'IDR');
+      expect(
+        quote.fetchedAt.toUtc().toIso8601String(),
+        startsWith('2026-12-02'),
+      );
+    });
+
+    test('returns null on HTTP failure', () async {
+      expect(await _failingGoldClient().fetchPerGram('USD'), isNull);
+    });
+  });
+
+  test('refreshGoldPrice saves quote and clears it on manual edit', () async {
+    SharedPreferences.setMockInitialValues({});
+    final shared = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(shared),
+        goldPriceClientProvider.overrideWithValue(
+          _quotingGoldClient(price: 1500000, currency: 'USD'),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final ok = await container
+        .read(zakatPricesProvider.notifier)
+        .refreshGoldPrice();
+    expect(ok, isTrue);
+    final prices = container.read(zakatPricesProvider);
+    expect(prices.goldPricePerGram, 1500000);
+    expect(prices.goldQuoteCurrency, 'USD');
+    expect(prices.hasFetchedGoldQuote, isTrue);
+    expect(shared.getInt('zakat_gold_price_per_gram'), 1500000);
+    expect(shared.getString('zakat_gold_price_currency'), 'USD');
+    expect(shared.getString('zakat_gold_price_fetched_at'), isNotNull);
+
+    await container.read(zakatPricesProvider.notifier).setGoldPricePerGram(99);
+    final edited = container.read(zakatPricesProvider);
+    expect(edited.goldPricePerGram, 99);
+    expect(edited.hasFetchedGoldQuote, isFalse);
+    expect(shared.getString('zakat_gold_price_currency'), isNull);
+  });
+
+  testWidgets('fetch button fills the gold price from the client', (
+    tester,
+  ) async {
+    final container = await _pump(
+      tester,
+      // Non-zero cached price skips auto-fetch so the button is the trigger.
+      prefs: {'zakat_gold_price_per_gram': 1},
+      goldClient: _quotingGoldClient(price: 2161139, currency: 'USD'),
+    );
+
+    await tester.tap(find.byKey(const ValueKey('zakat-fetch-gold')));
+    await tester.pumpAndSettle();
+
+    expect(container.read(zakatPricesProvider).goldPricePerGram, 2161139);
+    expect(find.textContaining('goldprice.dev'), findsOneWidget);
+    expect(find.text('Nisab (85 g of gold): 183,696,815'), findsOneWidget);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 }

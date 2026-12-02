@@ -1448,6 +1448,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'The amounts you enter stay on this screen and are never saved.';
 
   @override
+  String get zakatFetchGoldPrice => 'Use current gold price';
+
+  @override
+  String get zakatFetchingGoldPrice => 'Fetching gold price…';
+
+  @override
+  String get zakatGoldFetchFailed =>
+      'Could not fetch the gold price. Check your connection or enter it yourself.';
+
+  @override
+  String zakatGoldFetchedAt(String currency, String date) {
+    return 'Spot gold ($currency) via goldprice.dev · $date';
+  }
+
+  @override
   String get appTour => 'App tour';
 
   @override

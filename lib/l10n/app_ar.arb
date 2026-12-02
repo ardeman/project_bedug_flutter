@@ -446,6 +446,16 @@
   "zakatFitrahDue": "زكاة الفطر",
   "zakatFitrahInKind": "أو {kg} كغ من القوت",
   "zakatPrivacyNote": "المبالغ التي تدخلها تبقى في هذه الشاشة ولا تُحفظ أبدًا.",
+  "zakatFetchGoldPrice": "استخدم سعر الذهب الحالي",
+  "zakatFetchingGoldPrice": "جارٍ جلب سعر الذهب…",
+  "zakatGoldFetchFailed": "تعذّر جلب سعر الذهب. تحقق من الاتصال أو أدخله بنفسك.",
+  "zakatGoldFetchedAt": "سعر الذهب الفوري ({currency}) عبر goldprice.dev · {date}",
+  "@zakatGoldFetchedAt": {
+    "placeholders": {
+      "currency": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
   "appTour": "جولة في التطبيق",
   "tourSubtitle": "تعرّف على بدوغ وميزاته الأساسية.",
   "tourWelcomeTitle": "مرحباً بك في بدوغ",
