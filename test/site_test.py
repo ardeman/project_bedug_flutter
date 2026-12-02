@@ -203,6 +203,15 @@ class LandingPageTest(unittest.TestCase):
                         self.assertIn('height="859"', stage)
                         self.assertNotIn('class="shot-duo"', stage)
                         self.assertNotIn('class="shot-leaf"', stage)
+                    elif feature['screen'] == 'fasting':
+                        self.assertIn('class="shot-book shot-framed shot-check"', stage)
+                        self.assertIn('data-frames="11"', stage)
+                        self.assertIn('/assets/screens/fasting-check-0', stage)
+                        self.assertIn('/assets/screens/fasting-check-10', stage)
+                        self.assertIn('width="420"', stage)
+                        self.assertIn('height="859"', stage)
+                        self.assertNotIn('class="shot-duo"', stage)
+                        self.assertNotIn('class="shot-leaf"', stage)
                     else:
                         self.assertIn(f'/assets/screens/{feature["screen"]}', stage)
                         self.assertIn('class="shot-book"', stage)

@@ -72,8 +72,8 @@ geq=r='r(X\,Y)':g='g(X\,Y)':b='b(X\,Y)':a='${round_a}'[scr];\
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "${tmp:?}"' EXIT
 
-# Soft CSS phone chrome (border-radius) until these chapters get real frames.
-for screen in quran fasting; do
+# Soft CSS phone chrome (border-radius) until leftover chapters get real frames.
+for screen in quran; do
   for suffix in "" -id; do
     # 600 px wide shows sharp at the page's 300 px on 2x screens.
     cwebp -quiet -q 78 -resize 600 0 "$src/iphone/$screen$suffix.png" -o "$out/$screen$suffix.webp"
@@ -113,6 +113,23 @@ for frame in $(seq 0 161); do
 done
 cp "$out/qibla-turn-0.webp" "$out/qibla.webp"
 cp "$out/qibla-turn-0-id.webp" "$out/qibla-id.webp"
+
+# Fasting log day checks: same Apple iPhone bezel.
+# Goldens from tool/screenshots/fasting_check_frames_test.dart.
+rm -f "$out"/fasting-check-*.webp
+for frame in $(seq 0 10); do
+  for suffix in "" -id; do
+    frame_device iphone \
+      "$src/iphone/fasting-check-$frame$suffix.png" \
+      "$tmp/fasting-check-$frame$suffix.png"
+    cwebp -quiet -q 78 -resize 420 0 \
+      "$tmp/fasting-check-$frame$suffix.png" \
+      -o "$out/fasting-check-$frame$suffix.webp"
+  done
+done
+# Still for non-scrub callers: the filled marketing state (frame 10).
+cp "$out/fasting-check-10.webp" "$out/fasting.webp"
+cp "$out/fasting-check-10-id.webp" "$out/fasting-id.webp"
 
 # Real mushaf page-turn frames in iPhone + iPad product bezels.
 # Drop older shorter sequences so stale frames cannot linger in dist.

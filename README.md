@@ -386,7 +386,7 @@ The landing page at [bedug.ardeman.com](https://bedug.ardeman.com) is a static s
 | `assets/changelog/changelog.json` | The changelog page's releases, shared with the app's What's New screen |
 | `site/config.json` | Site URL, locales, links, and the store and infaq URLs (`null` shows "coming soon") |
 | `site/static/` | Stylesheet, `experience.js` for page interactions, the phone mock's `live.js` with the vendored `adhan` JS library (`vendor/`, MIT), Cloudflare `_headers`, `robots.txt`, and a 512px copy of `assets/branding/icon.png` for social previews (refresh it with `sips -Z 512` when the icon changes) |
-| `site/static/screens/` | The app screens on the home page: WebP iPhone renders, with Dzikir counter frames (`dzikir_count_frames_test.dart`), Qibla turn frames (`qibla_turn_frames_test.dart`) and Quran flip frames (iPhone + iPad from `quran_flip_frames_test.dart`) composited into Apple product bezels by `site/screens.sh` (needs `store/bezels/` and ffmpeg); refresh after updating goldens |
+| `site/static/screens/` | The app screens on the home page: WebP iPhone renders, with Dzikir counter frames (`dzikir_count_frames_test.dart`), Qibla turn frames (`qibla_turn_frames_test.dart`), Fasting check frames (`fasting_check_frames_test.dart`) and Quran flip frames (iPhone + iPad from `quran_flip_frames_test.dart`) composited into Apple product bezels by `site/screens.sh` (needs `store/bezels/` and ffmpeg); refresh after updating goldens |
 | `site/dist/` | Build output, not committed |
 | `wrangler.jsonc` | Cloudflare Worker config that serves `site/dist/` |
 | `site/worker.js` | The Worker script: serves `site/dist/`, adds the visitor's location to the home pages and counts home-page visits by source |

@@ -91,6 +91,7 @@ function setup({
     'feature-quran': featureChapter,
     'feature-dzikir': element('feature-dzikir'),
     'feature-qibla': element('feature-qibla'),
+    'feature-fasting': element('feature-fasting'),
   };
   const countBook = {
     dataset: { frames: '4' },
@@ -102,6 +103,7 @@ function setup({
     if (selector === '.shot-count[data-frames]') return countBook;
     if (selector === '.shot-duo[data-frames]') return null;
     if (selector === '.shot-turn[data-frames]') return null;
+    if (selector === '.shot-check[data-frames]') return null;
     return null;
   };
   chapters['feature-dzikir']._countBook = countBook;
@@ -115,9 +117,24 @@ function setup({
     if (selector === '.shot-turn[data-frames]') return turnBook;
     if (selector === '.shot-duo[data-frames]') return null;
     if (selector === '.shot-count[data-frames]') return null;
+    if (selector === '.shot-check[data-frames]') return null;
     return null;
   };
   chapters['feature-qibla']._turnBook = turnBook;
+  const checkBook = {
+    dataset: { frames: '11' },
+    querySelectorAll: () => [],
+  };
+  chapters['feature-fasting'].getBoundingClientRect = () => chapterRect;
+  chapters['feature-fasting'].querySelector = selector => {
+    if (selector === '.shot-stage') return { dataset: { motion: 'check' } };
+    if (selector === '.shot-check[data-frames]') return checkBook;
+    if (selector === '.shot-duo[data-frames]') return null;
+    if (selector === '.shot-count[data-frames]') return null;
+    if (selector === '.shot-turn[data-frames]') return null;
+    return null;
+  };
+  chapters['feature-fasting']._checkBook = checkBook;
   const summary = { focused: false, focus() { this.focused = true; } };
   const language = { open: true, contains: target => target === summary, querySelector: () => summary };
   const document = {
@@ -128,7 +145,12 @@ function setup({
       if (selector.startsWith('.feature-links')) return chapterLinks;
       if (selector === '.feature') {
         return home
-          ? [featureChapter, chapters['feature-dzikir'], chapters['feature-qibla']]
+          ? [
+            featureChapter,
+            chapters['feature-dzikir'],
+            chapters['feature-qibla'],
+            chapters['feature-fasting'],
+          ]
           : [];
       }
       return [feature];
@@ -357,6 +379,17 @@ test('view timelines scrub dzikir counter frames while skipping copy fallback va
 test('view timelines scrub qibla turn frames while skipping copy fallback vars', () => {
   const s = setup({ desktop: true, viewTimeline: true, chapterRect: { top: -400, height: 1600 } });
   const book = s.chapters['feature-qibla']._turnBook;
+  assert.match(book.dataset.activeFrame, /^\d+$/);
+  assert.notEqual(book.dataset.activeFrame, '0');
+  s.chapterRect.top = 0;
+  s.events['window-scroll']();
+  s.flushRaf();
+  assert.equal(book.dataset.activeFrame, '0');
+});
+
+test('view timelines scrub fasting check frames while skipping copy fallback vars', () => {
+  const s = setup({ desktop: true, viewTimeline: true, chapterRect: { top: -400, height: 1600 } });
+  const book = s.chapters['feature-fasting']._checkBook;
   assert.match(book.dataset.activeFrame, /^\d+$/);
   assert.notEqual(book.dataset.activeFrame, '0');
   s.chapterRect.top = 0;

@@ -83,11 +83,14 @@ QURAN_FLIP_FRAMES = 81
 DZIKIR_COUNT_FRAMES = 4
 # Compass turn into the Jakarta Qibla from qibla_turn_frames_test.dart.
 QIBLA_TURN_FRAMES = 162
+# Ramadan day-log steps (empty → 8 fasted / 2 owed) from fasting_check_frames_test.dart.
+FASTING_CHECK_FRAMES = 11
 # Single-phone chapters that ship Apple-bezel scrub stacks.
 # screen -> (motion class, frame count, webp prefix, stack class)
 FRAMED_PHONE_SCRUBS = {
     "dzikir": ("count", DZIKIR_COUNT_FRAMES, "dzikir-count", "shot-count"),
     "qibla": ("turn", QIBLA_TURN_FRAMES, "qibla-turn", "shot-turn"),
+    "fasting": ("check", FASTING_CHECK_FRAMES, "fasting-check", "shot-check"),
 }
 
 PAGES = ("home", "privacy", "terms", "changelog")
@@ -340,7 +343,7 @@ class Site:
         s = self.strings[loc]
         # Screens exist in Indonesian and English (site/screens.sh).
         suffix = "-id" if loc == "id" else ""
-        # Scroll-scrubbed shot motions. Quran/Dzikir/Qibla scrub real frames.
+        # Scroll-scrubbed shot motions. Quran/Dzikir/Qibla/Puasa scrub real frames.
         motions = {
             "quran": "flip",
             "dzikir": "count",

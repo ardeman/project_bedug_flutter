@@ -1,7 +1,7 @@
 // Progressive enhancement: content is visible before scripts run and when
 // observers or animation APIs are unavailable. Scroll toggles header state,
 // scrubs sticky chapter copy when view timelines are missing, and drives
-// per-shot motions (quran flip frames, dzikir count, qibla turn, fasting check).
+// per-shot motions (quran flip, dzikir count, qibla turn, fasting check frames).
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const desktop = window.matchMedia("(min-width: 900px)");
 const animations = new Set();
@@ -14,8 +14,6 @@ const chapterVars = [
   "--chapter-shot-scale",
   "--shot-tap",
   "--shot-turn",
-  "--shot-check-y",
-  "--shot-check-scale",
 ];
 
 function supportsViewTimeline() {
@@ -54,6 +52,11 @@ function clearChapterScrub(features, chapters) {
     if (turn) {
       delete turn.dataset.activeFrame;
       applyTurnFrames(chapter, 0);
+    }
+    const check = chapter.querySelector(".shot-check[data-frames]");
+    if (check) {
+      delete check.dataset.activeFrame;
+      applyCheckFrames(chapter, 0);
     }
   }
 }
@@ -117,6 +120,13 @@ function applyTurnFrames(chapter, progress) {
   setActiveFrame(book, flipFrameIndex(progress, frameCount));
 }
 
+function applyCheckFrames(chapter, progress) {
+  const book = chapter.querySelector(".shot-check[data-frames]");
+  if (!book) return;
+  const frameCount = Number(book.dataset.frames) || 1;
+  setActiveFrame(book, flipFrameIndex(progress, frameCount));
+}
+
 function applyShotMotion(chapter, progress) {
   const kind = chapter.querySelector(".shot-stage")?.dataset.motion;
   if (kind === "flip") {
@@ -139,9 +149,7 @@ function applyShotMotion(chapter, progress) {
     return;
   }
   if (kind === "check") {
-    const mid = 1 - Math.min(1, Math.abs(progress - 0.5) * 2.2);
-    chapter.style.setProperty("--shot-check-y", `${((0.5 - progress) * 20).toFixed(2)}px`);
-    chapter.style.setProperty("--shot-check-scale", (0.96 + mid * 0.06).toFixed(4));
+    applyCheckFrames(chapter, progress);
   }
 }
 
