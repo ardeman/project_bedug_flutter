@@ -933,9 +933,13 @@ img {
 .shot-duo {
   position: relative;
   display: block;
-  /* Height-capped so the sticky stage never clips the phone. */
+  /* Landscape frame so pad + phone share the same desktop composition at
+     every breakpoint — a tall box letterboxes the iPad and pulls the phone
+     down mid-tablet on narrow screens. */
   width: min(100%, 34rem);
-  height: min(54svh, 26rem);
+  aspect-ratio: 1.44 / 1;
+  height: auto;
+  max-height: min(54svh, 26rem);
   margin-inline: auto;
   background: transparent;
   box-shadow: none;
@@ -1017,6 +1021,8 @@ img {
 
   .shot-duo {
     width: min(100%, 22rem);
+    /* Keep the desktop aspect — don't let 54svh stretch a tall phone column. */
+    max-height: none;
   }
 
   .shot {
@@ -1112,9 +1118,7 @@ img {
 
   .feature:has([data-motion="flip"]) .shot-duo {
     width: min(100%, 36rem);
-    /* Cap to the product-shot aspect — stretching opens a void under the iPad. */
-    height: min(52svh, 25rem);
-    max-height: none;
+    max-height: min(52svh, 25rem);
   }
 
   .feature:has([data-motion="count"]) .shot-stage,
