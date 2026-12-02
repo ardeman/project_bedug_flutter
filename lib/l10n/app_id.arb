@@ -115,8 +115,12 @@
   "hijriSource": "Kalender Hijriah",
   "hijriSourceUmmAlQura": "Ummul Qura",
   "hijriSourceMabims": "MABIMS",
+  "hijriSourceKhgt": "KHGT",
+  "hijriSourceDiyanet": "Diyanet",
   "hijriSourceUmmAlQuraSubtitle": "Kalender resmi Arab Saudi",
   "hijriSourceMabimsSubtitle": "Dihitung dengan kriteria MABIMS Kementerian Agama RI, juga dipakai di Malaysia, Brunei, dan Singapura",
+  "hijriSourceKhgtSubtitle": "Kalender Hijriah global Muhammadiyah (kriteria Turkey 2016)",
+  "hijriSourceDiyanetSubtitle": "Kalender Hijriah terpadu Türkiye (kriteria Turkey 2016)",
   "@madhabHanafi": {},
 
   "notifications": "Notifikasi",

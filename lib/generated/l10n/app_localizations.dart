@@ -414,6 +414,18 @@ abstract class AppLocalizations {
   /// **'MABIMS'**
   String get hijriSourceMabims;
 
+  /// No description provided for @hijriSourceKhgt.
+  ///
+  /// In id, this message translates to:
+  /// **'KHGT'**
+  String get hijriSourceKhgt;
+
+  /// No description provided for @hijriSourceDiyanet.
+  ///
+  /// In id, this message translates to:
+  /// **'Diyanet'**
+  String get hijriSourceDiyanet;
+
   /// No description provided for @hijriSourceUmmAlQuraSubtitle.
   ///
   /// In id, this message translates to:
@@ -425,6 +437,18 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Dihitung dengan kriteria MABIMS Kementerian Agama RI, juga dipakai di Malaysia, Brunei, dan Singapura'**
   String get hijriSourceMabimsSubtitle;
+
+  /// No description provided for @hijriSourceKhgtSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalender Hijriah global Muhammadiyah (kriteria Turkey 2016)'**
+  String get hijriSourceKhgtSubtitle;
+
+  /// No description provided for @hijriSourceDiyanetSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalender Hijriah terpadu Türkiye (kriteria Turkey 2016)'**
+  String get hijriSourceDiyanetSubtitle;
 
   /// No description provided for @notifications.
   ///

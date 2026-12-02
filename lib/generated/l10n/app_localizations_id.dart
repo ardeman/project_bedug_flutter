@@ -175,11 +175,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get hijriSourceMabims => 'MABIMS';
 
   @override
+  String get hijriSourceKhgt => 'KHGT';
+
+  @override
+  String get hijriSourceDiyanet => 'Diyanet';
+
+  @override
   String get hijriSourceUmmAlQuraSubtitle => 'Kalender resmi Arab Saudi';
 
   @override
   String get hijriSourceMabimsSubtitle =>
       'Dihitung dengan kriteria MABIMS Kementerian Agama RI, juga dipakai di Malaysia, Brunei, dan Singapura';
+
+  @override
+  String get hijriSourceKhgtSubtitle =>
+      'Kalender Hijriah global Muhammadiyah (kriteria Turkey 2016)';
+
+  @override
+  String get hijriSourceDiyanetSubtitle =>
+      'Kalender Hijriah terpadu Türkiye (kriteria Turkey 2016)';
 
   @override
   String get notifications => 'Notifikasi';

@@ -57,8 +57,12 @@
   "hijriSource": "Takwim Hijrah",
   "hijriSourceUmmAlQura": "Ummul Qura",
   "hijriSourceMabims": "MABIMS",
+  "hijriSourceKhgt": "KHGT",
+  "hijriSourceDiyanet": "Diyanet",
   "hijriSourceUmmAlQuraSubtitle": "Takwim rasmi Arab Saudi",
   "hijriSourceMabimsSubtitle": "Dikira dengan kriteria MABIMS, yang digunakan di Malaysia, Brunei, Indonesia dan Singapura",
+  "hijriSourceKhgtSubtitle": "Takwim Hijrah global Muhammadiyah (kriteria Turkey 2016)",
+  "hijriSourceDiyanetSubtitle": "Takwim Hijrah bersatu Türkiye (kriteria Turkey 2016)",
 
   "notifications": "Pemberitahuan",
   "allNotifications": "Semua pemberitahuan",

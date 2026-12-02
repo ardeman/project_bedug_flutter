@@ -131,16 +131,18 @@ class SunMoon {
   double sunAltitude(double latitude, double longitude) =>
       _altitude(latitude, siderealTime + longitude - sunRa, sunDec);
 
+  /// The moon centre's geocentric altitude at [latitude], [longitude], in
+  /// degrees (no parallax, no refraction). Used by Turkey 2016 / KHGT /
+  /// Diyanet criteria, which quote geocentric height.
+  double moonGeocentricAltitude(double latitude, double longitude) =>
+      _altitude(latitude, siderealTime + longitude - moonRa, moonDec);
+
   /// The moon centre's apparent altitude at [latitude], [longitude], in
   /// degrees: the geocentric altitude less the parallax in altitude, raised
   /// by refraction (Saemundsson's formula, Meeus 16.4, for 10 °C and
   /// 1010 hPa).
   double moonAltitude(double latitude, double longitude) {
-    final geocentric = _altitude(
-      latitude,
-      siderealTime + longitude - moonRa,
-      moonDec,
-    );
+    final geocentric = moonGeocentricAltitude(latitude, longitude);
     final topocentric = geocentric - moonParallax * math.cos(_rad(geocentric));
     final refraction =
         1.02 / math.tan(_rad(topocentric + 10.3 / (topocentric + 5.11))) / 60;
@@ -164,8 +166,21 @@ double conjunctionNear(double jd) {
 /// The Julian day (UT) of sunset at [latitude], [longitude] (east positive)
 /// nearest [jd]: when the sun's centre is 0.833° below the horizon, for
 /// refraction and its semidiameter (Meeus chapter 15).
-double sunsetNear(double jd, double latitude, double longitude) {
-  const standardAltitude = -0.833;
+double sunsetNear(double jd, double latitude, double longitude) =>
+    _sunAltitudeCrossing(jd, latitude, longitude, -0.833, rising: false);
+
+/// The Julian day (UT) of astronomical dawn (sun centre 18° below the
+/// horizon) at [latitude], [longitude] nearest [jd].
+double dawnNear(double jd, double latitude, double longitude) =>
+    _sunAltitudeCrossing(jd, latitude, longitude, -18, rising: true);
+
+double _sunAltitudeCrossing(
+  double jd,
+  double latitude,
+  double longitude,
+  double standardAltitude, {
+  required bool rising,
+}) {
   var t = jd;
   for (var i = 0; i < 5; i++) {
     final p = SunMoon.at(t);
@@ -173,9 +188,10 @@ double sunsetNear(double jd, double latitude, double longitude) {
     final cosH0 =
         (math.sin(_rad(standardAltitude)) - math.sin(phi) * math.sin(dec)) /
         (math.cos(phi) * math.cos(dec));
-    final setting = _deg(math.acos(cosH0.clamp(-1.0, 1.0)));
+    final hour = _deg(math.acos(cosH0.clamp(-1.0, 1.0)));
+    final target = rising ? 360 - hour : hour;
     final hourAngle = _normalize(p.siderealTime + longitude - p.sunRa);
-    var diff = setting - hourAngle;
+    var diff = target - hourAngle;
     if (diff > 180) diff -= 360;
     if (diff < -180) diff += 360;
     // The hour angle grows 360.9856° a day.

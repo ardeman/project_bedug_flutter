@@ -7,6 +7,21 @@
         {
           "type": "new",
           "text": {
+            "en": "Hijri calendar sources now include KHGT (Muhammadiyah) and Diyanet beside Umm al-Qura and MABIMS.",
+            "id": "Sumber kalender Hijriah kini mencakup KHGT (Muhammadiyah) dan Diyanet di samping Ummul Qura dan MABIMS.",
+            "ms": "Sumber takwim Hijrah kini termasuk KHGT (Muhammadiyah) dan Diyanet di samping Ummul Qura dan MABIMS.",
+            "ar": "مصادر التقويم الهجري تشمل الآن KHGT (محمدية) وDiyanet إلى جانب أم القرى وMABIMS."
+          },
+          "store": {
+            "en": "KHGT and Diyanet Hijri calendars.",
+            "id": "Kalender Hijriah KHGT dan Diyanet.",
+            "ms": "Takwim Hijrah KHGT dan Diyanet.",
+            "ar": "التقويم الهجري KHGT وDiyanet."
+          }
+        },
+        {
+          "type": "new",
+          "text": {
             "en": "A Calendar tab browses the Hijri month, day events and sunnah fasts, with Islamic events and the fasting log moved from Worship.",
             "id": "Tab Kalender menelusuri bulan Hijriah, peristiwa harian dan puasa sunah, dengan hari besar Islam dan catatan puasa dipindah dari Ibadah.",
             "ms": "Tab Kalendar menyemak bulan Hijrah, peristiwa harian dan puasa sunat, dengan peristiwa Islam dan catatan puasa dialihkan dari Ibadah.",

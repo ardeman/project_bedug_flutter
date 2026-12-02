@@ -187,12 +187,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hijriSourceMabims => 'MABIMS';
 
   @override
+  String get hijriSourceKhgt => 'KHGT';
+
+  @override
+  String get hijriSourceDiyanet => 'Diyanet';
+
+  @override
   String get hijriSourceUmmAlQuraSubtitle =>
       'Saudi Arabia\'s official calendar';
 
   @override
   String get hijriSourceMabimsSubtitle =>
       'Calculated with the MABIMS criteria of Indonesia\'s Ministry of Religious Affairs, also used in Malaysia, Brunei and Singapore';
+
+  @override
+  String get hijriSourceKhgtSubtitle =>
+      'Muhammadiyah\'s global Hijri calendar (Turkey 2016 criteria)';
+
+  @override
+  String get hijriSourceDiyanetSubtitle =>
+      'Türkiye\'s unified Hijri calendar (Turkey 2016 criteria)';
 
   @override
   String get notifications => 'Notifications';

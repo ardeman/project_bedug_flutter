@@ -174,11 +174,25 @@ class AppLocalizationsMs extends AppLocalizations {
   String get hijriSourceMabims => 'MABIMS';
 
   @override
+  String get hijriSourceKhgt => 'KHGT';
+
+  @override
+  String get hijriSourceDiyanet => 'Diyanet';
+
+  @override
   String get hijriSourceUmmAlQuraSubtitle => 'Takwim rasmi Arab Saudi';
 
   @override
   String get hijriSourceMabimsSubtitle =>
       'Dikira dengan kriteria MABIMS, yang digunakan di Malaysia, Brunei, Indonesia dan Singapura';
+
+  @override
+  String get hijriSourceKhgtSubtitle =>
+      'Takwim Hijrah global Muhammadiyah (kriteria Turkey 2016)';
+
+  @override
+  String get hijriSourceDiyanetSubtitle =>
+      'Takwim Hijrah bersatu Türkiye (kriteria Turkey 2016)';
 
   @override
   String get notifications => 'Pemberitahuan';

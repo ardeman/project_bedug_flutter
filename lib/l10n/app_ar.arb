@@ -57,8 +57,12 @@
   "hijriSource": "التقويم الهجري",
   "hijriSourceUmmAlQura": "أم القرى",
   "hijriSourceMabims": "MABIMS",
+  "hijriSourceKhgt": "KHGT",
+  "hijriSourceDiyanet": "Diyanet",
   "hijriSourceUmmAlQuraSubtitle": "التقويم الرسمي للمملكة العربية السعودية",
   "hijriSourceMabimsSubtitle": "محسوب وفق معايير MABIMS المعتمدة في إندونيسيا وماليزيا وبروناي وسنغافورة",
+  "hijriSourceKhgtSubtitle": "التقويم الهجري العالمي لمحمدية (معايير تركيا 2016)",
+  "hijriSourceDiyanetSubtitle": "التقويم الهجري الموحد لتركيا (معايير تركيا 2016)",
 
   "notifications": "الإشعارات",
   "allNotifications": "كل الإشعارات",

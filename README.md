@@ -3,7 +3,7 @@
 A cross-platform Muslim prayer times app with a Hijri calendar, in Indonesian, English, Arabic and Malay.
 
 - **Prayer times** from Kemenag RI by default, or one of several global calculation methods, with a live countdown to the next prayer and adhan notifications.
-- **Hijri calendar** view, following Umm al-Qura or MABIMS (Kemenag) and adjustable to local announcements.
+- **Hijri calendar** view, following Umm al-Qura, MABIMS (Kemenag), KHGT or Diyanet, and adjustable to local announcements.
 - **Location** from GPS (auto detect) or a city picked in Settings.
 - **Adaptive design:** Liquid Glass on iOS and macOS, Material 3 Expressive on Android and other Linux desktops (Adwaita/Breeze on GNOME/KDE), a Fluent-style layout on Windows.
 
@@ -142,7 +142,7 @@ lib/
     providers/       localeProvider, settingsProvider, systemAccentProvider
     theme/           buildAppTheme, BrandColors (accent from the theme), AppSpacing / AppRadii tokens
     services/        Prayer times, Kemenag method, notifications
-    utils/           Hijri helpers, MABIMS calendar and sun/moon positions (Meeus), Qibla
+    utils/           Hijri helpers, MABIMS/KHGT/Diyanet calendars and sun/moon positions (Meeus), Qibla
     widgets/         Shared widgets (calculation method picker, recitation card)
   features/
     prayer_times/    Prayer times screen, day picker and Hijri month grid
@@ -220,11 +220,10 @@ Updates after the first release, roughly in this order. None of them blocks it.
 2. **A gold-price source** for the zakat nisab (Phase 5), so it need not be typed in.
 3. **Nearby mosques:** needs a maps or places provider, so it waits on a cost and privacy review.
 4. **Optional backup and sync** of bookmarks and reading history across devices.
-5. **More Hijri calendar sources** (KHGT, Diyanet), next to Umm al-Qura and MABIMS (Phase 4, item 3).
-6. **Scheduled alerts on Windows and Linux** (Phase 1, item 2).
-7. **Native Linux chrome** ([Linux](#linux-follow-the-desktop-environment), step 2).
-8. **Infaq through Dahlunas on direct builds** ([Revenue: infaq](#revenue-infaq), Phase 2); Trakteer and Ko-fi links until then. Production catalog and key still pending.
-9. **CarPlay and Android Auto (prototype):** glanceable next prayer, countdown, today's times, and Ramadan imsak/iftar from the same `prayer_widget` cache as home-screen widgets. Native templates only; Apple Driving Task and Android Auto Weather category approval still required before store car listing. See [`docs/car.md`](docs/car.md).
+5. **Scheduled alerts on Windows and Linux** (Phase 1, item 2).
+6. **Native Linux chrome** ([Linux](#linux-follow-the-desktop-environment), step 2).
+7. **Infaq through Dahlunas on direct builds** ([Revenue: infaq](#revenue-infaq), Phase 2); Trakteer and Ko-fi links until then. Production catalog and key still pending.
+8. **CarPlay and Android Auto (prototype):** glanceable next prayer, countdown, today's times, and Ramadan imsak/iftar from the same `prayer_widget` cache as home-screen widgets. Native templates only; Apple Driving Task and Android Auto Weather category approval still required before store car listing. See [`docs/car.md`](docs/car.md).
 ### Features: support daily Muslim activity
 
 Bedug grows from a prayer-times app into a companion for a Muslim's day, week and year. Phases ship in order; each one is usable on its own.
@@ -265,7 +264,7 @@ Prayer tracking and prayer-progress features (completion logs, streaks and qada 
 
 1. **Events on the Hijri calendar (done; device visual and delivery checks pending):** the Islamic New Year, Ashura, the Mawlid, Isra Mi'raj, the first day of Ramadan, Eid al-Fitr, Arafah, Eid al-Adha, the days of Tashreeq and Ayyamul Bidh (13 to 15 of every month, without 13 Dhu al-Hijjah, a day of Tashreeq), from `assets/content/hijri_events.json` with every name inline (`lib/features/hijri_events/`). Event days get a dot in the Hijri month grid and their names under the picked date; the Calendar tab lists the year ahead with how many days away each is. Optional reminders, off by default, come at Maghrib the evening before, when the Hijri day begins (once before a run of days), with the system sound on Android, iOS and macOS. Dates are the daytime date's in the chosen calendar source, as the ayah of the day's are, moved by the Hijri date adjustment.
 2. **Hijri date adjustment (done; device visual checks pending):** **Settings → Prayer times → Hijri date** moves the calculated date 1 or 2 days either way (`hijri_adjustment` in `shared_preferences`), because local announcements (such as Indonesia's sidang isbat) can differ from it. Every conversion goes through `hijriOf` and `hijriToGregorian` in `lib/core/utils/hijri_utils.dart` with the setting, so the date label, the month grid, the events list and its reminders, and the ayah of the day (card and widget) move together.
-3. **Calendar source (done; device visual checks pending):** **Settings → Prayer times → Hijri calendar** picks whose calendar the Hijri dates follow (`hijri_source` in `shared_preferences`): Umm al-Qura (Saudi Arabia, the `hijri` package's table, the default) or MABIMS, the Indonesian government's (Kemenag) criteria, also used by Malaysia, Brunei and Singapore: a month starts the day after the first evening, at or after the conjunction, when at sunset the moon is at least 3° high (as seen, with refraction) and 6.4° from the sun (from the Earth's centre). `lib/core/utils/lunar_astronomy.dart` computes the positions after Meeus (chapters 25 and 47) and `lib/core/utils/mabims_calendar.dart` checks them at Kemenag's Lhoknga observatory in Aceh, in the far west where the criteria are met first; from there the elongation and altitude match the values Kemenag published for 1 Ramadan 1446 (6°24′ and 4°41′), and `test/hijri_utils_test.dart` checks every first day Kemenag published for 1444–1448 AH. The setting travels with the ±2-day adjustment as one `HijriReckoning` through `hijriOf`, `hijriToGregorian` and `buildHijriMonth`, and the adjustment stays on top, because sighting-based announcements can't be calculated ahead. Others (KHGT, Diyanet) may follow.
+3. **Calendar source (done; device visual checks pending):** **Settings → Prayer times → Hijri calendar** picks whose calendar the Hijri dates follow (`hijri_source` in `shared_preferences`; default MABIMS): Umm al-Qura (Saudi Arabia, the `hijri` package's table); MABIMS, the Indonesian government's (Kemenag) criteria, also used by Malaysia, Brunei and Singapore — a month starts the day after the first evening, at or after the conjunction, when at sunset the moon is at least 3° high (as seen, with refraction) and 6.4° from the sun (from the Earth's centre), checked at Kemenag's Lhoknga observatory (`lib/core/utils/mabims_calendar.dart`); **KHGT** (Muhammadiyah's global calendar) and **Diyanet** (Türkiye's unified calendar), both offline with Turkey 2016 visibility (geocentric elongation ≥ 8° and geocentric moon altitude ≥ 5° at sunset on a world grid in `lib/core/utils/turkey2016_calendar.dart`) — KHGT starts the next day when those criteria are met with sunset before 00:00 UTC (PKG1), or else on Americas mainland with conjunction before Wellington dawn (PKG2), while Diyanet always requires the Americas + Wellington rule. `lib/core/utils/lunar_astronomy.dart` computes the positions after Meeus (chapters 25 and 47). `test/hijri_utils_test.dart` pins MABIMS to Kemenag's published 1444–1448 AH first days and KHGT/Diyanet to published anchors (e.g. KHGT 1 Muharram 1447 = 26 Jun 2025, Diyanet 1 Ramadan 1447 = 19 Feb 2026). The setting travels with the ±2-day adjustment as one `HijriReckoning` through `hijriOf`, `hijriToGregorian` and `buildHijriMonth`, and the adjustment stays on top, because sighting-based announcements can't be calculated ahead.
 4. **Ramadan mode (done; device visual and delivery checks pending):** in Ramadan, a card above today's prayer times (`lib/features/fasting/ramadan_card.dart`) counts down to imsak (sahur ends; Fajr shown beside it) from Maghrib the evening before each fast, then to Maghrib (iftar) during the fast, with a bar filling from the phase's start; it is hidden when no fast is ahead. Ramadan days come from `lib/features/fasting/ramadan.dart`, dated like the sunnah fasts with the chosen calendar source and adjustment. The fasting log (Calendar tab, or tap the card) marks each Ramadan day fasted, missed or excused, a day at a time once it has begun, with earlier Ramadans a tap back; missed and excused days count as make-up (qada) fasts owed until a make-up fast is logged, which can't be on a Ramadan, Eid or Tashreeq day. The log is `fasting_log` in `shared_preferences`, JSON by date with statuses stored by name (`lib/features/fasting/fasting_log.dart`). **Settings → Notifications → Ramadan → Sahur reminder** (`notification_sahur`, off by default) wakes the user 30, 45, 60 or 90 minutes before imsak on each day of Ramadan, with the imsak alert's sound. The [Ramadan widget](#home-screen-widgets) shows the same countdown on the home screen and, on iOS, the lock screen.
 5. **Sunnah fasting reminders (done; device delivery checks pending):** **Settings → Notifications → Sunnah fasting**, off by default, reminds at Maghrib the evening before each fasting day, every day of a run (each needs its own intention and sahur), with the system sound: Ayyamul Bidh (13 to 15 of every month), Arafah (9 Dhu al-Hijjah), Tasu'a and Ashura (9 and 10 Muharram), and, under their own switch (on by default), Monday and Thursday. Ramadan, Eid al-Fitr, Eid al-Adha and the days of Tashreeq have none. The days come from `lib/features/fasting/sunnah_fasting.dart`, dated like the Hijri events with the chosen calendar source and adjustment; the switches are `notification_fasting` and `notification_fasting_weekly` in `shared_preferences`.
 
@@ -462,7 +461,7 @@ The build number comes from `pubspec.yaml`, as for the Apple builds. The listing
 | --- | --- |
 | State management | `flutter_riverpod` |
 | Prayer times | `adhan` |
-| Hijri calendar | `hijri` (Umm al-Qura); MABIMS calculated in-app |
+| Hijri calendar | `hijri` (Umm al-Qura); MABIMS, KHGT and Diyanet calculated in-app |
 | Location | `geolocator`, `geocoding` |
 | Notifications | `flutter_local_notifications` |
 | Liquid Glass | `liquid_glass_easy` |

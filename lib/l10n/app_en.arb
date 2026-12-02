@@ -58,8 +58,12 @@
   "hijriSource": "Hijri calendar",
   "hijriSourceUmmAlQura": "Umm al-Qura",
   "hijriSourceMabims": "MABIMS",
+  "hijriSourceKhgt": "KHGT",
+  "hijriSourceDiyanet": "Diyanet",
   "hijriSourceUmmAlQuraSubtitle": "Saudi Arabia's official calendar",
   "hijriSourceMabimsSubtitle": "Calculated with the MABIMS criteria of Indonesia's Ministry of Religious Affairs, also used in Malaysia, Brunei and Singapore",
+  "hijriSourceKhgtSubtitle": "Muhammadiyah's global Hijri calendar (Turkey 2016 criteria)",
+  "hijriSourceDiyanetSubtitle": "Türkiye's unified Hijri calendar (Turkey 2016 criteria)",
 
   "notifications": "Notifications",
   "allNotifications": "All notifications",

@@ -1,8 +1,11 @@
 import 'package:bedug/core/utils/hijri_utils.dart';
 import 'package:bedug/core/utils/mabims_calendar.dart';
+import 'package:bedug/core/utils/turkey2016_calendar.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const mabims = HijriReckoning(source: HijriSource.mabims);
+const khgt = HijriReckoning(source: HijriSource.khgt);
+const diyanet = HijriReckoning(source: HijriSource.diyanet);
 
 void main() {
   test('an adjustment moves the Hijri date and its inverse together', () {
@@ -92,10 +95,83 @@ void main() {
       day.year < 2077;
       day = DateTime(day.year, day.month, day.day + 9)
     ) {
-      final ummAlQura = hijriOf(day), other = hijriOf(day, mabims);
-      final shift = hijriToGregorian(other)
-          .difference(hijriToGregorian(ummAlQura));
-      expect(shift.inDays.abs(), lessThanOrEqualTo(2), reason: '$day');
+      final ummAlQura = hijriOf(day);
+      for (final other in [mabims, khgt, diyanet]) {
+        final shift = hijriToGregorian(hijriOf(day, other))
+            .difference(hijriToGregorian(ummAlQura));
+        expect(
+          shift.inDays.abs(),
+          lessThanOrEqualTo(2),
+          reason: '$day ${other.source}',
+        );
+      }
     }
   });
+
+  // Published first days under KHGT / Diyanet (Turkey 2016).
+  const turkeyAnchors = {
+    (1447, 1, HijriSource.khgt): '2025-06-26',
+    (1447, 10, HijriSource.khgt): '2026-03-20',
+    (1447, 9, HijriSource.diyanet): '2026-02-19',
+  };
+
+  test('KHGT and Diyanet months start on published days', () {
+    for (final MapEntry(key: (year, month, source), :value)
+        in turkeyAnchors.entries) {
+      final start = source == HijriSource.khgt
+          ? khgtMonthStart(year, month)
+          : diyanetMonthStart(year, month);
+      expect(
+        start,
+        DateTime.parse('${value}T00:00:00Z'),
+        reason: '$source $year/$month',
+      );
+      final reckoning = HijriReckoning(source: source);
+      final hijri = hijriOf(DateTime.parse(value), reckoning);
+      expect(
+        (hijri.hYear, hijri.hMonth, hijri.hDay),
+        (year, month, 1),
+        reason: '$source $year/$month',
+      );
+    }
+  });
+
+  test(
+    'KHGT and Diyanet conversions round-trip and months last 29 or 30 days',
+    () {
+      for (final source in [HijriSource.khgt, HijriSource.diyanet]) {
+        final reckoning = HijriReckoning(source: source);
+        for (var year = 1445; year <= 1450; year++) {
+          for (var month = 1; month <= 12; month++) {
+            final days = buildHijriMonth(year, month, source);
+            expect(
+              days.length,
+              inInclusiveRange(29, 30),
+              reason: '$source $year/$month',
+            );
+            for (final day in [days.first, days.last]) {
+              final date = hijriToGregorian(day, reckoning);
+              final back = hijriOf(date, reckoning);
+              expect(
+                (back.hYear, back.hMonth, back.hDay),
+                (day.hYear, day.hMonth, day.hDay),
+                reason: '$source $year/$month',
+              );
+            }
+            final next = month == 12 ? (year + 1, 1) : (year, month + 1);
+            final nextDate = hijriToGregorian(
+              days.last,
+              reckoning,
+            ).add(const Duration(days: 1));
+            final nextHijri = hijriOf(nextDate, reckoning);
+            expect(
+              (nextHijri.hYear, nextHijri.hMonth, nextHijri.hDay),
+              (next.$1, next.$2, 1),
+              reason: '$source $year/$month',
+            );
+          }
+        }
+      }
+    },
+  );
 }

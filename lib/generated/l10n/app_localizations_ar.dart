@@ -186,12 +186,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hijriSourceMabims => 'MABIMS';
 
   @override
+  String get hijriSourceKhgt => 'KHGT';
+
+  @override
+  String get hijriSourceDiyanet => 'Diyanet';
+
+  @override
   String get hijriSourceUmmAlQuraSubtitle =>
       'التقويم الرسمي للمملكة العربية السعودية';
 
   @override
   String get hijriSourceMabimsSubtitle =>
       'محسوب وفق معايير MABIMS المعتمدة في إندونيسيا وماليزيا وبروناي وسنغافورة';
+
+  @override
+  String get hijriSourceKhgtSubtitle =>
+      'التقويم الهجري العالمي لمحمدية (معايير تركيا 2016)';
+
+  @override
+  String get hijriSourceDiyanetSubtitle =>
+      'التقويم الهجري الموحد لتركيا (معايير تركيا 2016)';
 
   @override
   String get notifications => 'الإشعارات';

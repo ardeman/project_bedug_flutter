@@ -3,6 +3,7 @@ import 'package:hijri/hijri_calendar.dart';
 
 import '../../generated/l10n/app_localizations.dart';
 import 'mabims_calendar.dart';
+import 'turkey2016_calendar.dart';
 
 /// Whose calendar the Hijri dates follow.
 enum HijriSource {
@@ -12,6 +13,14 @@ enum HijriSource {
   /// The MABIMS criteria, as the Indonesian government (Kemenag) and
   /// Malaysia, Brunei and Singapore calculate them ([mabimsMonthStart]).
   mabims,
+
+  /// Muhammadiyah's global Hijri calendar (KHGT), Turkey 2016 visibility
+  /// with PKG1 / PKG2 start rules ([khgtMonthStart]).
+  khgt,
+
+  /// Türkiye Diyanet's unified calendar, Turkey 2016 visibility always with
+  /// the Americas + Wellington dawn rule ([diyanetMonthStart]).
+  diyanet,
 }
 
 /// The choices for [HijriReckoning.adjustment], in days.
@@ -51,9 +60,11 @@ List<HijriCalendar> buildHijriMonth(
   final daysInMonth = switch (source) {
     // getDaysInMonth is an instance method in hijri v3.
     HijriSource.ummAlQura => HijriCalendar().getDaysInMonth(hYear, hMonth),
-    HijriSource.mabims => _daysBetween(
-      mabimsMonthStart(hYear, hMonth),
-      mabimsMonthStart(hYear, hMonth + 1),
+    HijriSource.mabims ||
+    HijriSource.khgt ||
+    HijriSource.diyanet => _daysBetween(
+      _monthStart(source, hYear, hMonth),
+      _monthStart(source, hYear, hMonth + 1),
     ),
   };
   return [
@@ -78,19 +89,16 @@ HijriCalendar hijriOf(
   );
   if (reckoning.source == HijriSource.ummAlQura) return ummAlQura;
 
-  // The calendars differ by a day or two at most, so the MABIMS month is
-  // the Umm al-Qura one or a neighbour.
+  // Calculated calendars differ from Umm al-Qura by a day or two at most,
+  // so the month is the Umm al-Qura one or a neighbour.
+  DateTime startOf(int y, int m) => _monthStart(reckoning.source, y, m);
   var year = ummAlQura.hYear, month = ummAlQura.hMonth;
-  if (day.isBefore(mabimsMonthStart(year, month))) {
+  if (day.isBefore(startOf(year, month))) {
     (year, month) = month == 1 ? (year - 1, 12) : (year, month - 1);
-  } else if (!day.isBefore(mabimsMonthStart(year, month + 1))) {
+  } else if (!day.isBefore(startOf(year, month + 1))) {
     (year, month) = month == 12 ? (year + 1, 1) : (year, month + 1);
   }
-  return _hijri(
-    year,
-    month,
-    _daysBetween(mabimsMonthStart(year, month), day) + 1,
-  );
+  return _hijri(year, month, _daysBetween(startOf(year, month), day) + 1);
 }
 
 /// The Gregorian date of [h], the inverse of [hijriOf] with the same
@@ -106,13 +114,26 @@ DateTime hijriToGregorian(
       h.hMonth,
       h.hDay,
     ),
-    HijriSource.mabims => mabimsMonthStart(
+    HijriSource.mabims ||
+    HijriSource.khgt ||
+    HijriSource.diyanet => _monthStart(
+      reckoning.source,
       h.hYear,
       h.hMonth,
     ).add(Duration(days: h.hDay - 1)),
   };
   return DateTime(date.year, date.month, date.day - reckoning.adjustment);
 }
+
+DateTime _monthStart(HijriSource source, int year, int month) =>
+    switch (source) {
+      HijriSource.mabims => mabimsMonthStart(year, month),
+      HijriSource.khgt => khgtMonthStart(year, month),
+      HijriSource.diyanet => diyanetMonthStart(year, month),
+      HijriSource.ummAlQura => throw ArgumentError(
+        'Umm al-Qura has no month-start helper',
+      ),
+    };
 
 HijriCalendar _hijri(int year, int month, int day) => HijriCalendar()
   ..hYear = year
@@ -126,6 +147,8 @@ String hijriSourceLabel(AppLocalizations l10n, HijriSource source) =>
     switch (source) {
       HijriSource.ummAlQura => l10n.hijriSourceUmmAlQura,
       HijriSource.mabims => l10n.hijriSourceMabims,
+      HijriSource.khgt => l10n.hijriSourceKhgt,
+      HijriSource.diyanet => l10n.hijriSourceDiyanet,
     };
 
 /// Whose calendar [source] is, crediting it.
@@ -133,6 +156,8 @@ String hijriSourceCredit(AppLocalizations l10n, HijriSource source) =>
     switch (source) {
       HijriSource.ummAlQura => l10n.hijriSourceUmmAlQuraSubtitle,
       HijriSource.mabims => l10n.hijriSourceMabimsSubtitle,
+      HijriSource.khgt => l10n.hijriSourceKhgtSubtitle,
+      HijriSource.diyanet => l10n.hijriSourceDiyanetSubtitle,
     };
 
 /// The localized name of Hijri [month] (1 is Muharram).
