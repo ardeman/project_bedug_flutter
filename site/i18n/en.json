@@ -187,10 +187,6 @@
       {
         "title": "Murattal",
         "body": "Listen to the Quran recited, follow along ayah by ayah, repeat a passage to memorize it, and download surahs for offline listening."
-      },
-      {
-        "title": "Gold price for zakat",
-        "body": "The zakat nisab filled in from the current gold price, so you don't have to type it."
       }
     ],
     "items_later": [
@@ -204,7 +200,7 @@
       },
       {
         "title": "Alerts on Windows and Linux",
-        "body": "Prayer reminders on the desktop, as on phones and the Mac."
+        "body": "Desktop prayer reminders later, if users ask — phones and the Mac already have them."
       }
     ],
     "follow": "Follow the work on <a href=\"{repo}\">GitHub</a>."

@@ -187,10 +187,6 @@
       {
         "title": "Murattal",
         "body": "Dengarkan bacaan Al-Qur'an, ikuti ayat demi ayat, ulangi bagian untuk menghafal, dan unduh surah untuk didengar tanpa internet."
-      },
-      {
-        "title": "Harga emas untuk zakat",
-        "body": "Nisab zakat terisi dari harga emas terkini, jadi kamu tak perlu mengetiknya."
       }
     ],
     "items_later": [
@@ -204,7 +200,7 @@
       },
       {
         "title": "Pengingat di Windows dan Linux",
-        "body": "Pengingat salat di desktop, seperti di ponsel dan Mac."
+        "body": "Pengingat salat di desktop belakangan, jika pengguna meminta — ponsel dan Mac sudah punya."
       }
     ],
     "follow": "Ikuti perkembangannya di <a href=\"{repo}\">GitHub</a>."
