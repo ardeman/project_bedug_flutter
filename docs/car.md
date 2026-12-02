@@ -55,24 +55,48 @@ After Apple grants the entitlement: enable Driving Task on App ID `com.ardeman.b
 
 | Step | Status |
 | --- | --- |
-| Apple Driving Task request submitted | not submitted |
+| Apple Driving Task request submitted | submitted 2026-12-02 (Driving Task; Apple email pending) |
 | Apple entitlement granted | — |
 | App ID `com.ardeman.bedug` Driving Task capability + new provisioning profile | — |
+| Debug device builds | use `RunnerDebug.entitlements` (no Driving Task) so install works before Apple grants the capability; Release keeps `Runner.entitlements` |
 | Play Console Android Auto / car app declared for review | not submitted |
-| Weather car-app quality checklist signed off | — |
-| Android Auto production host allowlist (see below) | still sample |
+| Weather car-app quality checklist signed off | self-audit 2026-12-02 (see below); Play still decides |
+| Android Auto host allowlist | release uses library `hosts_allowlist_sample` (Google’s recommended production list); debug allows all for DHU |
+| DHU smoke test | blocked 2026-12-02 — emulator installs Bedug + registers `BedugCarAppService` (AA settings even lists Bedug); DHU TCP connects then drops until Android Auto **Start head unit server** runs (needs developer mode). Pixel_XL AVD ships AA 4.3 without a usable overflow path from automation; use a physical phone with Play-updated Android Auto, or finish developer mode + head unit server by hand on the AVD |
 | Store listing / screenshots claim car support | **blocked** until both categories approved |
 
 ### Google Play / Android Auto path
 
 1. Keep the app’s category as **Weather** in the Car App Library manifest (`androidx.car.app.category.WEATHER` and `res/xml/automotive_app_desc.xml`).
-2. In Play Console, declare the Android Auto experience when the release that includes the car module goes to review; point reviewers at the DHU checklist below.
-3. Review notes should explain: glanceable prayer times and countdown from on-device schedule data (same cache as home-screen widgets); no maps, messaging, media browsing, settings, or account flows; Weather is the closest allowed category for location/time schedule glances.
-4. Measure against [weather car app quality](https://developer.android.com/docs/quality-guidelines/car-app-quality#weather). If Play rejects Weather for a prayer app, keep the prototype, document the rejection here, and either resubmit with a tighter justification or plan an Audio pivot only when Bedug has real adhan/Quran playback.
+2. In Play Console, declare the Android Auto experience when the release that includes the car module goes to review; paste the review notes below and point reviewers at the DHU checklist.
+3. Measure against [weather car app quality](https://developer.android.com/docs/quality-guidelines/car-app-quality#weather). If Play rejects Weather for a prayer app, keep the prototype, document the rejection here, and either resubmit with a tighter justification or plan an Audio pivot only when Bedug has real adhan/Quran playback.
+
+### Play Console review notes (paste)
+
+> Bedug’s Android Auto surface is a read-only Weather-category Car App Library UI for glanceable Muslim prayer times at the user’s selected or GPS location: next prayer name, clock time, live countdown, today’s five times, and Ramadan imsak/iftar when the shared week has an active fast. Data comes from the same on-device `prayer_widget` cache as home-screen widgets (no networking while driving). Templates only (Pane + List); no maps, messaging, media browsing, settings, payments, ads, or account flows on the car display. Weather is the closest allowed driving category for location/time schedule glances because Play has no prayer-times car category. Package `com.ardeman.bedug`; test with Desktop Head Unit after opening the phone app once so the cache is written.
+
+### Weather quality self-audit (Android Auto / Tier 2)
+
+Against the Weather rows in [car app quality](https://developer.android.com/docs/quality-guidelines/car-app-quality#weather). Re-check on DHU before each Play car submission.
+
+| ID | Bedug | Notes |
+| --- | --- | --- |
+| PC-1 | risk | Only prayer schedule on car; argue schedule glances under Weather, or expect category pushback |
+| EP-1 / EP-2 | ok | Relaunch restores next-prayer pane from cache |
+| SA-1 / ST-1 / AD-1 / IU-1 / NA-1 | ok | No animation, auto-scroll, ads, or car images |
+| AC-1 | ok | ≤3 screens (next → today → optional Ramadan) |
+| DR-1 / DR-2 / DR-3 | ok | Local cache; templates invalidate on a minute timer |
+| VD-1 | ok | Default Car App Library chrome (no custom car theme) |
+| VI-1 | n/a until needed | Car UI never sends the driver to the phone for permissions |
+| IN-1 | ok | Car host posts no car notifications |
+| PA-1 | ok | No purchases in car |
+| WE-1 | **risk** | Guideline wants weather content; Bedug shows prayer times for a location. Document rejection if Play says no |
+| WE-2 … WE-5 | n/a | No weather maps, legends, or forecast icons |
+| MR-1 | n/a | No map surface |
 
 ### Android Auto host allowlist
 
-Debug/profile builds use `HostValidator.ALLOW_ALL_HOSTS_VALIDATOR`. Release builds currently allow the Car App Library **sample** host list (`hosts_allowlist_sample` in [`BedugCarAppService.kt`](../android/app/src/main/kotlin/com/ardeman/bedug/car/BedugCarAppService.kt)). Before shipping Android Auto broadly, replace that with Google’s production host allowlist resource (or an explicit production list), then re-check on DHU and a real head unit.
+Debug builds use `HostValidator.ALLOW_ALL_HOSTS_VALIDATOR` so DHU can connect. Release builds use `androidx.car.app.R.array.hosts_allowlist_sample` in [`BedugCarAppService.kt`](../android/app/src/main/kotlin/com/ardeman/bedug/car/BedugCarAppService.kt) — that array is the Car App Library’s recommended Google host digest list (despite the `_sample` name); there is no separate production resource in `androidx.car.app:app:1.7.0`.
 
 ### After approval (store copy)
 
@@ -80,17 +104,28 @@ Only then: add CarPlay / Android Auto lines to store descriptions and marketing 
 
 ## Testing
 
-### CarPlay Simulator (Xcode)
+### CarPlay Simulator (Xcode 27+)
 
-1. Open Bedug once on the simulated iPhone so `prayer_widget` is written to the App Group.
-2. I/O → External Displays → CarPlay (or Window → CarPlay if available).
-3. Checklist: connect/disconnect, next prayer + countdown tick, today's list, Arabic locale, empty/expired cache shows refresh text, prayer transition updates the headline, Ramadan tab/pane when a fast is active in the cache, dark CarPlay appearance.
+Apple’s CarPlay Simulator no longer attaches to the **iOS Simulator**. It needs a physical iPhone on **USB** (wireless pairing is not enough; see Xcode 27.3 notes / FB23101450).
+
+1. Plug in the iPhone with a cable, unlock it, Trust this computer, and enable Developer Mode if prompted.
+2. Build and run Bedug on that iPhone (`flutter run -d <device-id>` or Xcode). Open the app once so `prayer_widget` is written to the App Group.
+3. Open **Device Hub** (Xcode → Open Developer Tool → Device Hub, or it opens when you run).
+4. Select the **physical** iPhone (not a simulator). **CarPlay Simulator** stays disabled on simulator rows.
+5. Choose **Device → CarPlay Simulator**, or Control-click the device → **CarPlay Simulator**. Device Hub opens a CarPlay window; launch Bedug from the car home screen.
+6. If the menu item is missing even with USB, download [Additional Tools for Xcode](https://developer.apple.com/download/all/?q=Additional%20Tools%20for%20Xcode), open **Hardware → CarPlay Simulator**, and connect the iPhone by cable.
+
+Checklist: connect/disconnect, next prayer + countdown tick, today's list, Arabic locale, empty/expired cache shows refresh text, prayer transition updates the headline, Ramadan tab/pane when a fast is active in the cache, dark CarPlay appearance.
 
 ### Android Auto Desktop Head Unit (DHU)
 
-1. Install DHU per [Android for Cars testing](https://developer.android.com/training/cars/testing).
-2. `adb forward tcp:5277 tcp:5277`, start DHU, launch Bedug on the phone/emulator.
-3. Same checklist as CarPlay: next/countdown, today list, Arabic, empty cache, prayer transition, Ramadan when present.
+1. Install DHU per [Android for Cars testing](https://developer.android.com/training/cars/testing/dhu) (`sdk/extras/google/auto/desktop-head-unit`).
+2. Install/run Bedug on a phone or emulator; open the phone app once so `prayer_widget` is written.
+3. In the **Android Auto** companion app: enable developer mode (tap Version until the toast says enabled), turn on **Unknown sources** if present, then overflow → **Start head unit server** (notification must stay up). Without that server, DHU prints `connected.` then `Failed to read from transport`.
+4. Keep the device unlocked. `adb forward tcp:5277 tcp:5277` (or `adb emu redir add tcp:5277:5277` on an emulator), then start `desktop-head-unit` from the extras folder. Keep the DHU process’s stdin open (it exits when the terminal closes).
+5. Same checklist as CarPlay: next/countdown, today list, Arabic, empty cache, prayer transition, Ramadan when present.
+
+Emulator tip: keep the AVD in a long-lived shell (`block_until` / nohup-style); short agent shells that exit will tear down `qemu` with the process group. Windowed Pixel_9a was unstable here; headless `Pixel_XL` + `-gpu swiftshader_indirect` stayed up.
 
 ## Out of scope
 
