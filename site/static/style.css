@@ -760,14 +760,9 @@ img {
 
 /* Sections ----------------------------------------------------------- */
 
+/* Same vertical rhythm as Infak (.pledge). */
 .section {
-  padding-block: 72px;
-}
-
-@media (min-width: 900px) {
-  .section {
-    padding-block: 104px;
-  }
+  padding-block: 88px;
 }
 
 .section-alt {
@@ -1154,10 +1149,6 @@ img {
 }
 
 /* Also in Bedug: plain facts ---------------------------------------- */
-
-.more {
-  padding-top: 0;
-}
 
 .facts {
   display: grid;
