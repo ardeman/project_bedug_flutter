@@ -1,7 +1,8 @@
 // Progressive enhancement: content is visible before scripts run and when
 // observers or animation APIs are unavailable. Scroll toggles header state,
-// scrubs sticky chapter copy when view timelines are missing, and drives
-// per-shot motions (quran flip, dzikir count, qibla turn, fasting check frames).
+// scrubs sticky chapter copy and hero exit when view timelines are missing,
+// and drives per-shot motions (quran flip, dzikir count, qibla turn, fasting
+// check frames).
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const desktop = window.matchMedia("(min-width: 900px)");
 const animations = new Set();
@@ -15,6 +16,7 @@ const chapterVars = [
   "--shot-tap",
   "--shot-turn",
 ];
+const heroExitVar = "--hero-exit";
 
 function supportsViewTimeline() {
   return typeof CSS !== "undefined" && CSS.supports && CSS.supports("animation-timeline", "view()");
@@ -205,6 +207,48 @@ function setupChapterScrub() {
   return { update: schedule, clear() { clearChapterScrub(features, chapters); } };
 }
 
+function clearHeroExit(hero) {
+  if (!hero) return;
+  hero.classList.remove("js-hero-exit");
+  hero.style.removeProperty(heroExitVar);
+}
+
+function heroExitProgress(hero) {
+  const rect = hero.getBoundingClientRect();
+  // Match view() exit 0%→100%: progress as the hero scrolls out the top.
+  const travel = Math.max(rect.height, 1);
+  return Math.min(1, Math.max(0, -rect.top / travel));
+}
+
+function setupHeroExit() {
+  const hero = document.querySelector(".hero");
+  if (!hero) return null;
+
+  let frame = 0;
+  function update() {
+    frame = 0;
+    // CSS view timelines own the exit when available; JS mirrors them otherwise.
+    if (motion.matches || !desktop.matches || supportsViewTimeline()) {
+      clearHeroExit(hero);
+      return;
+    }
+    hero.classList.add("js-hero-exit");
+    hero.style.setProperty(heroExitVar, heroExitProgress(hero).toFixed(4));
+  }
+
+  function schedule() {
+    if (frame) return;
+    frame = requestAnimationFrame(update);
+  }
+
+  update();
+  motion.addEventListener("change", schedule);
+  desktop.addEventListener("change", schedule);
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  return { update: schedule, clear() { clearHeroExit(hero); } };
+}
+
 motion.addEventListener("change", () => {
   if (motion.matches) {
     for (const animation of animations) animation.cancel();
@@ -220,6 +264,7 @@ if (!window.location.hash && window.scrollY < 80) {
 }
 
 setupChapterScrub();
+setupHeroExit();
 
 if ("IntersectionObserver" in window) {
   const reveals = new IntersectionObserver((entries) => {

@@ -82,6 +82,7 @@ Architectural choices, one line each: date, decision, reason. Add new ones here.
 - 2026-12-01: Home screen prayer/Ramadan widgets share one `transparent` appearance flag (default off) via the existing widget payload, so wallpaper can show through without a second settings store or per-widget chrome.
 
 - 2026-12-01: The landing page's feature chapters are sticky cinematic scroll stages on a continuous dark canvas (CSS view timelines, with an `experience.js` progress fallback), so the home page feels immersive like product storytelling pages without adding animation libraries or breaking progressive enhancement.
+- 2026-12-02: The landing hero's atmosphere and phone exit use the same progressive path as chapter scrub (CSS view timelines when available, `--hero-exit` from `experience.js` otherwise), so browsers without scroll-driven animations still soften the handoff into Fitur.
 - 2026-12-01: The Quran chapter scrubs real mushaf page-turn frames captured from the iPhone and iPad readers (`tool/screenshots/quran_flip_frames_test.dart`, exported by `site/screens.sh`) instead of a CSS page-flip leaf, so the landing page shows the same turn as the app.
 - 2026-12-01: Quran duo flip WebPs are composited into Apple iPhone/iPad product bezels by `site/screens.sh` (local `store/bezels/` only); the site ships the framed shots, never the raw Apple frame PNGs.
 - 2026-12-02: The Dzikir chapter uses the same framed iPhone WebP path as the Quran phone flips (`site/screens.sh`), so single-phone chapters match the product bezel instead of CSS chrome.

@@ -14,6 +14,7 @@ function setup({
   scrollY = 0,
   home = true,
   chapterRect = { top: -400, height: 1600 },
+  heroRect = { top: 0, height: 800 },
 } = {}) {
   const events = {};
   const mediaListeners = {};
@@ -60,7 +61,27 @@ function setup({
       },
     },
   };
-  const hero = element('hero');
+  const heroCopy = element('hero-copy');
+  const hero = {
+    id: 'hero',
+    classes: new Set(),
+    classList: {
+      add(name) { hero.classes.add(name); },
+      remove(name) { hero.classes.delete(name); },
+      toggle(name, force) {
+        if (force) hero.classes.add(name);
+        else hero.classes.delete(name);
+        return force;
+      },
+      contains(name) { return hero.classes.has(name); },
+    },
+    style: {
+      props: {},
+      setProperty(name, value) { this.props[name] = value; },
+      removeProperty(name) { delete this.props[name]; },
+    },
+    getBoundingClientRect: () => heroRect,
+  };
   const feature = element('features');
   const download = element('download');
   const featureChapter = element('feature-quran');
@@ -140,7 +161,7 @@ function setup({
   const document = {
     readyState: 'complete',
     querySelectorAll(selector) {
-      if (selector.startsWith('.hero-copy')) return [hero];
+      if (selector.startsWith('.hero-copy')) return [heroCopy];
       if (selector.startsWith('.top-nav')) return links;
       if (selector.startsWith('.feature-links')) return chapterLinks;
       if (selector === '.feature') {
@@ -158,6 +179,7 @@ function setup({
     querySelector(selector) {
       if (selector === '.top-home') return home ? header : null;
       if (selector === '.features') return home ? features : null;
+      if (selector === '.hero') return home ? hero : null;
       if (selector === '.lang') return language;
       return null;
     },
@@ -196,8 +218,8 @@ function setup({
   }
   return {
     events, window, header, motion, desktopQuery, mediaListeners, animations, observersCreated,
-    hero, feature, download, links, chapterLinks, chapters, featureChapter, features, menuScrolls,
-    language, summary, flushRaf, chapterRect, scrolls,
+    hero, heroCopy, feature, download, links, chapterLinks, chapters, featureChapter, features,
+    menuScrolls, language, summary, flushRaf, chapterRect, heroRect, scrolls,
   };
 }
 
@@ -402,4 +424,37 @@ test('reduced motion leaves chapter scrub variables alone', () => {
   const reduced = setup({ desktop: true, viewTimeline: false, reduced: true });
   assert.equal(reduced.features.classes.has('js-chapter-scrub'), false);
   assert.deepEqual(reduced.featureChapter.style.props, {});
+});
+
+test('desktop without view timelines scrubs hero exit from scroll', () => {
+  const s = setup({
+    desktop: true,
+    viewTimeline: false,
+    heroRect: { top: -400, height: 800 },
+  });
+  assert.equal(s.hero.classes.has('js-hero-exit'), true);
+  assert.equal(s.hero.style.props['--hero-exit'], '0.5000');
+  s.heroRect.top = 0;
+  s.events['window-scroll']();
+  s.flushRaf();
+  assert.equal(s.hero.style.props['--hero-exit'], '0.0000');
+});
+
+test('view timelines and reduced motion skip hero exit fallback vars', () => {
+  const withTimeline = setup({
+    desktop: true,
+    viewTimeline: true,
+    heroRect: { top: -400, height: 800 },
+  });
+  assert.equal(withTimeline.hero.classes.has('js-hero-exit'), false);
+  assert.deepEqual(withTimeline.hero.style.props, {});
+
+  const reduced = setup({
+    desktop: true,
+    viewTimeline: false,
+    reduced: true,
+    heroRect: { top: -400, height: 800 },
+  });
+  assert.equal(reduced.hero.classes.has('js-hero-exit'), false);
+  assert.deepEqual(reduced.hero.style.props, {});
 });

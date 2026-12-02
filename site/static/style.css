@@ -337,6 +337,7 @@ img {
 
 /* Hero --------------------------------------------------------------- */
 
+/* One full-viewport composition: brand → headline → lead → CTAs → live phone. */
 .hero {
   --accent: #4fbf8f; /* emeraldDark against the night-green hero */
   --accent-strong: #6fd3a7;
@@ -346,10 +347,15 @@ img {
   --surface: #17201c;
   --line: rgba(232, 239, 235, 0.2);
   --tint: rgba(79, 191, 143, 0.12);
+  --hero-exit: 0;
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-block: 48px 72px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100svh;
+  min-height: 0;
+  padding-block: 32px 16px;
   background: #0e1512;
   color: var(--text);
 }
@@ -388,7 +394,11 @@ img {
   display: grid;
   place-items: center;
   isolation: isolate;
-  padding: 32px 20px;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  container-type: size;
 }
 
 .hero-stage::before,
@@ -421,26 +431,29 @@ img {
   display: grid;
   gap: 56px;
   align-items: center;
+  height: 100%;
+  min-height: 0;
 }
 
-@media (min-width: 900px) {
-  .hero {
-    padding-block: 64px 96px;
-    min-height: calc(100svh - 64px);
-  }
+.hero-copy {
+  padding-block: 16px;
+}
 
-  .hero-inner {
-    grid-template-columns: minmax(0, 1fr) 390px;
-    gap: 72px;
-  }
+.hero-icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 24px;
+  border-radius: 22%;
 }
 
 .hero h1 {
   max-width: 13em;
-  font-size: clamp(40px, 6.4vw, 68px);
+  font-size: clamp(36px, 5vw, 64px);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 :lang(ar) .hero h1 {
@@ -454,6 +467,10 @@ img {
   font-size: 19px;
 }
 
+.hero .lead {
+  font-size: clamp(16px, 1.5vw, 19px);
+}
+
 .hero-note {
   max-width: 34em;
   margin-top: 28px;
@@ -461,6 +478,207 @@ img {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 15px;
+}
+
+.hero-explore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  width: min(220px, calc(100% - 32px));
+  margin: 12px auto 0;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.hero-explore span {
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.prayer-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 155%;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 0 42px rgba(79, 191, 143, 0.035),
+    0 0 0 84px rgba(79, 191, 143, 0.025);
+}
+
+.prayer-orbit i {
+  position: absolute;
+  inset: calc(50% - 4px);
+  border-radius: 50%;
+  background: var(--gold);
+  transform: rotate(var(--angle)) translateY(-290px);
+  box-shadow: 0 0 16px rgba(201, 154, 59, 0.3);
+}
+
+.prayer-orbit i:nth-child(1) { --angle: -60deg; }
+.prayer-orbit i:nth-child(2) { --angle: 0deg; }
+.prayer-orbit i:nth-child(3) { --angle: 60deg; }
+.prayer-orbit i:nth-child(4) { --angle: 120deg; }
+.prayer-orbit i:nth-child(5) { --angle: 240deg; }
+
+.hero-stage .phone {
+  /* Size the complete app preview, preserving the mock's internal proportions. */
+  zoom: min(1, calc((100cqh - 48px) / 740px), calc((100cqw - 48px) / 340px));
+  transform: rotate(-4deg);
+  box-shadow: 0 48px 80px -24px rgba(0, 0, 0, 0.65);
+}
+
+@media (min-width: 900px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) 390px;
+    gap: 88px;
+  }
+
+  .hero-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 28px;
+  }
+
+  .hero .eyebrow {
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 5.6vw, 80px);
+  }
+
+  .hero .lead {
+    margin-top: 32px;
+  }
+
+  .hero .btn-row {
+    margin-top: 40px;
+  }
+
+  .hero-note {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero-inner {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .hero-copy {
+    align-self: center;
+  }
+
+  .hero-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 8vw, 52px);
+  }
+
+  .hero .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .hero .lead {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .hero .btn-row {
+    margin-top: 20px;
+  }
+
+  .hero-note {
+    margin-top: 16px;
+    padding-top: 12px;
+    font-size: 12px;
+  }
+
+  .hero-stage {
+    justify-self: center;
+    max-width: 390px;
+  }
+}
+
+@media (max-width: 759px) {
+  .hero-stage .phone {
+    transform: none;
+  }
+
+  .prayer-orbit {
+    width: 120%;
+  }
+
+  .prayer-orbit i {
+    display: none;
+  }
+}
+
+/* Compact windows prioritize the message and actions over a miniature phone. */
+@media (max-width: 899px) and (max-height: 740px), (max-height: 580px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  .hero-stage {
+    display: none;
+  }
+
+  .hero-copy {
+    max-width: 760px;
+  }
+}
+
+@media (max-height: 580px) {
+  .hero {
+    padding-block: 16px 8px;
+  }
+
+  .hero-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .hero .lead {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .hero .btn-row {
+    margin-top: 12px;
+  }
+
+  .hero-note {
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+
+  .hero-explore {
+    margin-top: 4px;
+  }
 }
 
 /* Phone mock: the app's prayer-times screen ------------------------- */
@@ -1154,10 +1372,24 @@ img {
 
 /* Also in Bedug: plain facts ---------------------------------------- */
 
+/* Soft land from the dark Fitur stage into the light sections. */
+.more {
+  position: relative;
+  background:
+    linear-gradient(to bottom, #0e1512 0, transparent 72px),
+    var(--bg);
+}
+
+.more h2,
+.section#download h2,
+.section#roadmap h2 {
+  letter-spacing: -0.02em;
+}
+
 .facts {
   display: grid;
   gap: 16px;
-  margin: 32px 0 0;
+  margin: 40px 0 0;
 }
 
 @media (min-width: 760px) {
@@ -1174,12 +1406,15 @@ img {
 }
 
 .facts dt {
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .facts dd {
-  margin: 4px 0 0;
+  margin: 8px 0 0;
   color: var(--muted);
+  line-height: 1.55;
 }
 
 /* No ads, no account: the app's emerald, in both themes -------------- */
@@ -1246,7 +1481,7 @@ img {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
-  margin: 32px 0 0;
+  margin: 40px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1319,7 +1554,7 @@ img {
 .plan {
   display: grid;
   gap: 40px;
-  margin-top: 32px;
+  margin-top: 40px;
 }
 
 @media (min-width: 760px) {
@@ -1658,10 +1893,6 @@ img {
   transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
-.hero h1 {
-  text-wrap: balance;
-}
-
 .top-nav a,
 .lang summary,
 .lang li a {
@@ -1723,10 +1954,6 @@ img {
     width: min(390px, 100%);
     justify-self: center;
   }
-
-  .pledge {
-    padding-block: 64px;
-  }
 }
 
 @media (min-width: 860px) {
@@ -1748,67 +1975,10 @@ img {
 
 /* Immersive chapters. Scroll timelines remain a progressive enhancement:
    browsers without them retain the complete, static composition. */
-.hero-explore {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  width: min(220px, calc(100% - 32px));
-  margin: 40px auto 0;
-  padding-block: 12px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.hero-explore span { font-size: 24px; color: var(--accent); }
-
-.prayer-orbit {
-  position: absolute;
-  z-index: -1;
-  width: 155%;
-  aspect-ratio: 1;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  pointer-events: none;
-  box-shadow: 0 0 0 42px rgba(79, 191, 143, 0.035),
-    0 0 0 84px rgba(79, 191, 143, 0.025);
-}
-
-.prayer-orbit i {
-  position: absolute;
-  inset: calc(50% - 4px);
-  border-radius: 50%;
-  background: var(--gold);
-  transform: rotate(var(--angle)) translateY(-290px);
-  box-shadow: 0 0 16px rgba(201, 154, 59, 0.3);
-}
-.prayer-orbit i:nth-child(1) { --angle: -60deg; }
-.prayer-orbit i:nth-child(2) { --angle: 0deg; }
-.prayer-orbit i:nth-child(3) { --angle: 60deg; }
-.prayer-orbit i:nth-child(4) { --angle: 120deg; }
-.prayer-orbit i:nth-child(5) { --angle: 240deg; }
-
-.hero-stage .phone {
-  transform: rotate(-4deg);
-  box-shadow: 0 48px 80px -24px rgba(0, 0, 0, 0.65);
-}
-
 @media (min-width: 900px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr) 390px; gap: 88px; }
-  .features-intro { padding-block: 88px 48px; }
-  .hero h1 { font-size: clamp(44px, 5.4vw, 76px); }
-  .hero .lead { margin-top: 28px; }
-  .hero .btn-row { margin-top: 36px; }
-}
-
-@media (max-width: 759px) {
-  .hero-stage .phone { transform: none; }
-  .prayer-orbit { width: 120%; }
-  .prayer-orbit i { display: none; }
-  .hero { padding-top: 40px; }
-  .hero h1 { font-size: clamp(40px, 9vw, 64px); }
+  .features-intro {
+    padding-block: 88px 48px;
+  }
 }
 
 /* Scroll-scrubbed hero exit and sticky chapter handoffs (desktop). */
@@ -1873,6 +2043,19 @@ img {
   transform: translateY(var(--chapter-shot-y, 0px)) scale(var(--chapter-shot-scale, 1));
 }
 
+/* Hero exit vars mirror atmosphere-shift / hero-phone-exit when view timelines
+   are missing. Desktop only; reduced-motion clears the class in experience.js. */
+.hero.js-hero-exit .hero-atmosphere {
+  transform: translateY(calc(var(--hero-exit, 0) * 18%))
+    scale(calc(1 + var(--hero-exit, 0) * 0.12));
+  opacity: calc(1 - var(--hero-exit, 0) * 0.72);
+}
+.hero.js-hero-exit .hero-stage {
+  transform: translateY(calc(var(--hero-exit, 0) * 12%))
+    scale(calc(1 - var(--hero-exit, 0) * 0.08));
+  opacity: calc(1 - var(--hero-exit, 0) * 0.65);
+}
+
 /* The home page opens on a single screen. The fixed header enters on scroll. */
 .top-home {
   position: fixed;
@@ -1884,65 +2067,4 @@ img {
   visibility: hidden;
   transform: translateY(-100%);
   pointer-events: none;
-}
-
-.hero {
-  height: 100svh;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  padding-block: 32px 16px;
-}
-.hero-inner { height: 100%; min-height: 0; }
-.hero-explore { margin-block: 12px 0; padding-block: 6px; }
-.hero-stage {
-  height: 100%;
-  min-height: 0;
-  width: 100%;
-  padding: 0;
-  container-type: size;
-}
-.hero-stage .phone {
-  /* Size the complete app preview, preserving the mock's internal proportions. */
-  zoom: min(1, calc((100cqh - 48px) / 740px), calc((100cqw - 48px) / 340px));
-}
-.hero-copy { padding-block: 12px; }
-.hero-icon {
-  display: block;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 20px;
-  border-radius: 22%;
-}
-.hero h1 { font-size: clamp(36px, 5vw, 64px); }
-.hero .lead { font-size: clamp(16px, 1.5vw, 19px); }
-
-@media (max-width: 899px) {
-  .hero-inner { grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
-  .hero-copy { align-self: center; }
-  .hero-icon { width: 64px; height: 64px; margin-bottom: 16px; }
-  .hero h1 { font-size: clamp(32px, 8vw, 52px); }
-  .hero .eyebrow { margin-bottom: 12px; }
-  .hero .lead { margin-top: 16px; font-size: 15px; line-height: 1.6; }
-  .hero .btn-row { margin-top: 20px; }
-  .hero-note { margin-top: 16px; padding-top: 12px; font-size: 12px; }
-  .hero-stage { justify-self: center; max-width: 390px; }
-}
-
-/* Compact windows prioritize the message and actions over a miniature phone. */
-@media (max-width: 899px) and (max-height: 740px), (max-height: 580px) {
-  .hero-inner { grid-template-columns: 1fr; grid-template-rows: 1fr; }
-  .hero-stage { display: none; }
-  .hero-copy { max-width: 760px; }
-}
-
-@media (max-height: 580px) {
-  .hero { padding-block: 16px 8px; }
-  .hero-icon { width: 48px; height: 48px; margin-bottom: 12px; }
-  .hero h1 { font-size: 32px; }
-  .hero .eyebrow { margin-bottom: 8px; }
-  .hero .lead { margin-top: 12px; font-size: 14px; line-height: 1.4; }
-  .hero .btn-row { margin-top: 12px; }
-  .hero-note { margin-top: 12px; padding-top: 8px; }
-  .hero-explore { margin-top: 4px; }
 }
