@@ -13,10 +13,10 @@
             "ar": "حاسبة الزكاة يمكنها تعبئة سعر غرام الذهب من السوق الفوري، ويمكنك إدخال السعر يدويًا دون اتصال."
           },
           "store": {
-            "en": "Fetch spot gold price for zakat nisab.",
-            "id": "Ambil harga emas spot untuk nisab zakat.",
-            "ms": "Ambil harga emas spot untuk nisab zakat.",
-            "ar": "جلب سعر الذهب الفوري لنصاب الزكاة."
+            "en": "Spot gold price for zakat.",
+            "id": "Harga emas spot untuk zakat.",
+            "ms": "Harga emas spot untuk zakat.",
+            "ar": "سعر ذهب فوري للزكاة."
           }
         },
         {
@@ -28,13 +28,12 @@
             "ar": "مصادر التقويم الهجري تشمل الآن KHGT (محمدية) وDiyanet إلى جانب أم القرى وMABIMS."
           },
           "store": {
-            "en": "KHGT and Diyanet Hijri calendars.",
-            "id": "Kalender Hijriah KHGT dan Diyanet.",
-            "ms": "Takwim Hijrah KHGT dan Diyanet.",
-            "ar": "التقويم الهجري KHGT وDiyanet."
+            "en": "KHGT and Diyanet calendars.",
+            "id": "Kalender KHGT dan Diyanet.",
+            "ms": "Takwim KHGT dan Diyanet.",
+            "ar": "تقويم KHGT وDiyanet."
           }
         },
-
         {
           "type": "new",
           "text": {
@@ -44,15 +43,17 @@
             "ar": "تبويب التقويم يتصفح الشهر الهجري ومناسبات اليوم وصيام السنة، مع نقل المناسبات الإسلامية وسجل الصيام من العبادة."
           },
           "store": {
-            "en": "New Calendar tab for the Hijri year.",
-            "id": "Tab Kalender baru untuk tahun Hijriah.",
-            "ms": "Tab Kalendar baharu untuk tahun Hijrah.",
-            "ar": "تبويب تقويم جديد للسنة الهجرية."
+            "en": "New Hijri Calendar tab.",
+            "id": "Tab Kalender Hijriah baru.",
+            "ms": "Tab Kalendar Hijrah baharu.",
+            "ar": "تبويب التقويم الهجري."
           }
         },
         {
           "type": "improved",
-          "platforms": ["web"],
+          "platforms": [
+            "web"
+          ],
           "text": {
             "en": "The website Infak section links Dahlunas first for Windows and Linux codes, and a Car chapter introduces CarPlay and Android Auto (prototype).",
             "id": "Bagian Infak di situs menautkan Dahlunas lebih dulu untuk kode Windows dan Linux, dan bab Mobil memperkenalkan CarPlay serta Android Auto (prototipe).",
@@ -92,10 +93,10 @@
             "ar": "يعرض CarPlay وAndroid Auto الصلاة التالية وعدًّا تنازليًا وأوقات اليوم وإمساك/إفطار رمضان عند الحاجة (نموذج أولي؛ إدراج السيارة في المتجر ينتظر موافقة الفئة)."
           },
           "store": {
-            "en": "Android Auto prayer times (prototype).",
-            "id": "Jadwal salat Android Auto (prototipe).",
-            "ms": "Waktu solat Android Auto (prototaip).",
-            "ar": "أوقات الصلاة على Android Auto (تجريبي)."
+            "en": "Android Auto prayer times.",
+            "id": "Jadwal salat Android Auto.",
+            "ms": "Waktu solat Android Auto.",
+            "ar": "أوقات صلاة Android Auto."
           },
           "apple": {
             "en": "CarPlay shows the next prayer, a countdown, today's times, and Ramadan imsak/iftar when relevant (prototype; CarPlay listing needs Apple category approval).",
@@ -113,10 +114,10 @@
             "ar": "يبقى زر تبديل عرض القرآن على الحافة الخارجية، فلا يصيب الضغط الثاني بعد مغادرة وضع الصفحات زر تكبير النص سهوًا."
           },
           "store": {
-            "en": "Quran view switch stays trailing.",
-            "id": "Tombol tampilan Al-Qur'an di tepi kanan.",
-            "ms": "Butang paparan Al-Quran di tepi kanan.",
-            "ar": "زر عرض القرآن على الحافة الخارجية."
+            "en": "Quran view switch stays put.",
+            "id": "Tombol tampilan Quran tetap.",
+            "ms": "Butang paparan Quran kekal.",
+            "ar": "زر عرض القرآن ثابت."
           }
         },
         {
@@ -192,10 +193,10 @@
             "ar": "الإعدادات ← ما الجديد يعرض تغييرات هذا الإصدار والتحقق من التحديثات في مكان واحد؛ ويبقى سجل التغييرات الكامل على الموقع."
           },
           "store": {
-            "en": "What's New: this version and updates.",
-            "id": "Yang Baru: versi ini dan pembaruan.",
-            "ms": "Apa yang Baharu: versi ini dan kemas kini.",
-            "ar": "ما الجديد: هذا الإصدار والتحديثات."
+            "en": "What's New and updates.",
+            "id": "Yang Baru dan pembaruan.",
+            "ms": "Apa Baharu dan kemas kini.",
+            "ar": "ما الجديد والتحديثات."
           }
         },
         {
@@ -220,10 +221,10 @@
             "ar": "يتحقق Bedug من التحديثات عند فتحه (يمكنك إيقاف ذلك من ما الجديد)، وما الجديد يمكنه فتح App Store عند صدور إصدار جديد."
           },
           "store": {
-            "en": "Checks for updates on launch.",
+            "en": "Update check on launch.",
             "id": "Cek pembaruan saat dibuka.",
             "ms": "Semak kemas kini bila dibuka.",
-            "ar": "يتحقق من التحديثات عند الفتح."
+            "ar": "تحقق من التحديث عند الفتح."
           }
         },
         {
@@ -235,10 +236,10 @@
             "ar": "إذا رُفض إذن الموقع نهائياً، يعرض تفعيل اكتشاف الموقع تلقائياً مجدداً الآن فتح إعدادات تطبيق Bedug."
           },
           "store": {
-            "en": "Denied location offers app settings.",
-            "id": "Lokasi ditolak: tawarkan pengaturan aplikasi.",
-            "ms": "Lokasi ditolak: tawarkan tetapan aplikasi.",
-            "ar": "رفض الموقع يعرض إعدادات التطبيق."
+            "en": "Denied location → settings.",
+            "id": "Lokasi ditolak → pengaturan.",
+            "ms": "Lokasi ditolak → tetapan.",
+            "ar": "رفض الموقع → الإعدادات."
           }
         },
         {
@@ -250,10 +251,10 @@
             "ar": "إذا كانت الإشعارات متوقفة في إعدادات النظام، يؤدي اختيار متابعة الآن إلى فتح إعدادات إشعارات Bedug."
           },
           "store": {
-            "en": "Continue opens notification settings when off.",
-            "id": "Lanjutkan buka pengaturan notifikasi.",
-            "ms": "Teruskan buka tetapan pemberitahuan.",
-            "ar": "متابعة تفتح إعدادات الإشعارات."
+            "en": "Continue opens notif settings.",
+            "id": "Lanjutkan buka pengaturan notif.",
+            "ms": "Teruskan buka tetapan notif.",
+            "ar": "متابعة تفتح إعداد الإشعارات."
           }
         },
         {
@@ -265,10 +266,10 @@
             "ar": "تعكس مفاتيح الإشعارات الآن إذن النظام، بما في ذلك بعد اختيار ليس الآن أو العودة من إعدادات النظام."
           },
           "store": {
-            "en": "Notification switches match system permission.",
-            "id": "Sakelar notifikasi mengikuti izin sistem.",
-            "ms": "Suis pemberitahuan mengikut kebenaran sistem.",
-            "ar": "مفاتيح الإشعارات تطابق إذن النظام."
+            "en": "Notif switches follow system.",
+            "id": "Sakelar notifikasi ikut sistem.",
+            "ms": "Suis notif ikut sistem.",
+            "ar": "مفاتيح الإشعار تتبع النظام."
           }
         },
         {
@@ -280,10 +281,10 @@
             "ar": "جولة في التطبيق تبرز كل عنصر تحكم وتمرّر إليه وتشرحه في فقاعة صغيرة بجواره، مع استمرار طلب موافقتك قبل أذونات النظام."
           },
           "store": {
-            "en": "A tour explains each control.",
-            "id": "Panduan yang menjelaskan setiap kontrol.",
-            "ms": "Panduan yang menerangkan setiap kawalan.",
-            "ar": "جولة تشرح كل عنصر تحكم."
+            "en": "Guided app tour.",
+            "id": "Panduan aplikasi.",
+            "ms": "Panduan aplikasi.",
+            "ar": "جولة في التطبيق."
           }
         },
         {
@@ -295,10 +296,10 @@
             "ar": "تتبع التواريخ الهجرية تقويم MABIMS افتراضياً كما تعتمده إندونيسيا وماليزيا وبروناي وسنغافورة، ويبقى تقويم أم القرى متاحاً في الإعدادات."
           },
           "store": {
-            "en": "Hijri dates default to MABIMS.",
-            "id": "Tanggal Hijriah bawaan MABIMS.",
-            "ms": "Tarikh Hijrah lalai MABIMS.",
-            "ar": "التواريخ الهجرية افتراضيًا MABIMS."
+            "en": "Default Hijri: MABIMS.",
+            "id": "Hijriah bawaan: MABIMS.",
+            "ms": "Hijrah lalai: MABIMS.",
+            "ar": "الهجري افتراضيًا: MABIMS."
           }
         },
         {
@@ -313,9 +314,9 @@
             "ar": "يتجاوز أندرويد التذكيرات الفائتة أثناء إيقاف الهاتف بدلاً من إرسالها جميعاً بعد إعادة تشغيله."
           },
           "store": {
-            "en": "Missed reminders no longer pile up.",
-            "id": "Pengingat terlewat tidak menumpuk.",
-            "ms": "Peringatan terlepas tidak bertimbun.",
+            "en": "Missed reminders don't stack.",
+            "id": "Pengingat terlewat tak menumpuk.",
+            "ms": "Peringatan terlepas tak bertimbun.",
             "ar": "التذكيرات الفائتة لا تتراكم."
           }
         },
@@ -328,10 +329,10 @@
             "ar": "تستخدم صلاة الفجر أيقونة النوم والمغرب أيقونة الغروب بشكل موحد في التطبيق والموقع وأدوات الشاشة الرئيسية وشاشة القفل."
           },
           "store": {
-            "en": "Matching Subuh and Maghrib icons.",
-            "id": "Ikon Subuh dan Magrib seragam.",
-            "ms": "Ikon Subuh dan Maghrib seragam.",
-            "ar": "أيقونات موحدة للفجر والمغرب."
+            "en": "Matching Subuh/Maghrib icons.",
+            "id": "Ikon Subuh/Magrib seragam.",
+            "ms": "Ikon Subuh/Maghrib seragam.",
+            "ar": "أيقونات الفجر/المغرب موحدة."
           }
         },
         {
@@ -475,10 +476,10 @@
             "ar": "لم يعد العد التنازلي للصلاة التالية يبدأ من جديد مراراً بعد انتقالك إلى منطقة زمنية أخرى."
           },
           "store": {
-            "en": "Countdown stable after time zone changes.",
-            "id": "Hitung mundur stabil setelah ganti zona.",
-            "ms": "Kiraan detik stabil selepas tukar zon.",
-            "ar": "العد التنازلي مستقر بعد تغيير المنطقة."
+            "en": "Stable countdown after time zone.",
+            "id": "Hitung mundur stabil setelah zona.",
+            "ms": "Kiraan detik stabil selepas zon.",
+            "ar": "عد تنازلي مستقر بعد المنطقة."
           }
         },
         {

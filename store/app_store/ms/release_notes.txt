@@ -1,3 +1,6 @@
+• Kalkulator zakat boleh mengisi harga emas segram daripada harga spot semasa, dan anda masih boleh menaip harga semasa luar talian.
+• Sumber takwim Hijrah kini termasuk KHGT (Muhammadiyah) dan Diyanet di samping Ummul Qura dan MABIMS.
+• Tab Kalendar menyemak bulan Hijrah, peristiwa harian dan puasa sunat, dengan peristiwa Islam dan catatan puasa dialihkan dari Ibadah.
 • Widget solat dan Ramadan pada skrin utama boleh menggunakan latar telus supaya kertas dinding tetap kelihatan.
 • CarPlay memaparkan solat seterusnya, kira detik, waktu hari ini, dan imsak/iftar Ramadan bila berkaitan (prototaip; penyenaraian CarPlay masih menunggu kelulusan kategori Apple).
 • Bedug menyemak kemas kini semasa dibuka (boleh dimatikan dalam Apa yang Baharu), dan Apa yang Baharu boleh membuka App Store apabila ada versi baharu.
