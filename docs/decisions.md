@@ -98,3 +98,4 @@ Architectural choices, one line each: date, decision, reason. Add new ones here.
 - 2026-12-02: Android Auto release `HostValidator` keeps `hosts_allowlist_sample` from the Car App Library (Google’s recommended host digests; no separate production array in app 1.7.0); see `docs/car.md`.
 - 2026-12-02: Zakat maal fetches spot gold per gram from goldprice.dev (keyless convert; id→IDR, ms→MYR, en/ar→USD), caches it, and keeps manual entry for offline use rather than relying on Antam scrape hobby APIs.
 - 2026-12-03: Scheduled alerts stay deferred on Windows and Linux until users ask; Android, iOS and macOS keep scheduling, and desktop Settings stays on the existing “unavailable” path (Windows could use `zonedSchedule`; Linux still needs a closed-app design).
+- 2026-12-03: A language change with auto location resets `locationLabel` to the nearest-city fallback before re-geocoding, so the previous language’s region/country does not linger until a manual refresh.

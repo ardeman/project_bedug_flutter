@@ -11,6 +11,7 @@
 • Hijri dates follow the MABIMS calendar by default, as Indonesia, Malaysia, Brunei and Singapore reckon them. Umm al-Qura stays available in Settings.
 • Subuh uses a bedtime icon and Maghrib a sunset icon consistently in the app, website, home screen widgets and lock screen widgets.
 • On a half-folded iPhone Duo, the Quran's mushaf pages fill the screen.
+• Changing language no longer leaves the previous language's region and country in the location until you refresh.
 • The Quran view-mode switch stays on the trailing edge, so a second tap after leaving page mode no longer hits enlarge-text by accident.
 • If location access was permanently denied, turning automatic location back on now offers to open Bedug's app settings.
 • If notifications are disabled in system settings, choosing Continue now opens Bedug's notification settings.

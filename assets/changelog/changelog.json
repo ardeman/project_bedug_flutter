@@ -5,6 +5,21 @@
       "date": null,
       "changes": [
         {
+          "type": "fixed",
+          "text": {
+            "en": "Changing language no longer leaves the previous language's region and country in the location until you refresh.",
+            "id": "Mengganti bahasa tidak lagi meninggalkan nama wilayah dan negara bahasa sebelumnya di lokasi sampai Anda menyegarkan.",
+            "ms": "Menukar bahasa tidak lagi meninggalkan wilayah dan negara bahasa sebelumnya pada lokasi sehingga anda muat semula.",
+            "ar": "تغيير اللغة لم يعد يُبقي منطقة وبلد اللغة السابقة في الموقع حتى تقوم بالتحديث."
+          },
+          "store": {
+            "en": "Location follows language.",
+            "id": "Lokasi ikut bahasa.",
+            "ms": "Lokasi ikut bahasa.",
+            "ar": "الموقع يتبع اللغة."
+          }
+        },
+        {
           "type": "new",
           "text": {
             "en": "The zakat calculator can fill the gold price per gram from the current spot market, and you can still type a price offline.",

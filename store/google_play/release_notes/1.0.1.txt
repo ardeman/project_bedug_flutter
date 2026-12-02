@@ -9,6 +9,7 @@
 • Yang Baru dan pembaruan.
 • Hijriah bawaan: MABIMS.
 • Ikon Subuh/Magrib seragam.
+• Lokasi ikut bahasa.
 • Tombol tampilan Quran tetap.
 • Lokasi ditolak → pengaturan.
 • Lanjutkan buka pengaturan notif.
@@ -27,6 +28,7 @@
 • What's New and updates.
 • Default Hijri: MABIMS.
 • Matching Subuh/Maghrib icons.
+• Location follows language.
 • Quran view switch stays put.
 • Denied location → settings.
 • Continue opens notif settings.
@@ -45,6 +47,7 @@
 • Apa Baharu dan kemas kini.
 • Hijrah lalai: MABIMS.
 • Ikon Subuh/Maghrib seragam.
+• Lokasi ikut bahasa.
 • Butang paparan Quran kekal.
 • Lokasi ditolak → tetapan.
 • Teruskan buka tetapan notif.
@@ -63,6 +66,7 @@
 • ما الجديد والتحديثات.
 • الهجري افتراضيًا: MABIMS.
 • أيقونات الفجر/المغرب موحدة.
+• الموقع يتبع اللغة.
 • زر عرض القرآن ثابت.
 • رفض الموقع → الإعدادات.
 • متابعة تفتح إعداد الإشعارات.

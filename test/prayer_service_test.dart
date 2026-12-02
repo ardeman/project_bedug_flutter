@@ -169,17 +169,62 @@ void main() {
       await pumpEventQueue();
       final first = container.read(localeProvider).languageCode;
       final other = first == 'ar' ? 'id' : 'ar';
+      lookups[first]!.complete([
+        const Placemark(
+          locality: 'جاكرتا',
+          administrativeArea: 'منطقة جاكرتا الخاصة',
+          country: 'إندونيسيا',
+        ),
+      ]);
+      await pumpEventQueue();
+      expect(
+        container.read(prayerProvider).locationLabel,
+        'جاكرتا, منطقة جاكرتا الخاصة, إندونيسيا',
+      );
 
       await container.read(localeProvider.notifier).setLocale(Locale(other));
       await pumpEventQueue();
-      lookups[other]!.complete([Placemark(locality: 'In $other')]);
+      // Before the new lookup answers, drop the previous language's
+      // region/country and show only the Latin city fallback.
+      expect(container.read(prayerProvider).locationLabel, 'Jakarta');
+      lookups[other]!.complete([
+        Placemark(
+          locality: 'In $other',
+          administrativeArea: 'Region $other',
+          country: 'Country $other',
+        ),
+      ]);
       await pumpEventQueue();
-      expect(container.read(prayerProvider).locationLabel, 'In $other');
+      expect(
+        container.read(prayerProvider).locationLabel,
+        'In $other, Region $other, Country $other',
+      );
 
-      // The earlier lookup answers late, in the language left behind.
-      lookups[first]!.complete([Placemark(locality: 'In $first')]);
+      // A lookup started for another language, then left behind, must not
+      // overwrite the address for the language the user is on now.
+      final stale = other == 'id' ? 'en' : 'id';
+      await container.read(localeProvider.notifier).setLocale(Locale(stale));
       await pumpEventQueue();
-      expect(container.read(prayerProvider).locationLabel, 'In $other');
+      expect(container.read(prayerProvider).locationLabel, 'Jakarta');
+      final staleLookup = lookups[stale]!;
+      await container.read(localeProvider.notifier).setLocale(Locale(other));
+      await pumpEventQueue();
+      expect(container.read(prayerProvider).locationLabel, 'Jakarta');
+      staleLookup.complete([Placemark(locality: 'Stale $stale')]);
+      await pumpEventQueue();
+      expect(container.read(prayerProvider).locationLabel, 'Jakarta');
+      lookups[other]!.complete([
+        Placemark(
+          locality: 'Again $other',
+          administrativeArea: 'Region $other',
+          country: 'Country $other',
+        ),
+      ]);
+      await pumpEventQueue();
+      expect(
+        container.read(prayerProvider).locationLabel,
+        'Again $other, Region $other, Country $other',
+      );
     },
   );
 

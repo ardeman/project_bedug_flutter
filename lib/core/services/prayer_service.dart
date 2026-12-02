@@ -157,7 +157,15 @@ class PrayerNotifier extends Notifier<PrayerState> {
     ref.listen(localeProvider, (_, _) {
       _scheduleNotifications();
       final position = _position;
+      // Drop the previous language's address right away (same as load()'s
+      // city fallback), then ask the geocoder again. Leaving the old string
+      // until the lookup finishes is what kept Arabic region/country after
+      // switching languages.
       if (position != null && ref.read(settingsProvider).useAutoLocation) {
+        state = state.copyWith(
+          locationLabel: _fallbackLocationLabel(position),
+          error: state.error,
+        );
         unawaited(_refineLocationLabel(position, _loadId));
       }
     });
