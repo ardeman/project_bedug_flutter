@@ -38,6 +38,7 @@ import '../tour/app_tour_provider.dart';
 import '../dzikir/dzikir.dart';
 import '../infaq/infaq_provider.dart';
 import '../infaq/infaq_screen.dart';
+import '../murattal/murattal.dart';
 import 'settings_section.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -52,7 +53,45 @@ class SettingsScreen extends ConsumerWidget {
     final notifier = ref.read(settingsProvider.notifier);
     final isApple = PlatformCapabilities.isApple;
     final dzikirCollections = ref.watch(dzikirCollectionsProvider).value;
+    final murattalCatalog = ref.watch(murattalFeatureProvider)
+        ? ref.watch(murattalCatalogProvider).value
+        : null;
     final releases = ref.watch(changelogProvider).value;
+    final worshipChildren = <Widget>[
+      if (dzikirCollections case final collections? when collections.length > 1)
+        _ChoiceTile<String>(
+          icon: Icons.menu_book_outlined,
+          title: l10n.dzikirCollection,
+          value: ref.watch(dzikirCollectionIdProvider),
+          options: [
+            for (final c in collections)
+              GlassMenuOption(
+                value: c.id,
+                label: c.nameFor(locale.languageCode),
+              ),
+          ],
+          onChanged: ref.read(dzikirCollectionIdProvider.notifier).select,
+        ),
+      if (murattalCatalog case final catalog?)
+        _ChoiceTile<String>(
+          icon: Icons.record_voice_over_outlined,
+          title: l10n.murattalReciter,
+          subtitle: Text(
+            catalog
+                .byId(ref.watch(murattalReciterIdProvider))
+                .creditFor(locale.languageCode),
+          ),
+          value: catalog.byId(ref.watch(murattalReciterIdProvider)).id,
+          options: [
+            for (final r in catalog.reciters)
+              GlassMenuOption(
+                value: r.id,
+                label: r.nameFor(locale.languageCode),
+              ),
+          ],
+          onChanged: ref.read(murattalReciterIdProvider.notifier).select,
+        ),
+    ];
 
     final sections = [
       // ── Section: Salat ─────────────────────────────────────────────────
@@ -199,26 +238,9 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
 
-      // ── Section: Ibadah (shown once there is a collection to choose) ──
-      if (dzikirCollections case final collections? when collections.length > 1)
-        SettingsSection(
-          title: l10n.worship,
-          children: [
-            _ChoiceTile<String>(
-              icon: Icons.menu_book_outlined,
-              title: l10n.dzikirCollection,
-              value: ref.watch(dzikirCollectionIdProvider),
-              options: [
-                for (final c in collections)
-                  GlassMenuOption(
-                    value: c.id,
-                    label: c.nameFor(locale.languageCode),
-                  ),
-              ],
-              onChanged: ref.read(dzikirCollectionIdProvider.notifier).select,
-            ),
-          ],
-        ),
+      // ── Section: Ibadah (dzikir collection and gated murattal reciter) ──
+      if (worshipChildren.isNotEmpty)
+        SettingsSection(title: l10n.worship, children: worshipChildren),
 
       // ── Section: Tampilan ────────────────────────────────────────────────
       SettingsSection(

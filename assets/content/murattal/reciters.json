@@ -1,0 +1,39 @@
+{
+  "defaultId": "alafasy_128",
+  "reciters": [
+    {
+      "id": "alafasy_128",
+      "source": "everyayah",
+      "folder": "Alafasy_128kbps",
+      "name": {
+        "en": "Mishary Rashid Alafasy",
+        "id": "Misyari Rasyid Alafasy",
+        "ms": "Mishary Rashid Alafasy",
+        "ar": "مشاري راشد العفاسي"
+      },
+      "credit": {
+        "en": "Audio from EveryAyah.com (Alafasy 128 kbps). License pending for store builds.",
+        "id": "Audio dari EveryAyah.com (Alafasy 128 kbps). Lisensi toko masih menunggu.",
+        "ms": "Audio daripada EveryAyah.com (Alafasy 128 kbps). Lesen kedai masih menunggu.",
+        "ar": "الصوت من EveryAyah.com (العفاسي 128 كيلوبت). ترخيص المتجر معلّق."
+      }
+    },
+    {
+      "id": "sudais_64",
+      "source": "everyayah",
+      "folder": "Abdurrahmaan_As-Sudais_64kbps",
+      "name": {
+        "en": "Abdurrahman As-Sudais",
+        "id": "Abdurrahman As-Sudais",
+        "ms": "Abdurrahman As-Sudais",
+        "ar": "عبد الرحمن السديس"
+      },
+      "credit": {
+        "en": "Audio from EveryAyah.com (As-Sudais 64 kbps). License pending for store builds.",
+        "id": "Audio dari EveryAyah.com (As-Sudais 64 kbps). Lisensi toko masih menunggu.",
+        "ms": "Audio daripada EveryAyah.com (As-Sudais 64 kbps). Lesen kedai masih menunggu.",
+        "ar": "الصوت من EveryAyah.com (السديس 64 كيلوبت). ترخيص المتجر معلّق."
+      }
+    }
+  ]
+}

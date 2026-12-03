@@ -1123,6 +1123,15 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get murattalReciter => 'القارئ';
+
+  @override
+  String get murattalPlay => 'تشغيل المرتل';
+
+  @override
+  String get murattalPause => 'إيقاف المرتل مؤقتًا';
+
+  @override
   String get khatamPlanner => 'خطة الختمة';
 
   @override

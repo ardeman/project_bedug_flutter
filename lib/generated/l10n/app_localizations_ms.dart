@@ -1116,6 +1116,15 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String get murattalReciter => 'Qari';
+
+  @override
+  String get murattalPlay => 'Main murattal';
+
+  @override
+  String get murattalPause => 'Jeda murattal';
+
+  @override
   String get khatamPlanner => 'Sasaran khatam';
 
   @override

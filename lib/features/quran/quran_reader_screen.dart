@@ -7,6 +7,8 @@ import '../../core/design/liquid_glass.dart';
 import '../../core/design/platform_capabilities.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../generated/l10n/app_localizations.dart';
+import '../murattal/murattal.dart';
+import '../murattal/murattal_player.dart';
 import 'khatam.dart';
 import 'quran.dart';
 import 'quran_mushaf.dart';
@@ -337,79 +339,87 @@ class _AyahTileState extends ConsumerState<_AyahTile> {
     final reading = ref.watch(quranReadingProvider);
     final bookmarked = reading.isBookmarked(widget.ayah);
     final khatam = ref.watch(khatamProvider);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
-            AppSpacing.sm,
-            AppSpacing.xs,
-            AppSpacing.md,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    '${widget.ayah}',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: accent,
-                      fontWeight: FontWeight.bold,
+    final playing =
+        ref.watch(murattalFeatureProvider) &&
+        ref.watch(murattalPlayerProvider.select((s) => s.ayah)) == widget.ayah;
+    return ColoredBox(
+      color: playing ? accent.withValues(alpha: 0.10) : Colors.transparent,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              AppSpacing.sm,
+              AppSpacing.xs,
+              AppSpacing.md,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      '${widget.ayah}',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: accent,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  const Spacer(),
-                  if (khatam != null)
+                    const Spacer(),
+                    if (khatam != null)
+                      _AyahAction(
+                        icon: khatam.reached == widget.ayah
+                            ? Icons.flag
+                            : Icons.outlined_flag,
+                        tooltip: l10n.khatamMarkRead,
+                        onPressed: () => ref
+                            .read(khatamProvider.notifier)
+                            .markRead(widget.ayah),
+                      ),
                     _AyahAction(
-                      icon: khatam.reached == widget.ayah
-                          ? Icons.flag
-                          : Icons.outlined_flag,
-                      tooltip: l10n.khatamMarkRead,
+                      icon: bookmarked ? Icons.bookmark : Icons.bookmark_border,
+                      tooltip: bookmarked
+                          ? l10n.quranRemoveBookmark
+                          : l10n.quranAddBookmark,
                       onPressed: () => ref
-                          .read(khatamProvider.notifier)
-                          .markRead(widget.ayah),
+                          .read(quranReadingProvider.notifier)
+                          .toggleBookmark(widget.ayah),
                     ),
-                  _AyahAction(
-                    icon: bookmarked ? Icons.bookmark : Icons.bookmark_border,
-                    tooltip: bookmarked
-                        ? l10n.quranRemoveBookmark
-                        : l10n.quranAddBookmark,
-                    onPressed: () => ref
-                        .read(quranReadingProvider.notifier)
-                        .toggleBookmark(widget.ayah),
-                  ),
-                ],
-              ),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                child: Text(
-                  widget.arabic,
-                  textDirection: TextDirection.rtl,
-                  textAlign: TextAlign.right,
-                  // Tall lines keep the harakat of adjacent lines apart.
-                  style: theme.textTheme.headlineSmall
-                      ?.copyWith(fontFamily: quranFontFamily, height: 2.2)
-                      .apply(fontSizeFactor: reading.textScale),
+                  ],
                 ),
-              ),
-              if (widget.translation case final translation?) ...[
-                const SizedBox(height: AppSpacing.sm),
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                   child: Text(
-                    translation,
-                    style: theme.textTheme.bodyLarge?.apply(
-                      fontSizeFactor: reading.textScale,
-                    ),
+                    widget.arabic,
+                    textDirection: TextDirection.rtl,
+                    textAlign: TextAlign.right,
+                    // Tall lines keep the harakat of adjacent lines apart.
+                    style: theme.textTheme.headlineSmall
+                        ?.copyWith(fontFamily: quranFontFamily, height: 2.2)
+                        .apply(fontSizeFactor: reading.textScale),
                   ),
                 ),
+                if (widget.translation case final translation?) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      end: AppSpacing.sm,
+                    ),
+                    child: Text(
+                      translation,
+                      style: theme.textTheme.bodyLarge?.apply(
+                        fontSizeFactor: reading.textScale,
+                      ),
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
-        ),
-        const Hairline(indent: AppSpacing.md),
-      ],
+          const Hairline(indent: AppSpacing.md),
+        ],
+      ),
     );
   }
 }

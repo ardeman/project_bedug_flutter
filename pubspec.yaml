@@ -27,6 +27,7 @@ dependencies:
   liquid_glass_easy:
     path: vendor/liquid_glass_easy
   audioplayers: ^6.8.1
+  just_audio: ^0.10.5
   clock: ^1.1.3
   material_3_expressive: ^1.1.7
   material_ui: ^1.7.0
@@ -69,6 +70,7 @@ flutter:
     - assets/content/asmaul_husna.json
     - assets/content/after_prayer_dzikir.json
     - assets/content/hijri_events.json
+    - assets/content/murattal/
     # Built by scripts/build_quran_content.py from tanzil.net.
     - assets/content/quran/
     # The hero's watermark, tinted in the app.

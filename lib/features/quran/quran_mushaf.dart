@@ -10,6 +10,8 @@ import '../../core/constants/app_colors.dart';
 import '../../core/design/liquid_glass.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../generated/l10n/app_localizations.dart';
+import '../murattal/murattal.dart';
+import '../murattal/murattal_player.dart';
 import 'quran.dart';
 import 'quran_ayah_sheet.dart';
 
@@ -818,6 +820,9 @@ class _MushafPageState extends ConsumerState<_MushafPage> {
     }
   }
 
+  bool _highlighted(AyahRef ayah, AyahRef? playing) =>
+      ayah == _selected || ayah == playing;
+
   @override
   Widget build(BuildContext ctx) {
     final l10n = AppLocalizations.of(ctx);
@@ -1004,6 +1009,9 @@ class _MushafPageState extends ConsumerState<_MushafPage> {
   }) {
     final theme = Theme.of(ctx);
     final reading = ref.watch(quranReadingProvider);
+    final playing = ref.watch(murattalFeatureProvider)
+        ? ref.watch(murattalPlayerProvider.select((s) => s.ayah))
+        : null;
     final base = theme.textTheme.bodyLarge!.copyWith(
       fontFamily: quranFontFamily,
       height: _lineHeight,
@@ -1071,7 +1079,7 @@ class _MushafPageState extends ConsumerState<_MushafPage> {
             if (w.text.isNotEmpty)
               TextSpan(
                 text: w.text,
-                style: ayah == _selected
+                style: _highlighted(ayah, playing)
                     ? TextStyle(backgroundColor: accent.withValues(alpha: 0.16))
                     : null,
               ),
@@ -1141,6 +1149,9 @@ class _MushafPageState extends ConsumerState<_MushafPage> {
   }) {
     final theme = Theme.of(ctx);
     final reading = ref.watch(quranReadingProvider);
+    final playing = ref.watch(murattalFeatureProvider)
+        ? ref.watch(murattalPlayerProvider.select((s) => s.ayah))
+        : null;
     final fontSize = [
       box.maxHeight / (_linesPerPage * _lineHeight),
       box.maxWidth / _lettersPerLine,
@@ -1185,7 +1196,7 @@ class _MushafPageState extends ConsumerState<_MushafPage> {
         }
       }
       final recognizer = _recognizerFor(ayah);
-      final selected = ayah == _selected;
+      final selected = _highlighted(ayah, playing);
       // Runs of words between pause marks, each taking taps itself, since a
       // span's recognizer doesn't reach its children.
       final parts = <InlineSpan>[];

@@ -213,7 +213,7 @@ The first store release ships when everything here is done. What is already buil
 
 Updates after the first release, roughly in this order. None of them blocks it.
 
-1. **Murattal (audio recitation; waiting on licenses):** the reader plays from any ayah, highlights and follows the ayah being recited (turning pages in page mode), repeats an ayah or a range for memorization, and keeps playing in the background with lock-screen controls; a reciter picker lives in Settings and each surah streams or downloads for offline listening, with a storage screen to remove downloads. A full Quran is roughly 0.7–1 GB per reciter at 64 kbps, so audio is never bundled, and streaming tells the host what is played, which the app states. Background playback needs the iOS background audio mode and an Android media-playback foreground service declared in Play Console.
+1. **Murattal (audio recitation; in progress, gated; license pending):** debug (and profile with `--dart-define=BEDUG_MURATTAL=true`) can stream per-ayah MP3s from [EveryAyah](https://everyayah.com) (`lib/features/murattal/`), play/pause from the ayah sheet, follow-highlight in list and mushaf, and pick Alafasy or As-Sudais in Settings. Store/release builds keep murattal off until written permission. Still to come: lock-screen / background (`audio_service`), downloads + storage screen, ayah/range repeat, and more sources. A full Quran is roughly 0.7–1 GB per reciter at 64 kbps, so audio is never bundled.
    - **Several sources behind one interface:** each source is an adapter that turns a reciter, surah and ayah into an audio URL and optional timings, and the reciter list is data under `assets/content/`, so adding a reciter or source is mostly data. Features that only some sources have (word timings) fall back to ayah-level highlighting. Ship with one source and one or two reciters whose permission is confirmed, then add more.
    - **Candidate sources (checked 2026-10-31):** [EveryAyah](https://everyayah.com) (one file per ayah, many reciters; no site-wide license, only a backlink request, and recitation rights unclear), the [Quran Foundation API](https://api-docs.quran.foundation/docs/sdk/audio/) (per-surah and per-ayah audio with ayah and word timings; needs API credentials through a backend; its [developer terms](https://api-docs.quran.foundation/legal/developer-terms/) require a separate written license for commercial redistribution), and [alquran.cloud](https://alquran.cloud/terms-and-conditions) (recitations licensed by the reciters for free, non-commercial redistribution only). Kemenag publishes no audio API or license.
    - **Open:** Bedug has no ads, but the paid infaq may still count as commercial use under a candidate's terms, so check each one, and where in doubt get written permission (Quran Foundation's commercial license, or the reciter or their estate) before it ships, and each one is credited in the app.
@@ -277,7 +277,7 @@ Prayer tracking and prayer-progress features (completion logs, streaks and qada 
 **Open decisions**
 
 - Licenses for each language's Quran translation (Kemenag, Saheeh International, Basmeih), duas and dzikir.
-- Licenses for murattal audio: which source and reciters to ask first (see [After release](#after-release)).
+- Licenses for murattal audio: EveryAyah (and reciters Alafasy / As-Sudais) for the gated MVP; ask EveryAyah / Quran Foundation help before enabling store builds (see [After release](#after-release)).
 
 ### Linux: follow the desktop environment
 

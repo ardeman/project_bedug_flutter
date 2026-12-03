@@ -2088,6 +2088,24 @@ abstract class AppLocalizations {
   /// **'QS. {surah} [{number}]: {ayah}'**
   String quranReference(String surah, int number, int ayah);
 
+  /// No description provided for @murattalReciter.
+  ///
+  /// In id, this message translates to:
+  /// **'Qari'**
+  String get murattalReciter;
+
+  /// No description provided for @murattalPlay.
+  ///
+  /// In id, this message translates to:
+  /// **'Putar murattal'**
+  String get murattalPlay;
+
+  /// No description provided for @murattalPause.
+  ///
+  /// In id, this message translates to:
+  /// **'Jeda murattal'**
+  String get murattalPause;
+
   /// No description provided for @khatamPlanner.
   ///
   /// In id, this message translates to:

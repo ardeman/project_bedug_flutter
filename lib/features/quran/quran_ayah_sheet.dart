@@ -10,6 +10,8 @@ import '../../core/design/platform_capabilities.dart';
 import '../../core/design/platform_design.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../generated/l10n/app_localizations.dart';
+import '../murattal/murattal.dart';
+import '../murattal/murattal_player.dart';
 import 'khatam.dart';
 import 'quran.dart';
 
@@ -100,7 +102,13 @@ class _AyahSheet extends ConsumerWidget {
       quranReadingProvider.select((r) => r.isBookmarked(ayah)),
     );
     final khatam = ref.watch(khatamProvider);
+    final murattalOn = ref.watch(murattalFeatureProvider);
+    final murattal = murattalOn
+        ? ref.watch(murattalPlayerProvider)
+        : MurattalPlayerState.idle;
+    final murattalHere = murattal.ayah == ayah;
     final translation = this.translation;
+    final ayahCount = index.surah(ayah.surah).ayahCount;
     return ListView(
       shrinkWrap: true,
       padding: const EdgeInsets.fromLTRB(
@@ -148,6 +156,18 @@ class _AyahSheet extends ConsumerWidget {
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
           children: [
+            if (murattalOn)
+              _SheetButton(
+                icon: murattalHere && murattal.playing
+                    ? Icons.pause
+                    : Icons.play_arrow,
+                label: murattalHere && murattal.playing
+                    ? l10n.murattalPause
+                    : l10n.murattalPlay,
+                onPressed: () => ref
+                    .read(murattalPlayerProvider.notifier)
+                    .toggle(ayah, ayahCount: ayahCount),
+              ),
             _SheetButton(
               icon: bookmarked ? Icons.bookmark : Icons.bookmark_border,
               label: bookmarked
