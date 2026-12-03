@@ -439,6 +439,11 @@
   "silentNotificationSound": "Senyap",
   "bedugNotificationSound": "Bedug",
   "sirenNotificationSound": "Sirene",
+  "makkahNotificationSound": "Azan Makkah",
+  "madinahNotificationSound": "Azan Madinah",
+  "playFullAzanAction": "Putar azan lengkap",
+  "fullAzanAppleHint": "Di perangkat Apple, notifikasi memutar pembukaan pendek. Buka peringatan atau ketuk Putar azan lengkap untuk rekaman penuh saat Bedug dapat berjalan.",
+  "fullAzanAndroidHint": "Saat waktu salat, Bedug memutar azan lengkap otomatis, dengan kontrol di layar kunci untuk menghentikannya.",
   "phoneNotificationSound": "Suara ponsel…",
   "soundPrayerChannel": "Waktu Salat ({sound})",
   "@soundPrayerChannel": {

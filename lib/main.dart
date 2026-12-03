@@ -1,4 +1,5 @@
 // ─── main.dart ───────────────────────────────────────────────────────────────
+import 'package:android_alarm_manager_plus/android_alarm_manager_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -27,6 +28,11 @@ void main() async {
     yield LicenseEntryWithLineBreaks(['Plus Jakarta Sans'], text);
   });
   tz.initializeTimeZones();
+  // Full-azan AlarmManager callbacks on Android (safe to call before runApp).
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    // ignore: discarded_futures
+    AndroidAlarmManager.initialize();
+  }
   // Not awaited: scheduling waits for it, and the first frame shouldn't.
   NotificationService.init();
   // Compile the glass shaders early so the first bar on screen refracts.

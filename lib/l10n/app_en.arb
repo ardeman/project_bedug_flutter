@@ -242,6 +242,11 @@
   "silentNotificationSound": "Silent",
   "bedugNotificationSound": "Bedug",
   "sirenNotificationSound": "Siren",
+  "makkahNotificationSound": "Makkah adhan",
+  "madinahNotificationSound": "Madinah adhan",
+  "playFullAzanAction": "Play full adhan",
+  "fullAzanAppleHint": "On Apple devices the notification plays a short opening. Open the alert or tap Play full adhan for the complete recording while Bedug can run.",
+  "fullAzanAndroidHint": "At prayer time Bedug plays the full adhan automatically, with lock-screen controls to stop it.",
   "phoneNotificationSound": "Phone sound…",
   "soundPrayerChannel": "Prayer Times ({sound})",
   "@soundPrayerChannel": {

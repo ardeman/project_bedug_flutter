@@ -29,6 +29,8 @@
 		4C0A1C0E2F00000400BED061 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 4C0A1C0E2F00000300BED061 /* AppIcon.icon */; };
 		5B0D1C0E2F00000100BED061 /* prayer_bedug.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5B0D1C0E2F00000300BED061 /* prayer_bedug.caf */; };
 		5B0D1C0E2F00000200BED061 /* prayer_siren.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5B0D1C0E2F00000400BED061 /* prayer_siren.caf */; };
+		5B0D1C0E2F00000600BED061 /* prayer_makkah.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5B0D1C0E2F00000800BED061 /* prayer_makkah.caf */; };
+		5B0D1C0E2F00000700BED061 /* prayer_madinah.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5B0D1C0E2F00000900BED061 /* prayer_madinah.caf */; };
 		33CC10F62044A3C60003C045 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 33CC10F42044A3C60003C045 /* MainMenu.xib */; };
 		33CC11132044BFA00003C045 /* MainFlutterWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33CC11122044BFA00003C045 /* MainFlutterWindow.swift */; };
 		EC8B2BB71B1900905D223982 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 42EDE1B76622B3F588A9959B /* Pods_Runner.framework */; };
@@ -76,6 +78,8 @@
 		33CC10F02044A3C60003C045 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		33CC10F22044A3C60003C045 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Runner/Assets.xcassets; sourceTree = "<group>"; };
 		5B0D1C0E2F00000300BED061 /* prayer_bedug.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = prayer_bedug.caf; sourceTree = "<group>"; };
+		5B0D1C0E2F00000800BED061 /* prayer_makkah.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = prayer_makkah.caf; sourceTree = "<group>"; };
+		5B0D1C0E2F00000900BED061 /* prayer_madinah.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = prayer_madinah.caf; sourceTree = "<group>"; };
 		5B0D1C0E2F00000400BED061 /* prayer_siren.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = prayer_siren.caf; sourceTree = "<group>"; };
 		4C0A1C0E2F00000300BED061 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; name = AppIcon.icon; path = ../assets/branding/AppIcon.icon; sourceTree = SOURCE_ROOT; };
 		33CC10F52044A3C60003C045 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/MainMenu.xib; sourceTree = "<group>"; };
@@ -176,6 +180,8 @@
 			children = (
 				5B0D1C0E2F00000300BED061 /* prayer_bedug.caf */,
 				5B0D1C0E2F00000400BED061 /* prayer_siren.caf */,
+				5B0D1C0E2F00000800BED061 /* prayer_makkah.caf */,
+				5B0D1C0E2F00000900BED061 /* prayer_madinah.caf */,
 			);
 			path = Sounds;
 			sourceTree = "<group>";
@@ -345,6 +351,8 @@
 				33CC10F62044A3C60003C045 /* MainMenu.xib in Resources */,
 				5B0D1C0E2F00000100BED061 /* prayer_bedug.caf in Resources */,
 				5B0D1C0E2F00000200BED061 /* prayer_siren.caf in Resources */,
+				5B0D1C0E2F00000600BED061 /* prayer_makkah.caf in Resources */,
+				5B0D1C0E2F00000700BED061 /* prayer_madinah.caf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

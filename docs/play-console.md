@@ -17,7 +17,7 @@ Short descriptions are already ≤80 characters. Graphics: `store/render.sh` →
 
 ## Foreground service: media playback
 
-Manifest already declares `FOREGROUND_SERVICE_MEDIA_PLAYBACK` and `AudioService` with `foregroundServiceType="mediaPlayback"` for murattal (`audio_service`).
+Manifest already declares `FOREGROUND_SERVICE_MEDIA_PLAYBACK` and `AudioService` with `foregroundServiceType="mediaPlayback"` for murattal and full azan playback (`audio_service`).
 
 In Play Console → **App content** → **Foreground service permissions** (wording varies), declare **Media playback** for Bedug:
 
@@ -26,10 +26,10 @@ In Play Console → **App content** → **Foreground service permissions** (word
 **Description (paste):**
 
 ```text
-Bedug plays Quran murattal (recitation) from the reader with optional background playback and lock-screen / notification media controls. The mediaPlayback foreground service runs only while murattal audio is playing; it is not used for prayer notifications or other features.
+Bedug uses the mediaPlayback foreground service for two user-started audio features: (1) Quran murattal (recitation) from the reader with lock-screen / notification media controls, and (2) optional full Makkah or Madinah azan that the user enables per prayer time, started at the prayer alert with the same media controls so they can stop it. The service runs only while that audio is playing. Short prayer notification tones do not use this foreground service.
 ```
 
-If Play asks for a demo video, record: open Quran → play murattal → leave the app → show the media notification / lock-screen controls continuing playback.
+If Play asks for a demo video, record both: open Quran → play murattal → leave the app → show the media notification; and enable Makkah/Madinah azan → trigger or wait for a prayer alert → show full azan media controls.
 
 ## Data safety
 

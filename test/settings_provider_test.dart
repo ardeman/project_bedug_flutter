@@ -165,6 +165,8 @@ void main() {
           PrayerAlert.maghrib: PrayerNotificationSound.phone,
           // A phone sound without a tone falls back to the system sound.
           PrayerAlert.asr: PrayerNotificationSound.phone,
+          PrayerAlert.dhuhr: PrayerNotificationSound.makkah,
+          PrayerAlert.imsak: PrayerNotificationSound.madinah,
         },
         phoneSounds: {
           PrayerAlert.maghrib: PhoneSound(
@@ -202,6 +204,14 @@ void main() {
     expect(
       preferences.soundOf(PrayerAlert.maghrib),
       PrayerNotificationSound.phone,
+    );
+    expect(
+      preferences.soundOf(PrayerAlert.dhuhr),
+      PrayerNotificationSound.makkah,
+    );
+    expect(
+      preferences.soundOf(PrayerAlert.imsak),
+      PrayerNotificationSound.madinah,
     );
     expect(
       preferences.phoneSounds[PrayerAlert.maghrib]?.uri,

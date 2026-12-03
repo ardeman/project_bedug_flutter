@@ -1,6 +1,8 @@
 import 'dart:ui';
 
 import 'package:adhan/adhan.dart';
+import 'package:bedug/core/services/azan_playback.dart';
+import 'package:bedug/core/services/azan_scheduler.dart';
 import 'package:bedug/core/services/notification_preferences.dart';
 import 'package:bedug/core/services/notification_service.dart';
 import 'package:bedug/generated/l10n/app_localizations.dart';
@@ -8,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_10y.dart' as tz;
 
 void main() {
@@ -29,6 +32,9 @@ void main() {
           if (call.method == 'getNotificationChannels') {
             return [for (final id in existingChannels) _channelMap(id)];
           }
+          if (call.method == 'getNotificationAppLaunchDetails') {
+            return <String, Object?>{'notificationLaunchedApp': false};
+          }
           if (call.method == 'zonedSchedule' && failNext) {
             failNext = false;
             throw PlatformException(code: 'schedule_failed');
@@ -43,6 +49,13 @@ void main() {
   setUp(() {
     calls.clear();
     existingChannels = [];
+    SharedPreferences.setMockInitialValues({});
+    AzanPlayback.debugOverride = (_) async {};
+  });
+  tearDown(() async {
+    AzanPlayback.debugOverride = null;
+    await AzanScheduler.cancelAll();
+    await AzanPlayback.resetForTest();
   });
 
   final times = PrayerTimes.today(
@@ -109,6 +122,8 @@ void main() {
         sounds: {
           PrayerAlert.fajr: PrayerNotificationSound.bedug,
           PrayerAlert.dhuhr: PrayerNotificationSound.siren,
+          PrayerAlert.asr: PrayerNotificationSound.makkah,
+          PrayerAlert.maghrib: PrayerNotificationSound.madinah,
         },
       ),
     );
@@ -122,8 +137,19 @@ void main() {
     expect(channels['Fajr']!['channelName'], 'Prayer Times (Bedug)');
     expect(channels['Dhuhr']!['channelId'], 'bedug_prayer_v3_siren');
     expect(channels['Dhuhr']!['sound'], 'prayer_siren');
-    expect(channels['Asr']!['channelId'], 'bedug_prayer_v3_system');
-    expect(channels['Asr']!['sound'], isNull);
+    expect(channels['Asr']!['channelId'], 'bedug_prayer_v3_makkah');
+    expect(channels['Asr']!['sound'], 'prayer_makkah');
+    expect(channels['Asr']!['channelName'], 'Prayer Times (Makkah adhan)');
+    expect(channels['Maghrib']!['channelId'], 'bedug_prayer_v3_madinah');
+    expect(channels['Maghrib']!['sound'], 'prayer_madinah');
+    expect(channels['Maghrib']!['channelName'], 'Prayer Times (Madinah adhan)');
+    expect(channels['Isha']!['channelId'], 'bedug_prayer_v3_system');
+    expect(channels['Isha']!['sound'], isNull);
+    final asrCall = calls.firstWhere((c) {
+      if (c.method != 'zonedSchedule') return false;
+      return (c.arguments as Map)['title'] == 'Asr';
+    });
+    expect((asrCall.arguments as Map)['payload'], 'azan:makkah');
   });
 
   test(
@@ -251,6 +277,22 @@ void main() {
       final details = (first.arguments as Map)['platformSpecifics'] as Map;
       expect(details['presentSound'], isTrue);
       expect(details['sound'], 'prayer_bedug.caf');
+    });
+
+    test('a short azan sound plays its .caf file on $platform', () async {
+      debugDefaultTargetPlatformOverride = platform;
+      addTearDown(
+        () => debugDefaultTargetPlatformOverride = TargetPlatform.android,
+      );
+      await NotificationService.schedulePrayerNotifications(
+        times,
+        l10n,
+        _allSounds(PrayerNotificationSound.makkah),
+      );
+      final first = calls.firstWhere((call) => call.method == 'zonedSchedule');
+      final details = (first.arguments as Map)['platformSpecifics'] as Map;
+      expect(details['presentSound'], isTrue);
+      expect(details['sound'], 'prayer_makkah.caf');
     });
   }
 }

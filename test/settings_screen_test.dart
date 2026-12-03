@@ -668,6 +668,43 @@ void main() {
     variant: TargetPlatformVariant.only(TargetPlatform.android),
   );
 
+  testWidgets('picking a short azan sound previews and saves it', (
+    tester,
+  ) async {
+    final previewed = <PrayerNotificationSound>[];
+    NotificationSoundPreview.debugOverride = previewed.add;
+    addTearDown(() => NotificationSoundPreview.debugOverride = null);
+    final container = await _pumpSettings(tester);
+    await tester.tap(find.text('Notifications'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('notification-row-fajr')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fajr'));
+    await tester.pumpAndSettle();
+    final sound = find.byKey(const ValueKey('notification-sound-fajr'));
+    await tester.tap(
+      find.descendant(
+        of: sound,
+        matching: find.byType(M3EDropdownMenu<PrayerNotificationSound>),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Makkah adhan').last);
+    await tester.pumpAndSettle();
+    expect(
+      container.read(settingsProvider).notifications.soundOf(PrayerAlert.fajr),
+      PrayerNotificationSound.makkah,
+    );
+    expect(previewed, [PrayerNotificationSound.makkah]);
+    expect(PrayerNotificationSound.makkah.resource, 'prayer_makkah');
+    expect(PrayerNotificationSound.madinah.resource, 'prayer_madinah');
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    container.invalidate(prayerProvider);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
   for (final brightness in Brightness.values) {
     testWidgets(
       'narrow Arabic settings support large text in $brightness',

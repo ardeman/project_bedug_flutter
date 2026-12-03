@@ -241,6 +241,11 @@
   "silentNotificationSound": "صامت",
   "bedugNotificationSound": "طبل البدوغ",
   "sirenNotificationSound": "صفارة",
+  "makkahNotificationSound": "أذان مكة",
+  "madinahNotificationSound": "أذان المدينة",
+  "playFullAzanAction": "تشغيل الأذان الكامل",
+  "fullAzanAppleHint": "على أجهزة آبل يعرض التنبيه مقطعًا قصيرًا. افتح التنبيه أو اضغط تشغيل الأذان الكامل للتسجيل الكامل عندما يستطيع بِدوغ العمل.",
+  "fullAzanAndroidHint": "عند وقت الصلاة يشغّل بِدوغ الأذان الكامل تلقائيًا، مع عناصر تحكم على شاشة القفل لإيقافه.",
   "phoneNotificationSound": "نغمة الهاتف…",
   "soundPrayerChannel": "أوقات الصلاة ({sound})",
   "@soundPrayerChannel": {

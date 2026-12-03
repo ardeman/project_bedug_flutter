@@ -1506,6 +1506,36 @@ abstract class AppLocalizations {
   /// **'Sirene'**
   String get sirenNotificationSound;
 
+  /// No description provided for @makkahNotificationSound.
+  ///
+  /// In id, this message translates to:
+  /// **'Azan Makkah'**
+  String get makkahNotificationSound;
+
+  /// No description provided for @madinahNotificationSound.
+  ///
+  /// In id, this message translates to:
+  /// **'Azan Madinah'**
+  String get madinahNotificationSound;
+
+  /// No description provided for @playFullAzanAction.
+  ///
+  /// In id, this message translates to:
+  /// **'Putar azan lengkap'**
+  String get playFullAzanAction;
+
+  /// No description provided for @fullAzanAppleHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Di perangkat Apple, notifikasi memutar pembukaan pendek. Buka peringatan atau ketuk Putar azan lengkap untuk rekaman penuh saat Bedug dapat berjalan.'**
+  String get fullAzanAppleHint;
+
+  /// No description provided for @fullAzanAndroidHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Saat waktu salat, Bedug memutar azan lengkap otomatis, dengan kontrol di layar kunci untuk menghentikannya.'**
+  String get fullAzanAndroidHint;
+
   /// No description provided for @phoneNotificationSound.
   ///
   /// In id, this message translates to:

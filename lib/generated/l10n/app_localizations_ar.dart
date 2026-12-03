@@ -779,6 +779,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sirenNotificationSound => 'صفارة';
 
   @override
+  String get makkahNotificationSound => 'أذان مكة';
+
+  @override
+  String get madinahNotificationSound => 'أذان المدينة';
+
+  @override
+  String get playFullAzanAction => 'تشغيل الأذان الكامل';
+
+  @override
+  String get fullAzanAppleHint =>
+      'على أجهزة آبل يعرض التنبيه مقطعًا قصيرًا. افتح التنبيه أو اضغط تشغيل الأذان الكامل للتسجيل الكامل عندما يستطيع بِدوغ العمل.';
+
+  @override
+  String get fullAzanAndroidHint =>
+      'عند وقت الصلاة يشغّل بِدوغ الأذان الكامل تلقائيًا، مع عناصر تحكم على شاشة القفل لإيقافه.';
+
+  @override
   String get phoneNotificationSound => 'نغمة الهاتف…';
 
   @override

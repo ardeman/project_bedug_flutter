@@ -43,6 +43,7 @@ dependencies:
   path_provider: ^2.1.6
   share_plus: ^13.3.1
   file_picker: ^13.4.1
+  android_alarm_manager_plus: ^5.1.2
 
 dev_dependencies:
   flutter_test:
@@ -67,6 +68,10 @@ flutter:
     # android/app/src/main/res/raw and ios|macos/Runner/Sounds.
     - assets/sounds/prayer_bedug.wav
     - assets/sounds/prayer_siren.wav
+    - assets/sounds/prayer_makkah.wav
+    - assets/sounds/prayer_madinah.wav
+    - assets/sounds/prayer_makkah_full.m4a
+    - assets/sounds/prayer_madinah_full.m4a
     # Release notes, shared with the website (site/build.py).
     - assets/changelog/changelog.json
     - assets/content/dzikir/

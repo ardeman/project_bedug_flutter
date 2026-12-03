@@ -272,6 +272,15 @@ Future<MurattalAudioHandler> ensureMurattalHandler({
   return completer.future;
 }
 
+/// Stops murattal so a full azan can take the audio focus / media session.
+Future<void> pauseMurattalForAzan() async {
+  final handler = _murattalHandler;
+  if (handler == null || !handler.playing) return;
+  try {
+    await handler.stop();
+  } catch (_) {}
+}
+
 /// Test helper to clear the process-wide handler.
 @visibleForTesting
 Future<void> resetMurattalHandlerForTest() async {

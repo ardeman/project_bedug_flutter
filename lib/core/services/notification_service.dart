@@ -6,6 +6,7 @@ import 'dart:ui';
 import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/widgets.dart';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -14,10 +15,21 @@ import 'package:adhan/adhan.dart';
 import '../../features/fasting/sunnah_fasting.dart';
 import '../../features/hijri_events/hijri_events.dart';
 import '../../generated/l10n/app_localizations.dart';
+import 'azan_playback.dart';
+import 'azan_scheduler.dart';
 import 'extra_prayer_times.dart';
 import 'notification_preferences.dart';
 import 'notification_schedule.dart';
 import 'prayer_service.dart';
+
+/// Background isolate entry for notification taps / actions.
+@pragma('vm:entry-point')
+void notificationTapBackground(NotificationResponse response) {
+  WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized();
+  // ignore: discarded_futures
+  NotificationService.handleNotificationResponse(response);
+}
 
 class NotificationService {
   static final _plugin = FlutterLocalNotificationsPlugin();
@@ -41,10 +53,21 @@ class NotificationService {
   static Future<void> _initialize() async {
     final l10n = _resolveL10n();
     const androidSettings = AndroidInitializationSettings('ic_stat_bedug');
-    const darwin = DarwinInitializationSettings(
+    final darwin = DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
       requestSoundPermission: false,
+      notificationCategories: [
+        DarwinNotificationCategory(
+          azanDarwinCategoryId,
+          actions: [
+            DarwinNotificationAction.plain(
+              playFullAzanActionId,
+              l10n.playFullAzanAction,
+            ),
+          ],
+        ),
+      ],
     );
     final linux = LinuxInitializationSettings(
       defaultActionName: l10n.openAction,
@@ -57,7 +80,19 @@ class NotificationService {
         macOS: darwin,
         linux: linux,
       ),
+      onDidReceiveNotificationResponse: handleNotificationResponse,
+      onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
     );
+
+    try {
+      final launch = await _plugin.getNotificationAppLaunchDetails();
+      final response = launch?.notificationResponse;
+      if (launch?.didNotificationLaunchApp == true && response != null) {
+        await handleNotificationResponse(response);
+      }
+    } catch (_) {
+      // Tests and some hosts return an unexpected shape; skip cold-start play.
+    }
 
     final android = _plugin
         .resolvePlatformSpecificImplementation<
@@ -69,6 +104,19 @@ class NotificationService {
         channelId: 'bedug_prayer_v2_$legacy',
       );
     }
+  }
+
+  /// Plays full azan when the user opens an azan notification or its action.
+  static Future<void> handleNotificationResponse(
+    NotificationResponse response,
+  ) async {
+    final action = response.actionId;
+    if (action != null && action.isNotEmpty && action != playFullAzanActionId) {
+      return;
+    }
+    final sound = soundFromAzanPayload(response.payload);
+    if (sound == null) return;
+    await AzanPlayback.play(sound, l10n: _resolveL10n());
   }
 
   /// Called only after the user accepts the in-app explanation.
@@ -145,7 +193,10 @@ class NotificationService {
     if (!supportsScheduling) return;
     if (!await init()) throw StateError(l10n.notificationSchedulingError);
     await _plugin.cancelAll();
-    if (times == null) return;
+    if (times == null) {
+      await AzanScheduler.cancelAll();
+      return;
+    }
     final schedule = buildNotificationSchedule(
       times,
       preferences,
@@ -153,7 +204,10 @@ class NotificationService {
       events: preferences.includesEvents ? await _loadEvents() : null,
       hijriReckoning: hijriReckoning,
     );
-    if (schedule.isEmpty) return;
+    if (schedule.isEmpty) {
+      await AzanScheduler.cancelAll();
+      return;
+    }
     final android = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -239,6 +293,8 @@ class NotificationService {
           ? 'bedug_prayer_v3_${sound.name}'
           : phoneChannelId(phone);
       if (phone != null) phoneChannels.add(channelId);
+      final fullAzan = shouldAutoPlayFullAzan(alert, sound);
+      final payload = fullAzan ? azanPayloadFor(sound) : null;
       await _plugin.zonedSchedule(
         id: alert.id,
         scheduledDate: tz.TZDateTime.from(alert.time, tz.local),
@@ -247,6 +303,7 @@ class NotificationService {
             : AndroidScheduleMode.inexactAllowWhileIdle,
         title: title,
         body: body,
+        payload: payload,
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             // Android channel sound is immutable after creation, so each
@@ -260,6 +317,12 @@ class NotificationService {
               ),
               PrayerNotificationSound.siren => l10n.soundPrayerChannel(
                 l10n.sirenNotificationSound,
+              ),
+              PrayerNotificationSound.makkah => l10n.soundPrayerChannel(
+                l10n.makkahNotificationSound,
+              ),
+              PrayerNotificationSound.madinah => l10n.soundPrayerChannel(
+                l10n.madinahNotificationSound,
               ),
               PrayerNotificationSound.phone => l10n.soundPrayerChannel(
                 phone?.title ?? '',
@@ -279,20 +342,37 @@ class NotificationService {
             },
             silent: !playSound,
             enableVibration: playSound,
+            actions: fullAzan
+                ? [
+                    AndroidNotificationAction(
+                      playFullAzanActionId,
+                      l10n.playFullAzanAction,
+                      showsUserInterface: true,
+                    ),
+                  ]
+                : null,
           ),
           iOS: DarwinNotificationDetails(
             presentSound: playSound,
             sound: resource == null ? null : '$resource.caf',
             presentBanner: true,
             presentList: true,
+            categoryIdentifier: fullAzan ? azanDarwinCategoryId : null,
           ),
           macOS: DarwinNotificationDetails(
             presentSound: playSound,
             sound: resource == null ? null : '$resource.caf',
+            categoryIdentifier: fullAzan ? azanDarwinCategoryId : null,
           ),
         ),
       );
     }
+    await AzanScheduler.replace(
+      schedule,
+      preferences,
+      exact: exact,
+      l10n: l10n,
+    );
     // Drop the channels of tones no alert plays any more. The alerts are
     // already scheduled, so a failed cleanup only leaves a spare channel.
     try {

@@ -5,6 +5,27 @@
       "date": null,
       "changes": [
         {
+          "type": "new",
+          "text": {
+            "en": "Each prayer alert can play a short Makkah or Madinah adhan (opt-in; defaults stay the system sound, bedug, siren or silent). Choosing either also plays the full recording at prayer time on Android, and on Apple when Bedug is open or you tap Play full adhan.",
+            "id": "Setiap peringatan salat dapat memutar azan pendek Makkah atau Madinah (opsional; bawaan tetap suara sistem, bedug, sirene, atau senyap). Memilih salah satunya juga memutar rekaman lengkap saat waktu salat di Android, dan di Apple saat Bedug terbuka atau kamu mengetuk Putar azan lengkap.",
+            "ms": "Setiap peringatan solat boleh memainkan azan pendek Makkah atau Madinah (pilihan; lalai kekal bunyi sistem, bedug, siren atau senyap). Memilih salah satu juga memainkan rakaman penuh pada waktu solat di Android, dan pada Apple apabila Bedug dibuka atau anda mengetik Main azan penuh.",
+            "ar": "يمكن لكل تنبيه صلاة تشغيل أذان قصير من مكة أو المدينة (اختياري؛ الافتراضي يبقى صوت النظام أو البدوغ أو الصفارة أو الصامت). واختيار أي منهما يشغّل التسجيل الكامل عند وقت الصلاة على أندرويد، وعلى آبل عندما يكون بِدوغ مفتوحًا أو عند الضغط على تشغيل الأذان الكامل."
+          },
+          "store": {
+            "en": "Optional full Makkah and Madinah adhan.",
+            "id": "Azan lengkap Makkah dan Madinah opsional.",
+            "ms": "Azan penuh Makkah dan Madinah pilihan.",
+            "ar": "أذان مكة والمدينة الكامل الاختياري."
+          },
+          "apple": {
+            "en": "Optional Makkah and Madinah adhan, with Play full adhan on the alert.",
+            "id": "Azan Makkah dan Madinah opsional, dengan Putar azan lengkap pada peringatan.",
+            "ms": "Azan Makkah dan Madinah pilihan, dengan Main azan penuh pada amaran.",
+            "ar": "أذان مكة والمدينة الاختياري مع تشغيل الأذان الكامل في التنبيه."
+          }
+        },
+        {
           "type": "fixed",
           "platforms": [
             "ios",

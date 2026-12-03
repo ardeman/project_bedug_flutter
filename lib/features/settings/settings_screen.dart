@@ -470,6 +470,8 @@ String _soundLabel(
   PrayerNotificationSound.system => l10n.systemNotificationSound,
   PrayerNotificationSound.bedug => l10n.bedugNotificationSound,
   PrayerNotificationSound.siren => l10n.sirenNotificationSound,
+  PrayerNotificationSound.makkah => l10n.makkahNotificationSound,
+  PrayerNotificationSound.madinah => l10n.madinahNotificationSound,
   PrayerNotificationSound.phone =>
     preferences.soundOf(alert) == sound
         ? preferences.phoneSounds[alert]!.title
@@ -483,8 +485,8 @@ final _notificationSwitchReset = ValueNotifier<int>(0);
 
 /// One row per time: its switch, and when it's on, a summary of its sound
 /// and reminder that opens [_NotificationTimeScreen]. Each alert plays the
-/// system sound, a bundled bedug or siren, a phone tone, or nothing; never
-/// a recorded azan.
+/// system sound, a bundled bedug, siren or short Makkah/Madinah azan, a
+/// phone tone, or nothing.
 class NotificationSettingsScreen extends ConsumerWidget {
   const NotificationSettingsScreen({super.key});
 
@@ -864,6 +866,25 @@ class _NotificationTimeScreen extends ConsumerWidget {
                   );
                 },
               ),
+              if (preferences.soundOf(alert).playsFullAzan)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.md,
+                    0,
+                    AppSpacing.md,
+                    AppSpacing.sm,
+                  ),
+                  child: Text(
+                    PlatformCapabilities.isApple
+                        ? l10n.fullAzanAppleHint
+                        : defaultTargetPlatform == TargetPlatform.android
+                        ? l10n.fullAzanAndroidHint
+                        : l10n.fullAzanAppleHint,
+                    style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(ctx).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
               _ChoiceTile<int>(
                 key: ValueKey('notification-reminder-${alert.name}'),
                 icon: Icons.alarm_outlined,

@@ -783,6 +783,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sirenNotificationSound => 'Siren';
 
   @override
+  String get makkahNotificationSound => 'Makkah adhan';
+
+  @override
+  String get madinahNotificationSound => 'Madinah adhan';
+
+  @override
+  String get playFullAzanAction => 'Play full adhan';
+
+  @override
+  String get fullAzanAppleHint =>
+      'On Apple devices the notification plays a short opening. Open the alert or tap Play full adhan for the complete recording while Bedug can run.';
+
+  @override
+  String get fullAzanAndroidHint =>
+      'At prayer time Bedug plays the full adhan automatically, with lock-screen controls to stop it.';
+
+  @override
   String get phoneNotificationSound => 'Phone sound…';
 
   @override

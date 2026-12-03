@@ -772,6 +772,23 @@ class AppLocalizationsId extends AppLocalizations {
   String get sirenNotificationSound => 'Sirene';
 
   @override
+  String get makkahNotificationSound => 'Azan Makkah';
+
+  @override
+  String get madinahNotificationSound => 'Azan Madinah';
+
+  @override
+  String get playFullAzanAction => 'Putar azan lengkap';
+
+  @override
+  String get fullAzanAppleHint =>
+      'Di perangkat Apple, notifikasi memutar pembukaan pendek. Buka peringatan atau ketuk Putar azan lengkap untuk rekaman penuh saat Bedug dapat berjalan.';
+
+  @override
+  String get fullAzanAndroidHint =>
+      'Saat waktu salat, Bedug memutar azan lengkap otomatis, dengan kontrol di layar kunci untuk menghentikannya.';
+
+  @override
   String get phoneNotificationSound => 'Suara ponsel…';
 
   @override

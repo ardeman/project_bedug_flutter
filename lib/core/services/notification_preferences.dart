@@ -44,22 +44,37 @@ enum DzikirReminder { morning, evening }
 /// Leaves time to pray Subuh or Asar before the dzikir reminder.
 const dzikirReminderDelay = Duration(minutes: 15);
 
-/// What an alert plays. [bedug] and [siren] are bundled recordings: the
-/// native copies live in `android/app/src/main/res/raw` and
-/// `ios|macos/Runner/Sounds`, the previews in `assets/sounds`. [phone] is
-/// a tone installed on an Android phone, kept in
-/// [NotificationPreferences.phoneSounds].
+/// What an alert plays. [bedug], [siren], [makkah] and [madinah] are
+/// bundled recordings: the native copies live in
+/// `android/app/src/main/res/raw` and `ios|macos/Runner/Sounds`, the
+/// previews in `assets/sounds`. [makkah] and [madinah] are short (≤30 s)
+/// azan openings for the OS notification, with a full-length asset for
+/// in-app / Android auto playback; opt-in. [phone] is a tone installed
+/// on an Android phone, kept in [NotificationPreferences.phoneSounds].
 enum PrayerNotificationSound {
   system,
   bedug,
   siren,
+  makkah,
+  madinah,
   phone,
   silent;
 
   /// The bundled file's name without its extension, or null for none.
   String? get resource => switch (this) {
-    bedug || siren => 'prayer_$name',
+    bedug || siren || makkah || madinah => 'prayer_$name',
     system || phone || silent => null,
+  };
+
+  /// Whether this pick should start the full-length azan after the short
+  /// notification tone.
+  bool get playsFullAzan => this == makkah || this == madinah;
+
+  /// Asset path under `assets/` for the full-length recording, or null.
+  String? get fullAzanAsset => switch (this) {
+    makkah => 'sounds/prayer_makkah_full.m4a',
+    madinah => 'sounds/prayer_madinah_full.m4a',
+    _ => null,
   };
 }
 

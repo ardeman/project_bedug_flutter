@@ -28,6 +28,8 @@
 		A7D2C1E0F3B4459687A1B2C3 /* BedugRamadanWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E3D2F1A4C5460798B2C3D4 /* BedugRamadanWidget.swift */; };
 		E1244F46A5FE5FD05CD3D2C5 /* BedugPrayerWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C9A012D7B5CBA637A295C1D1 /* BedugPrayerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		EAAB83EC1E6769EA5E2132D7 /* prayer_bedug.caf in Resources */ = {isa = PBXBuildFile; fileRef = B138A4B94ED2B0E38CA3AC00 /* prayer_bedug.caf */; };
+		F1A2B3C4D5E60718293A4B01 /* prayer_makkah.caf in Resources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E60718293A4B03 /* prayer_makkah.caf */; };
+		F1A2B3C4D5E60718293A4B02 /* prayer_madinah.caf in Resources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E60718293A4B04 /* prayer_madinah.caf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -103,6 +105,8 @@
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		986E1C47339691B1D943D6D6 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B138A4B94ED2B0E38CA3AC00 /* prayer_bedug.caf */ = {isa = PBXFileReference; includeInIndex = 1; path = prayer_bedug.caf; sourceTree = "<group>"; };
+		F1A2B3C4D5E60718293A4B03 /* prayer_makkah.caf */ = {isa = PBXFileReference; includeInIndex = 1; path = prayer_makkah.caf; sourceTree = "<group>"; };
+		F1A2B3C4D5E60718293A4B04 /* prayer_madinah.caf */ = {isa = PBXFileReference; includeInIndex = 1; path = prayer_madinah.caf; sourceTree = "<group>"; };
 		B92ECE30D5C4914F5A3D76BA /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		BEC6F370F77F9E0AE7189F58 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C77ECD17EEA61C704A576F61 /* Runner.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
@@ -147,6 +151,8 @@
 			children = (
 				B138A4B94ED2B0E38CA3AC00 /* prayer_bedug.caf */,
 				D6BBF83FA6075143C6F1F6E2 /* prayer_siren.caf */,
+				F1A2B3C4D5E60718293A4B03 /* prayer_makkah.caf */,
+				F1A2B3C4D5E60718293A4B04 /* prayer_madinah.caf */,
 			);
 			name = Sounds;
 			path = Sounds;
@@ -396,6 +402,8 @@
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 				EAAB83EC1E6769EA5E2132D7 /* prayer_bedug.caf in Resources */,
 				04BFD264B5A4B3A1CB2A35A4 /* prayer_siren.caf in Resources */,
+				F1A2B3C4D5E60718293A4B01 /* prayer_makkah.caf in Resources */,
+				F1A2B3C4D5E60718293A4B02 /* prayer_madinah.caf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
