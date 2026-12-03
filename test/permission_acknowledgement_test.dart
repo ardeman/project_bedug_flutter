@@ -100,22 +100,24 @@ void main() {
     }),
   );
 
-  testWidgets('Apple notifications can still be declined with Not now', (
-    tester,
-  ) async {
-    await pumpApp(tester);
-    final notifications = showPermissionAcknowledgement(
-      AppPermission.notifications,
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('Notifications'), findsOneWidget);
-    expect(find.text('Not now'), findsOneWidget);
-    await tester.tap(find.text('Not now'));
-    await tester.pumpAndSettle();
-    expect(await notifications, isFalse);
-    expect(tester.takeException(), isNull);
-  }, variant: const TargetPlatformVariant({
-    TargetPlatform.iOS,
-    TargetPlatform.macOS,
-  }));
+  testWidgets(
+    'Apple notifications can still be declined with Not now',
+    (tester) async {
+      await pumpApp(tester);
+      final notifications = showPermissionAcknowledgement(
+        AppPermission.notifications,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Notifications'), findsOneWidget);
+      expect(find.text('Not now'), findsOneWidget);
+      await tester.tap(find.text('Not now'));
+      await tester.pumpAndSettle();
+      expect(await notifications, isFalse);
+      expect(tester.takeException(), isNull);
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.macOS,
+    }),
+  );
 }
