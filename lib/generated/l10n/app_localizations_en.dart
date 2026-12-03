@@ -1135,6 +1135,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get murattalPause => 'Pause murattal';
 
   @override
+  String get murattalStorage => 'Murattal downloads';
+
+  @override
+  String get murattalStorageEmpty =>
+      'No downloaded murattal yet. Download a verse or surah from the ayah sheet.';
+
+  @override
+  String get murattalDownloadAyah => 'Download verse';
+
+  @override
+  String get murattalRemoveAyah => 'Remove download';
+
+  @override
+  String get murattalDownloadSurah => 'Download this surah';
+
+  @override
+  String murattalDownloading(int done, int total) {
+    return 'Downloading $done/$total';
+  }
+
+  @override
+  String get murattalDeleteDownloads => 'Delete downloads';
+
+  @override
+  String murattalDeleteDownloadsConfirm(String name) {
+    return 'Remove all downloaded audio for $name?';
+  }
+
+  @override
+  String get murattalRepeat => 'Repeat';
+
+  @override
+  String get murattalRepeatOff => 'Off';
+
+  @override
+  String get murattalRepeatAyah => 'Verse';
+
+  @override
+  String get murattalRepeatRange => 'Range';
+
+  @override
+  String get murattalRangeFrom => 'From';
+
+  @override
+  String get murattalRangeTo => 'To';
+
+  @override
   String get khatamPlanner => 'Khatam planner';
 
   @override

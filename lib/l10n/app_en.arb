@@ -374,6 +374,31 @@
   "murattalReciter": "Reciter",
   "murattalPlay": "Play murattal",
   "murattalPause": "Pause murattal",
+  "murattalStorage": "Murattal downloads",
+  "murattalStorageEmpty": "No downloaded murattal yet. Download a verse or surah from the ayah sheet.",
+  "murattalDownloadAyah": "Download verse",
+  "murattalRemoveAyah": "Remove download",
+  "murattalDownloadSurah": "Download this surah",
+  "murattalDownloading": "Downloading {done}/{total}",
+  "@murattalDownloading": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "murattalDeleteDownloads": "Delete downloads",
+  "murattalDeleteDownloadsConfirm": "Remove all downloaded audio for {name}?",
+  "@murattalDeleteDownloadsConfirm": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "murattalRepeat": "Repeat",
+  "murattalRepeatOff": "Off",
+  "murattalRepeatAyah": "Verse",
+  "murattalRepeatRange": "Range",
+  "murattalRangeFrom": "From",
+  "murattalRangeTo": "To",
   "khatamPlanner": "Khatam planner",
   "khatamSetupHint": "Choose how many days to finish reading the whole Quran in.",
   "khatamDays": "{count} days",

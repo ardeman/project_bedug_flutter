@@ -583,6 +583,31 @@
   "murattalReciter": "Qari",
   "murattalPlay": "Putar murattal",
   "murattalPause": "Jeda murattal",
+  "murattalStorage": "Unduhan murattal",
+  "murattalStorageEmpty": "Belum ada murattal yang diunduh. Unduh ayat atau surah dari lembar ayat.",
+  "murattalDownloadAyah": "Unduh ayat",
+  "murattalRemoveAyah": "Hapus unduhan",
+  "murattalDownloadSurah": "Unduh surah ini",
+  "murattalDownloading": "Mengunduh {done}/{total}",
+  "@murattalDownloading": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "murattalDeleteDownloads": "Hapus unduhan",
+  "murattalDeleteDownloadsConfirm": "Hapus semua audio terunduh untuk {name}?",
+  "@murattalDeleteDownloadsConfirm": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "murattalRepeat": "Ulangi",
+  "murattalRepeatOff": "Mati",
+  "murattalRepeatAyah": "Ayat",
+  "murattalRepeatRange": "Rentang",
+  "murattalRangeFrom": "Dari",
+  "murattalRangeTo": "Sampai",
   "khatamPlanner": "Target khatam",
   "khatamSetupHint": "Pilih dalam berapa hari Anda ingin mengkhatamkan Al-Qur'an.",
   "khatamDays": "{count} hari",

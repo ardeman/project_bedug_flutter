@@ -9,6 +9,7 @@ import '../../core/theme/app_tokens.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../murattal/murattal.dart';
 import '../murattal/murattal_player.dart';
+import '../murattal/murattal_repeat.dart';
 import 'khatam.dart';
 import 'quran.dart';
 import 'quran_mushaf.dart';
@@ -135,6 +136,26 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
             tooltip: pageMode ? l10n.quranListView : l10n.quranPageView,
             onPressed: () => _setPageMode(!pageMode),
           ),
+          if (ref.watch(murattalFeatureProvider))
+            GlassTopBarAction(
+              icon: switch (ref.watch(
+                murattalPlayerProvider.select((s) => s.repeat),
+              )) {
+                MurattalRepeat.off => Icons.repeat,
+                MurattalRepeat.ayah => Icons.repeat_one,
+                MurattalRepeat.range => Icons.repeat_on,
+              },
+              tooltip: l10n.murattalRepeat,
+              onPressed: () {
+                final current = ref.read(murattalPlayerProvider).repeat;
+                final next = switch (current) {
+                  MurattalRepeat.off => MurattalRepeat.ayah,
+                  MurattalRepeat.ayah => MurattalRepeat.range,
+                  MurattalRepeat.range => MurattalRepeat.off,
+                };
+                ref.read(murattalPlayerProvider.notifier).setRepeat(next);
+              },
+            ),
         ],
       ),
       body: failed

@@ -6,6 +6,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'dart:io';
 
 import 'package:bedug/core/providers/locale_provider.dart';
+import 'package:bedug/features/murattal/murattal.dart';
 import 'package:bedug/features/quran/khatam.dart';
 import 'package:bedug/features/quran/quran.dart';
 import 'package:bedug/features/quran/quran_mushaf.dart';
@@ -252,6 +253,8 @@ void main() {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         localeProvider.overrideWith(_EnglishLocale.new),
+        // Keep ayah-sheet Quran tests free of gated murattal chrome.
+        murattalFeatureProvider.overrideWithValue(false),
         quranIndexProvider.overrideWith((ref) async => index),
         quranTextProvider.overrideWith((ref) async => text),
         quranTranslationProvider.overrideWith((ref) async => english),

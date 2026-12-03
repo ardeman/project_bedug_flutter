@@ -1125,6 +1125,53 @@ class AppLocalizationsMs extends AppLocalizations {
   String get murattalPause => 'Jeda murattal';
 
   @override
+  String get murattalStorage => 'Muat turun murattal';
+
+  @override
+  String get murattalStorageEmpty =>
+      'Belum ada murattal dimuat turun. Muat turun ayat atau surah dari helaian ayat.';
+
+  @override
+  String get murattalDownloadAyah => 'Muat turun ayat';
+
+  @override
+  String get murattalRemoveAyah => 'Buang muat turun';
+
+  @override
+  String get murattalDownloadSurah => 'Muat turun surah ini';
+
+  @override
+  String murattalDownloading(int done, int total) {
+    return 'Memuat turun $done/$total';
+  }
+
+  @override
+  String get murattalDeleteDownloads => 'Buang muat turun';
+
+  @override
+  String murattalDeleteDownloadsConfirm(String name) {
+    return 'Buang semua audio dimuat turun untuk $name?';
+  }
+
+  @override
+  String get murattalRepeat => 'Ulang';
+
+  @override
+  String get murattalRepeatOff => 'Mati';
+
+  @override
+  String get murattalRepeatAyah => 'Ayat';
+
+  @override
+  String get murattalRepeatRange => 'Julat';
+
+  @override
+  String get murattalRangeFrom => 'Dari';
+
+  @override
+  String get murattalRangeTo => 'Hingga';
+
+  @override
   String get khatamPlanner => 'Sasaran khatam';
 
   @override

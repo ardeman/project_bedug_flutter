@@ -2106,6 +2106,90 @@ abstract class AppLocalizations {
   /// **'Jeda murattal'**
   String get murattalPause;
 
+  /// No description provided for @murattalStorage.
+  ///
+  /// In id, this message translates to:
+  /// **'Unduhan murattal'**
+  String get murattalStorage;
+
+  /// No description provided for @murattalStorageEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada murattal yang diunduh. Unduh ayat atau surah dari lembar ayat.'**
+  String get murattalStorageEmpty;
+
+  /// No description provided for @murattalDownloadAyah.
+  ///
+  /// In id, this message translates to:
+  /// **'Unduh ayat'**
+  String get murattalDownloadAyah;
+
+  /// No description provided for @murattalRemoveAyah.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus unduhan'**
+  String get murattalRemoveAyah;
+
+  /// No description provided for @murattalDownloadSurah.
+  ///
+  /// In id, this message translates to:
+  /// **'Unduh surah ini'**
+  String get murattalDownloadSurah;
+
+  /// No description provided for @murattalDownloading.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengunduh {done}/{total}'**
+  String murattalDownloading(int done, int total);
+
+  /// No description provided for @murattalDeleteDownloads.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus unduhan'**
+  String get murattalDeleteDownloads;
+
+  /// No description provided for @murattalDeleteDownloadsConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus semua audio terunduh untuk {name}?'**
+  String murattalDeleteDownloadsConfirm(String name);
+
+  /// No description provided for @murattalRepeat.
+  ///
+  /// In id, this message translates to:
+  /// **'Ulangi'**
+  String get murattalRepeat;
+
+  /// No description provided for @murattalRepeatOff.
+  ///
+  /// In id, this message translates to:
+  /// **'Mati'**
+  String get murattalRepeatOff;
+
+  /// No description provided for @murattalRepeatAyah.
+  ///
+  /// In id, this message translates to:
+  /// **'Ayat'**
+  String get murattalRepeatAyah;
+
+  /// No description provided for @murattalRepeatRange.
+  ///
+  /// In id, this message translates to:
+  /// **'Rentang'**
+  String get murattalRepeatRange;
+
+  /// No description provided for @murattalRangeFrom.
+  ///
+  /// In id, this message translates to:
+  /// **'Dari'**
+  String get murattalRangeFrom;
+
+  /// No description provided for @murattalRangeTo.
+  ///
+  /// In id, this message translates to:
+  /// **'Sampai'**
+  String get murattalRangeTo;
+
   /// No description provided for @khatamPlanner.
   ///
   /// In id, this message translates to:

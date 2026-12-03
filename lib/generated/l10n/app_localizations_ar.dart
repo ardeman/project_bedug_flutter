@@ -1132,6 +1132,53 @@ class AppLocalizationsAr extends AppLocalizations {
   String get murattalPause => 'إيقاف المرتل مؤقتًا';
 
   @override
+  String get murattalStorage => 'تنزيلات المرتل';
+
+  @override
+  String get murattalStorageEmpty =>
+      'لا توجد تنزيلات للمرتل بعد. نزّل آية أو سورة من ورقة الآية.';
+
+  @override
+  String get murattalDownloadAyah => 'تنزيل الآية';
+
+  @override
+  String get murattalRemoveAyah => 'حذف التنزيل';
+
+  @override
+  String get murattalDownloadSurah => 'تنزيل هذه السورة';
+
+  @override
+  String murattalDownloading(int done, int total) {
+    return 'جارٍ التنزيل $done/$total';
+  }
+
+  @override
+  String get murattalDeleteDownloads => 'حذف التنزيلات';
+
+  @override
+  String murattalDeleteDownloadsConfirm(String name) {
+    return 'حذف كل الصوت المنزّل لـ $name؟';
+  }
+
+  @override
+  String get murattalRepeat => 'تكرار';
+
+  @override
+  String get murattalRepeatOff => 'إيقاف';
+
+  @override
+  String get murattalRepeatAyah => 'آية';
+
+  @override
+  String get murattalRepeatRange => 'نطاق';
+
+  @override
+  String get murattalRangeFrom => 'من';
+
+  @override
+  String get murattalRangeTo => 'إلى';
+
+  @override
   String get khatamPlanner => 'خطة الختمة';
 
   @override

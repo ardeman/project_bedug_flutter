@@ -39,6 +39,9 @@ import '../dzikir/dzikir.dart';
 import '../infaq/infaq_provider.dart';
 import '../infaq/infaq_screen.dart';
 import '../murattal/murattal.dart';
+import '../murattal/murattal_player.dart';
+import '../murattal/murattal_repeat.dart';
+import '../murattal/murattal_storage_screen.dart';
 import 'settings_section.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -72,7 +75,7 @@ class SettingsScreen extends ConsumerWidget {
           ],
           onChanged: ref.read(dzikirCollectionIdProvider.notifier).select,
         ),
-      if (murattalCatalog case final catalog?)
+      if (murattalCatalog case final catalog?) ...[
         _ChoiceTile<String>(
           icon: Icons.record_voice_over_outlined,
           title: l10n.murattalReciter,
@@ -91,6 +94,37 @@ class SettingsScreen extends ConsumerWidget {
           ],
           onChanged: ref.read(murattalReciterIdProvider.notifier).select,
         ),
+        _ChoiceTile<MurattalRepeat>(
+          icon: Icons.repeat,
+          title: l10n.murattalRepeat,
+          value: ref.watch(murattalPlayerProvider.select((s) => s.repeat)),
+          options: [
+            GlassMenuOption(
+              value: MurattalRepeat.off,
+              label: l10n.murattalRepeatOff,
+            ),
+            GlassMenuOption(
+              value: MurattalRepeat.ayah,
+              label: l10n.murattalRepeatAyah,
+            ),
+            GlassMenuOption(
+              value: MurattalRepeat.range,
+              label: l10n.murattalRepeatRange,
+            ),
+          ],
+          onChanged: ref.read(murattalPlayerProvider.notifier).setRepeat,
+        ),
+        PlatformListTile(
+          leading: Icon(Icons.storage_outlined, color: AppColors.accentOf(ctx)),
+          title: Text(l10n.murattalStorage),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(ctx).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const MurattalStorageScreen(),
+            ),
+          ),
+        ),
+      ],
     ];
 
     final sections = [

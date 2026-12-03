@@ -11,7 +11,9 @@ import '../../core/design/platform_design.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../murattal/murattal.dart';
+import '../murattal/murattal_download.dart';
 import '../murattal/murattal_player.dart';
+import '../murattal/murattal_repeat.dart';
 import 'khatam.dart';
 import 'quran.dart';
 
@@ -107,6 +109,12 @@ class _AyahSheet extends ConsumerWidget {
         ? ref.watch(murattalPlayerProvider)
         : MurattalPlayerState.idle;
     final murattalHere = murattal.ayah == ayah;
+    final downloaded = murattalOn
+        ? ref.watch(murattalAyahDownloadedProvider(ayah)).value ?? false
+        : false;
+    final downloadProgress = murattalOn
+        ? ref.watch(murattalDownloadProgressProvider)
+        : MurattalDownloadProgress.idle;
     final translation = this.translation;
     final ayahCount = index.surah(ayah.surah).ayahCount;
     return ListView(
@@ -168,6 +176,44 @@ class _AyahSheet extends ConsumerWidget {
                     .read(murattalPlayerProvider.notifier)
                     .toggle(ayah, ayahCount: ayahCount),
               ),
+            if (murattalOn)
+              _SheetButton(
+                icon: downloaded
+                    ? Icons.download_done
+                    : Icons.download_outlined,
+                label: downloaded
+                    ? l10n.murattalRemoveAyah
+                    : l10n.murattalDownloadAyah,
+                onPressed: downloadProgress.active
+                    ? null
+                    : () {
+                        final controller = ref.read(
+                          murattalDownloadControllerProvider,
+                        );
+                        if (downloaded) {
+                          controller.deleteAyah(ayah);
+                        } else {
+                          controller.downloadAyah(ayah);
+                        }
+                      },
+              ),
+            if (murattalOn)
+              _SheetButton(
+                icon: Icons.cloud_download_outlined,
+                label:
+                    downloadProgress.active &&
+                        downloadProgress.surah == ayah.surah
+                    ? l10n.murattalDownloading(
+                        downloadProgress.done,
+                        downloadProgress.total,
+                      )
+                    : l10n.murattalDownloadSurah,
+                onPressed: downloadProgress.active
+                    ? null
+                    : () => ref
+                          .read(murattalDownloadControllerProvider)
+                          .downloadSurah(ayah.surah, ayahCount: ayahCount),
+              ),
             _SheetButton(
               icon: bookmarked ? Icons.bookmark : Icons.bookmark_border,
               label: bookmarked
@@ -184,6 +230,119 @@ class _AyahSheet extends ConsumerWidget {
                     ref.read(khatamProvider.notifier).markRead(ayah),
               ),
           ],
+        ),
+        if (murattalOn) ...[
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            l10n.murattalRepeat,
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          PlatformSegmentedControl<MurattalRepeat>(
+            segments: {
+              MurattalRepeat.off: l10n.murattalRepeatOff,
+              MurattalRepeat.ayah: l10n.murattalRepeatAyah,
+              MurattalRepeat.range: l10n.murattalRepeatRange,
+            },
+            value: murattal.repeat,
+            onChanged: (value) =>
+                ref.read(murattalPlayerProvider.notifier).setRepeat(value),
+          ),
+          if (murattal.repeat == MurattalRepeat.range) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Row(
+              children: [
+                Expanded(
+                  child: _AyahNumberPicker(
+                    label: l10n.murattalRangeFrom,
+                    value: murattal.rangeStart.clamp(1, ayahCount),
+                    max: ayahCount,
+                    onChanged: (start) => ref
+                        .read(murattalPlayerProvider.notifier)
+                        .setRange(
+                          start: start,
+                          end: murattal.rangeEnd < start
+                              ? start
+                              : murattal.rangeEnd.clamp(1, ayahCount),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: _AyahNumberPicker(
+                    label: l10n.murattalRangeTo,
+                    value: murattal.rangeEnd.clamp(
+                      murattal.rangeStart.clamp(1, ayahCount),
+                      ayahCount,
+                    ),
+                    max: ayahCount,
+                    min: murattal.rangeStart.clamp(1, ayahCount),
+                    onChanged: (end) => ref
+                        .read(murattalPlayerProvider.notifier)
+                        .setRange(
+                          start: murattal.rangeStart.clamp(1, ayahCount),
+                          end: end,
+                        ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ],
+    );
+  }
+}
+
+class _AyahNumberPicker extends StatelessWidget {
+  final String label;
+  final int value;
+  final int max;
+  final int min;
+  final ValueChanged<int> onChanged;
+
+  const _AyahNumberPicker({
+    required this.label,
+    required this.value,
+    required this.max,
+    required this.onChanged,
+    this.min = 1,
+  });
+
+  @override
+  Widget build(BuildContext ctx) {
+    final theme = Theme.of(ctx);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          label,
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xxs),
+        InputDecorator(
+          decoration: const InputDecoration(
+            isDense: true,
+            border: OutlineInputBorder(),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<int>(
+              value: value.clamp(min, max),
+              isExpanded: true,
+              isDense: true,
+              items: [
+                for (var n = min; n <= max; n++)
+                  DropdownMenuItem(value: n, child: Text('$n')),
+              ],
+              onChanged: (n) {
+                if (n != null) onChanged(n);
+              },
+            ),
+          ),
         ),
       ],
     );
@@ -269,7 +428,7 @@ class _GlassAyahPanel extends StatelessWidget {
 class _SheetButton extends StatelessWidget {
   final IconData icon;
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   const _SheetButton({
     required this.icon,

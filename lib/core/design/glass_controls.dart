@@ -214,7 +214,7 @@ class AdaptiveSpinner extends StatelessWidget {
 class GlassPillButton extends StatelessWidget {
   final IconData icon;
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   const GlassPillButton({
     super.key,
