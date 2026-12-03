@@ -66,6 +66,8 @@ These come from real crashes and broken UI.
 - **Platform folders** (`android/`, `ios/`, `macos/`, etc.) are mostly generated. Edit them only for platform config (window chrome, permissions, deployment targets, app ID). Never edit `**/GeneratedPluginRegistrant.*`, `ios/Flutter/Generated.xcconfig` or anything under `build/` or `.dart_tool/`.
 - **App identity:** don't change the package name `bedug` or the ID `com.ardeman.bedug` without being asked. The display name is `Bedug` and the publisher is `Ardeman` on every platform.
 - **Version:** bump `version:` in `pubspec.yaml` only when asked; see `docs/releasing.md` for the build number.
+- **App Store metadata (2.3.10):** never name Android, Google Play, Windows, Linux, GitHub or other non-Apple stores in App Store listing copy (description, What's New, promo text). Prefer an `apple` changelog field; never paste Play Console text into App Store Connect. See `docs/releasing.md`.
+- **Apple location permission (5.1.1(iv)):** the pre-permission rationale must only Continue into the system prompt — no “Not now” / dismiss-to-skip on Apple location.
 
 ## Keeping docs current
 

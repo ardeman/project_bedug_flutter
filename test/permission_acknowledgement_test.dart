@@ -94,7 +94,10 @@ void main() {
       expect(await location, isTrue);
       expect(tester.takeException(), isNull);
     },
-    variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+    variant: const TargetPlatformVariant({
+      TargetPlatform.iOS,
+      TargetPlatform.macOS,
+    }),
   );
 
   testWidgets('Apple notifications can still be declined with Not now', (
@@ -111,5 +114,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(await notifications, isFalse);
     expect(tester.takeException(), isNull);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+  }, variant: const TargetPlatformVariant({
+    TargetPlatform.iOS,
+    TargetPlatform.macOS,
+  }));
 }

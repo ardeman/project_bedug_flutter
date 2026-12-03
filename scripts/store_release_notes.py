@@ -21,6 +21,7 @@ run rather than dropping changes.
 --check writes nothing and fails if a file is missing or out of date.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -34,6 +35,14 @@ PLAY_TAGS = {**LOCALES, "ms": "ms-MY"}
 ORDER = ("new", "improved", "fixed")
 PLAY_LIMIT = 500
 APP_STORE_LIMIT = 4000
+# App Store customer-facing copy must not name other platforms/stores
+# (Guideline 2.3.10). Keep in sync with test/app_store_metadata_test.dart.
+# "Windows"/"Linux" stay case-sensitive ((?-i)) so UI "windows" is allowed.
+_OTHER_PLATFORM = re.compile(
+    r"(?i)\b(?:android|google\s*play|play\s*store|play\s*console|"
+    r"flathub|microsoft\s*store|github)\b"
+    r"|(?-i:\b(?:Windows|Linux)\b)"
+)
 
 
 def release(version):
@@ -72,6 +81,13 @@ def notes(r):
         tag = PLAY_TAGS[lang]
         play.append(f"<{tag}>\n{body}\n</{tag}>")
         apple = bullets(apple_changes, lang, "apple", APP_STORE_LIMIT, "App Store")
+        hit = _OTHER_PLATFORM.search(apple)
+        if hit:
+            sys.exit(
+                f"App Store notes in {lang} mention {hit.group(0)!r} "
+                "(Guideline 2.3.10). Use a change's \"apple\" text without "
+                "other platforms or stores."
+            )
         files[f"store/app_store/{locale}/release_notes.txt"] = apple + "\n"
     files[f"store/google_play/release_notes/{r['version']}.txt"] = "\n".join(play) + "\n"
     return files
