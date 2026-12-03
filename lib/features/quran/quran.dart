@@ -308,6 +308,32 @@ class QuranReadingNotifier extends Notifier<QuranReading> {
     state = state.copyWith(pageMode: pageMode);
     await _prefs.setBool(_kPageMode, pageMode);
   }
+
+  /// Last-read and bookmarks for a worship backup (excludes UI prefs).
+  ({AyahRef? lastRead, List<AyahRef> bookmarks}) exportWorship() =>
+      (lastRead: state.lastRead, bookmarks: state.bookmarks);
+
+  /// Replaces last-read and bookmarks; keeps text scale and page mode.
+  Future<void> applyWorshipBackup({
+    required AyahRef? lastRead,
+    required List<AyahRef> bookmarks,
+  }) async {
+    state = QuranReading(
+      lastRead: lastRead,
+      bookmarks: List.unmodifiable(bookmarks),
+      textScale: state.textScale,
+      pageMode: state.pageMode,
+    );
+    if (lastRead == null) {
+      await _prefs.remove(_kLastRead);
+    } else {
+      await _prefs.setString(_kLastRead, lastRead.toString());
+    }
+    await _prefs.setStringList(
+      _kBookmarks,
+      bookmarks.map((b) => b.toString()).toList(),
+    );
+  }
 }
 
 final quranReadingProvider =

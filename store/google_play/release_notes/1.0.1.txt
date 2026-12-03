@@ -1,84 +1,88 @@
 <id>
+• Cadangan ibadah.
 • Masjid terdekat.
 • Audio murattal.
 • Emas spot untuk zakat.
 • Kalender KHGT & Diyanet.
 • Tab Kalender Hijriah.
-• Widget utama transparan.
-• Jadwal salat Android Auto.
+• Widget transparan.
+• Jadwal Android Auto.
 • Cek pembaruan saat dibuka.
 • Panduan aplikasi.
 • Yang Baru dan pembaruan.
 • Hijriah bawaan: MABIMS.
-• Ikon Subuh seragam.
+• Ikon Subuh.
 • Lokasi ikut bahasa.
-• Tombol tampilan Quran tetap.
-• Lokasi ditolak → pengaturan.
+• Tampilan Quran tetap.
+• Lokasi → pengaturan.
 • Lanjut buka setelan notif.
 • Sakelar notif ikut sistem.
-• Pengingat lewat tak menumpuk.
-• Countdown stabil setelah zona.
+• Pengingat tak menumpuk.
+• Countdown setelah zona.
 </id>
 <en-US>
+• Worship backup file.
 • Nearby mosques.
 • Murattal audio.
 • Spot gold for zakat.
 • KHGT & Diyanet calendars.
 • New Hijri Calendar tab.
-• Transparent home widgets.
-• Android Auto prayer times.
+• Transparent widgets.
+• Android Auto times.
 • Update check on launch.
 • Guided app tour.
 • What's New and updates.
 • Default Hijri: MABIMS.
 • Matching Subuh icons.
 • Location follows language.
-• Quran view switch stays put.
+• Quran view stays put.
 • Denied location → settings.
-• Continue opens notif settings.
+• Continue → notif settings.
 • Notif switches follow OS.
 • Missed notifs don't stack.
 • Stable countdown after TZ.
 </en-US>
 <ms-MY>
+• Sandaran ibadah.
 • Masjid berdekatan.
 • Audio murattal.
 • Emas spot untuk zakat.
 • Takwim KHGT & Diyanet.
 • Tab Kalendar Hijrah.
-• Widget utama telus.
-• Waktu solat Android Auto.
+• Widget telus.
+• Waktu Android Auto.
 • Semak kemas kini bila dibuka.
 • Panduan aplikasi.
 • Apa Baharu dan kemas kini.
 • Hijrah lalai: MABIMS.
-• Ikon Subuh seragam.
+• Ikon Subuh.
 • Lokasi ikut bahasa.
-• Butang paparan Quran kekal.
-• Lokasi ditolak → tetapan.
+• Paparan Quran kekal.
+• Lokasi → tetapan.
 • Teruskan buka tetapan notif.
 • Suis notif ikut sistem.
-• Peringatan lepas tak bertimbun.
-• Detik stabil selepas zon.
+• Peringatan tak bertimbun.
+• Detik selepas zon.
 </ms-MY>
 <ar>
+• نسخة العبادة.
 • مساجد قريبة.
 • تلاوة مرتلة.
 • ذهب فوري للزكاة.
-• تقويم KHGT وDiyanet.
+• تقويم KHGT وديانت.
 • تبويب التقويم الهجري.
-• أدوات رئيسية شفافة.
-• أوقات صلاة Android Auto.
+• أدوات شفافة.
+• أوقات Android Auto.
 • تحقق من التحديث عند الفتح.
 • جولة في التطبيق.
 • ما الجديد والتحديثات.
 • الهجري افتراضيًا: MABIMS.
-• أيقونات الفجر موحدة.
+• أيقونات الفجر.
 • الموقع يتبع اللغة.
-• زر عرض القرآن ثابت.
-• رفض الموقع → الإعدادات.
+• عرض القرآن ثابت.
+• الموقع → الإعدادات.
 • متابعة تفتح الإشعارات.
 • مفاتيح الإشعار تتبع النظام.
-• التذكيرات الفائتة لا تتراكم.
-• عد تنازلي مستقر بعد المنطقة.
+• تذكيرات فائتة بلا تراكم.
+• عدّ بعد المنطقة.
 </ar>

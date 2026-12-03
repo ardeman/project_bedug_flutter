@@ -29,14 +29,67 @@
   "mock": {
     "label": "Bedug menampilkan jadwal salat hari ini di {place}, dengan {next} sebagai salat berikutnya",
     "place": "Jakarta",
-    "times": ["04:05", "11:36", "14:54", "17:47", "18:59"],
+    "times": [
+      "04:05",
+      "11:36",
+      "14:54",
+      "17:47",
+      "18:59"
+    ],
     "up_next": "Selanjutnya",
     "obligatory": "Salat wajib",
-    "tabs": ["Waktu Salat", "Ibadah", "Al-Qur'an", "Pengaturan"],
-    "weekdays_short": ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"],
-    "weekdays": ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"],
-    "months": ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"],
-    "months_short": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+    "tabs": [
+      "Waktu Salat",
+      "Ibadah",
+      "Al-Qur'an",
+      "Pengaturan"
+    ],
+    "weekdays_short": [
+      "Min",
+      "Sen",
+      "Sel",
+      "Rab",
+      "Kam",
+      "Jum",
+      "Sab"
+    ],
+    "weekdays": [
+      "Minggu",
+      "Senin",
+      "Selasa",
+      "Rabu",
+      "Kamis",
+      "Jumat",
+      "Sabtu"
+    ],
+    "months": [
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober",
+      "November",
+      "Desember"
+    ],
+    "months_short": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "Mei",
+      "Jun",
+      "Jul",
+      "Agu",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Des"
+    ],
     "date_format": "{weekday}, {day} {month}",
     "hijri_format": "{day} {month} {year} H"
   },
@@ -164,7 +217,10 @@
     },
     "github": {
       "name": "GitHub",
-      "devices": ["Windows 10 dan 11 · Linux", "APK Android"]
+      "devices": [
+        "Windows 10 dan 11 · Linux",
+        "APK Android"
+      ]
     }
   },
   "infaq": {
@@ -195,15 +251,17 @@
         "body": "Temukan masjid di sekitarmu."
       },
       {
-        "title": "Cadangan dan sinkronisasi",
-        "body": "Cadangan opsional untuk penanda dan riwayat bacaanmu di semua perangkat."
-      },
-      {
         "title": "Pengingat di Windows dan Linux",
         "body": "Pengingat salat di desktop belakangan, jika pengguna meminta — ponsel dan Mac sudah punya."
       }
     ],
-    "follow": "Ikuti perkembangannya di <a href=\"{repo}\">GitHub</a>."
+    "follow": "Ikuti perkembangannya di <a href=\"{repo}\">GitHub</a>.",
+    "items": [
+      {
+        "title": "Cadangan",
+        "body": "Ekspor dan impor berkas JSON penanda Al-Qur'an, posisi terakhir dibaca, dan rencana khatam antarpangkat. Tanpa akun."
+      }
+    ]
   },
   "footer_tagline": "Pengingat salat, seperti bedug di kampung halamanmu.",
   "footer_label": "Kaki halaman",
@@ -222,7 +280,7 @@
     "summary": [
       "Tanpa akun, tanpa pendaftaran, dan tanpa server akun Bedug.",
       "Lokasimu digunakan di perangkatmu untuk menghitung jadwal salat dan kiblat; Masjid terdekat mengirimkannya hanya saat layar itu dibuka.",
-      "Pengaturan, penanda, kemajuan bacaan dan catatan puasamu hanya disimpan di perangkatmu.",
+      "Pengaturan, penanda, kemajuan bacaan dan catatan puasamu hanya disimpan di perangkatmu; kamu bisa mengekspor berkas cadangan ibadah sendiri.",
       "Bedug tidak menampilkan iklan dan tidak memakai SDK iklan atau analitik.",
       "Situs web ini tidak memakai cookie maupun pelacakan; situs ini hanya menghitung kunjungan ke beranda menurut asalnya."
     ],
@@ -233,7 +291,7 @@
           "<strong>Lokasi.</strong> Saat deteksi otomatis aktif, Bedug meminta lokasi dari perangkatmu untuk menghitung jadwal salat dan arah kiblat. Untuk fitur itu koordinat tetap di perangkatmu dan tidak dikirim kepada kami. Untuk menampilkan nama kotamu, Bedug memakai layanan geocoding bawaan perangkat, yang mengirim koordinat ke Apple (di iOS dan macOS) atau Google (di Android); lihat kebijakan privasi <a href=\"{apple_privacy}\">Apple</a> dan <a href=\"{google_privacy}\">Google</a>. Jika kamu mematikan deteksi otomatis dan memilih kota, Bedug tidak memakai GPS.",
           "<strong>Masjid terdekat.</strong> Saat kamu membuka Masjid terdekat, Bedug mengirim koordinat lokasi salat (GPS atau kota yang kamu pilih) ke bedug.ardeman.com, yang menanyakan OpenStreetMap Overpass untuk tempat ibadah Muslim di sekitarnya dan mengembalikan daftar singkat. Bedug tidak menyimpan koordinat itu selain untuk melayani permintaan tersebut. Membuka sebuah masjid akan membuka aplikasi peta di perangkatmu. Data peta © kontributor OpenStreetMap di bawah ODbL; lihat <a href=\"https://osmfoundation.org/wiki/Privacy_Policy\">kebijakan privasi OSM Foundation</a>. Kamu bisa menghindarinya dengan tidak membuka Masjid terdekat.",
           "<strong>Kompas.</strong> Kompas kiblat membaca sensor arah perangkatmu. Hasilnya hanya digunakan di perangkatmu.",
-          "<strong>Pengaturan dan data ibadahmu.</strong> Metode perhitungan, kota, bahasa, tema dan pilihan notifikasimu, penanda Al-Qur'an, posisi bacaan terakhir dan rencana khatam, serta catatan puasamu disimpan di perangkatmu dan terhapus saat kamu menghapus aplikasi. Kalkulator zakat hanya menyimpan harga emas dan besaran fitrah yang kamu masukkan; harta yang kamu miliki tidak pernah disimpan.",
+          "<strong>Pengaturan dan data ibadahmu.</strong> Metode perhitungan, kota, bahasa, tema dan pilihan notifikasimu, penanda Al-Qur'an, posisi bacaan terakhir dan rencana khatam, serta catatan puasamu disimpan di perangkatmu dan terhapus saat kamu menghapus aplikasi. Dari Pengaturan kamu bisa mengekspor penanda, posisi terakhir dibaca dan khatam itu sebagai berkas JSON dan mengimpornya di perangkat lain; Bedug tidak punya akun dan tidak pernah mengunggah berkas itu. Kalkulator zakat hanya menyimpan harga emas dan besaran fitrah yang kamu masukkan; harta yang kamu miliki tidak pernah disimpan.",
           "<strong>Notifikasi.</strong> Pengingat salat, zikir, puasa dan hari besar Hijriah dijadwalkan di perangkatmu. Tidak ada server yang mengirimkannya.",
           "<strong>Widget layar utama.</strong> Aplikasi memberikan jadwal salat dan ayat beberapa hari ke depan ke widget-nya di perangkatmu. Data itu tetap di perangkatmu.",
           "<strong>CarPlay dan Android Auto.</strong> Saat ponsel terhubung ke layar mobil, Bedug menampilkan salat berikutnya, hitung mundur, dan jadwal hari ini dari jadwal di perangkat yang sama dengan widget. Tidak ada yang dikirim keluar perangkat untuk itu."
@@ -257,7 +315,9 @@
       },
       {
         "heading": "Anak-anak",
-        "body": ["Bedug tidak ditujukan untuk anak di bawah 13 tahun, dan kami tidak dengan sengaja mengumpulkan data dari mereka."]
+        "body": [
+          "Bedug tidak ditujukan untuk anak di bawah 13 tahun, dan kami tidak dengan sengaja mengumpulkan data dari mereka."
+        ]
       },
       {
         "heading": "Pilihanmu",
@@ -267,11 +327,15 @@
       },
       {
         "heading": "Perubahan",
-        "body": ["Jika kebijakan ini berubah, kami akan memperbarui halaman ini dan tanggal berlakunya di bagian atas."]
+        "body": [
+          "Jika kebijakan ini berubah, kami akan memperbarui halaman ini dan tanggal berlakunya di bagian atas."
+        ]
       },
       {
         "heading": "Kontak",
-        "body": ["Ada pertanyaan tentang kebijakan ini? Buka issue di <a href=\"{issues}\">GitHub</a>."]
+        "body": [
+          "Ada pertanyaan tentang kebijakan ini? Buka issue di <a href=\"{issues}\">GitHub</a>."
+        ]
       }
     ]
   },
@@ -356,6 +420,19 @@
       "improved": "Ditingkatkan",
       "fixed": "Diperbaiki"
     },
-    "months": ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
+    "months": [
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober",
+      "November",
+      "Desember"
+    ]
   }
 }

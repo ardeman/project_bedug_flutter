@@ -1098,6 +1098,72 @@ abstract class AppLocalizations {
   /// **'Cara Bedug menangani datamu'**
   String get privacyPolicySubtitle;
 
+  /// No description provided for @backup.
+  ///
+  /// In id, this message translates to:
+  /// **'Cadangan'**
+  String get backup;
+
+  /// No description provided for @backupSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ekspor atau pulihkan penanda buku dan progres bacaan'**
+  String get backupSubtitle;
+
+  /// No description provided for @backupIntro.
+  ///
+  /// In id, this message translates to:
+  /// **'Ekspor berkas JSON berisi penanda buku Al-Qur\'an, posisi terakhir dibaca, dan rencana khatam, lalu impor di perangkat lain. Bedug tidak punya akun; berkasnya tetap milik Anda.'**
+  String get backupIntro;
+
+  /// No description provided for @backupExport.
+  ///
+  /// In id, this message translates to:
+  /// **'Ekspor cadangan'**
+  String get backupExport;
+
+  /// No description provided for @backupImport.
+  ///
+  /// In id, this message translates to:
+  /// **'Impor cadangan'**
+  String get backupImport;
+
+  /// No description provided for @backupImportConfirmTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti data ibadah?'**
+  String get backupImportConfirmTitle;
+
+  /// No description provided for @backupImportConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Impor mengganti penanda buku, posisi terakhir dibaca, dan rencana khatam di perangkat ini. Ukuran teks dan mode halaman tidak berubah.'**
+  String get backupImportConfirm;
+
+  /// No description provided for @backupImportAction.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti'**
+  String get backupImportAction;
+
+  /// No description provided for @backupExportDone.
+  ///
+  /// In id, this message translates to:
+  /// **'Cadangan siap dibagikan.'**
+  String get backupExportDone;
+
+  /// No description provided for @backupImportDone.
+  ///
+  /// In id, this message translates to:
+  /// **'Data ibadah dipulihkan.'**
+  String get backupImportDone;
+
+  /// No description provided for @backupImportFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Berkas itu bukan cadangan ibadah Bedug.'**
+  String get backupImportFailed;
+
   /// No description provided for @changelogUnreleased.
   ///
   /// In id, this message translates to:

@@ -7,6 +7,37 @@
         {
           "type": "new",
           "text": {
+            "en": "Settings → Backup exports and imports a JSON file of Quran bookmarks, last-read position and khatam plan between devices, with no account.",
+            "id": "Pengaturan → Cadangan mengekspor dan mengimpor berkas JSON penanda Al-Qur'an, posisi terakhir dibaca, dan rencana khatam antarpangkat, tanpa akun.",
+            "ms": "Tetapan → Sandaran mengeksport dan mengimport fail JSON penanda buku Al-Quran, kedudukan bacaan terakhir dan pelan khatam antara peranti, tanpa akaun.",
+            "ar": "الإعدادات → النسخة الاحتياطية تصدّر وتستورد ملف JSON لعلامات القرآن وموضع آخر قراءة وخطة الختمة بين الأجهزة بلا حساب."
+          },
+          "store": {
+            "en": "Worship backup file.",
+            "id": "Cadangan ibadah.",
+            "ms": "Sandaran ibadah.",
+            "ar": "نسخة العبادة."
+          }
+        },
+        {
+          "type": "new",
+          "platforms": ["windows", "linux"],
+          "text": {
+            "en": "Windows and Linux release builds can redeem Bedug infaq codes from the live Dahlunas shop.",
+            "id": "Rilis Windows dan Linux dapat menebus kode infak Bedug dari toko Dahlunas yang sudah live.",
+            "ms": "Binaan keluaran Windows dan Linux boleh menebus kod infak Bedug dari kedai Dahlunas yang sudah live.",
+            "ar": "إصدارات ويندوز ولينكس يمكنها استرداد رموز إنفاق بدوق من متجر Dahlunas المباشر."
+          },
+          "store": {
+            "en": "Dahlunas infaq codes.",
+            "id": "Kode infak Dahlunas.",
+            "ms": "Kod infak Dahlunas.",
+            "ar": "رموز إنفاق Dahlunas."
+          }
+        },
+        {
+          "type": "new",
+          "text": {
             "en": "Nearby mosques lists Muslim places of worship around your prayer location from OpenStreetMap, and opens each in your maps app.",
             "id": "Masjid terdekat menampilkan tempat ibadah Muslim di sekitar lokasi salat dari OpenStreetMap, dan membuka masing-masing di aplikasi peta.",
             "ms": "Masjid berdekatan menyenaraikan tempat ibadah Muslim di sekitar lokasi solat daripada OpenStreetMap, dan membuka setiap satu dalam aplikasi peta.",
@@ -46,7 +77,7 @@
             "en": "Location follows language.",
             "id": "Lokasi ikut bahasa.",
             "ms": "Lokasi ikut bahasa.",
-            "ar": "الموقع يتبع اللغة."
+            "ar": "الموقع يتبع اللغة." 
           }
         },
         {
@@ -76,7 +107,7 @@
             "en": "KHGT & Diyanet calendars.",
             "id": "Kalender KHGT & Diyanet.",
             "ms": "Takwim KHGT & Diyanet.",
-            "ar": "تقويم KHGT وDiyanet."
+            "ar": "تقويم KHGT وديانت."
           }
         },
         {
@@ -119,10 +150,10 @@
             "ar": "يمكن لأداتي الصلاة ورمضان على الشاشة الرئيسية استخدام خلفية شفافة لتظهر خلفية الشاشة من خلالها."
           },
           "store": {
-            "en": "Transparent home widgets.",
-            "id": "Widget utama transparan.",
-            "ms": "Widget utama telus.",
-            "ar": "أدوات رئيسية شفافة."
+            "en": "Transparent widgets.",
+            "id": "Widget transparan.",
+            "ms": "Widget telus.",
+            "ar": "أدوات شفافة."
           }
         },
         {
@@ -138,10 +169,10 @@
             "ar": "يعرض CarPlay وAndroid Auto الصلاة التالية وعدًّا تنازليًا وأوقات اليوم وإمساك/إفطار رمضان عند الحاجة (نموذج أولي؛ إدراج السيارة في المتجر ينتظر موافقة الفئة)."
           },
           "store": {
-            "en": "Android Auto prayer times.",
-            "id": "Jadwal salat Android Auto.",
-            "ms": "Waktu solat Android Auto.",
-            "ar": "أوقات صلاة Android Auto."
+            "en": "Android Auto times.",
+            "id": "Jadwal Android Auto.",
+            "ms": "Waktu Android Auto.",
+            "ar": "أوقات Android Auto."
           },
           "apple": {
             "en": "CarPlay shows the next prayer, a countdown, today's times, and Ramadan imsak/iftar when relevant (prototype; CarPlay listing needs Apple category approval).",
@@ -159,10 +190,10 @@
             "ar": "يبقى زر تبديل عرض القرآن على الحافة الخارجية، فلا يصيب الضغط الثاني بعد مغادرة وضع الصفحات زر تكبير النص سهوًا."
           },
           "store": {
-            "en": "Quran view switch stays put.",
-            "id": "Tombol tampilan Quran tetap.",
-            "ms": "Butang paparan Quran kekal.",
-            "ar": "زر عرض القرآن ثابت."
+            "en": "Quran view stays put.",
+            "id": "Tampilan Quran tetap.",
+            "ms": "Paparan Quran kekal.",
+            "ar": "عرض القرآن ثابت."
           }
         },
         {
@@ -282,9 +313,9 @@
           },
           "store": {
             "en": "Denied location → settings.",
-            "id": "Lokasi ditolak → pengaturan.",
-            "ms": "Lokasi ditolak → tetapan.",
-            "ar": "رفض الموقع → الإعدادات."
+            "id": "Lokasi → pengaturan.",
+            "ms": "Lokasi → tetapan.",
+            "ar": "الموقع → الإعدادات."
           }
         },
         {
@@ -296,7 +327,7 @@
             "ar": "إذا كانت الإشعارات متوقفة في إعدادات النظام، يؤدي اختيار متابعة الآن إلى فتح إعدادات إشعارات Bedug."
           },
           "store": {
-            "en": "Continue opens notif settings.",
+            "en": "Continue → notif settings.",
             "id": "Lanjut buka setelan notif.",
             "ms": "Teruskan buka tetapan notif.",
             "ar": "متابعة تفتح الإشعارات."
@@ -360,9 +391,9 @@
           },
           "store": {
             "en": "Missed notifs don't stack.",
-            "id": "Pengingat lewat tak menumpuk.",
-            "ms": "Peringatan lepas tak bertimbun.",
-            "ar": "التذكيرات الفائتة لا تتراكم."
+            "id": "Pengingat tak menumpuk.",
+            "ms": "Peringatan tak bertimbun.",
+            "ar": "تذكيرات فائتة بلا تراكم."
           }
         },
         {
@@ -375,9 +406,9 @@
           },
           "store": {
             "en": "Matching Subuh icons.",
-            "id": "Ikon Subuh seragam.",
-            "ms": "Ikon Subuh seragam.",
-            "ar": "أيقونات الفجر موحدة."
+            "id": "Ikon Subuh.",
+            "ms": "Ikon Subuh.",
+            "ar": "أيقونات الفجر."
           }
         },
         {
@@ -522,9 +553,9 @@
           },
           "store": {
             "en": "Stable countdown after TZ.",
-            "id": "Countdown stabil setelah zona.",
-            "ms": "Detik stabil selepas zon.",
-            "ar": "عد تنازلي مستقر بعد المنطقة."
+            "id": "Countdown setelah zona.",
+            "ms": "Detik selepas zon.",
+            "ar": "عدّ بعد المنطقة."
           }
         },
         {

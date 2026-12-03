@@ -36,6 +36,7 @@ import '../changelog/changelog.dart';
 import '../changelog/whats_new_screen.dart';
 import '../tour/app_tour_provider.dart';
 import '../dzikir/dzikir.dart';
+import '../backup/backup_screen.dart';
 import '../infaq/infaq_provider.dart';
 import '../infaq/infaq_screen.dart';
 import '../murattal/murattal.dart';
@@ -361,6 +362,18 @@ class SettingsScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(ctx).push(
               MaterialPageRoute<void>(builder: (_) => const InfaqScreen()),
+            ),
+          ),
+          PlatformListTile(
+            leading: Icon(
+              Icons.backup_outlined,
+              color: AppColors.accentOf(ctx),
+            ),
+            title: Text(l10n.backup),
+            subtitle: Text(l10n.backupSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(ctx).push(
+              MaterialPageRoute<void>(builder: (_) => const BackupScreen()),
             ),
           ),
           PlatformListTile(

@@ -562,6 +562,42 @@ class AppLocalizationsId extends AppLocalizations {
   String get privacyPolicySubtitle => 'Cara Bedug menangani datamu';
 
   @override
+  String get backup => 'Cadangan';
+
+  @override
+  String get backupSubtitle =>
+      'Ekspor atau pulihkan penanda buku dan progres bacaan';
+
+  @override
+  String get backupIntro =>
+      'Ekspor berkas JSON berisi penanda buku Al-Qur\'an, posisi terakhir dibaca, dan rencana khatam, lalu impor di perangkat lain. Bedug tidak punya akun; berkasnya tetap milik Anda.';
+
+  @override
+  String get backupExport => 'Ekspor cadangan';
+
+  @override
+  String get backupImport => 'Impor cadangan';
+
+  @override
+  String get backupImportConfirmTitle => 'Ganti data ibadah?';
+
+  @override
+  String get backupImportConfirm =>
+      'Impor mengganti penanda buku, posisi terakhir dibaca, dan rencana khatam di perangkat ini. Ukuran teks dan mode halaman tidak berubah.';
+
+  @override
+  String get backupImportAction => 'Ganti';
+
+  @override
+  String get backupExportDone => 'Cadangan siap dibagikan.';
+
+  @override
+  String get backupImportDone => 'Data ibadah dipulihkan.';
+
+  @override
+  String get backupImportFailed => 'Berkas itu bukan cadangan ibadah Bedug.';
+
+  @override
   String get changelogUnreleased => 'Belum dirilis';
 
   @override

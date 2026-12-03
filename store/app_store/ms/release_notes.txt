@@ -1,3 +1,4 @@
+• Tetapan → Sandaran mengeksport dan mengimport fail JSON penanda buku Al-Quran, kedudukan bacaan terakhir dan pelan khatam antara peranti, tanpa akaun.
 • Masjid berdekatan menyenaraikan tempat ibadah Muslim di sekitar lokasi solat daripada OpenStreetMap, dan membuka setiap satu dalam aplikasi peta.
 • Murattal (Alafasy dan As-Sudais) boleh dimainkan dari pembaca Al-Quran, dengan muat turun, ulangan, dan kawalan skrin kunci pada telefon, menggunakan audio Quran Foundation.
 • Kalkulator zakat boleh mengisi harga emas segram daripada harga spot semasa, dan anda masih boleh menaip harga semasa luar talian.

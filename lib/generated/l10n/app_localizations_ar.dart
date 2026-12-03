@@ -571,6 +571,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get privacyPolicySubtitle => 'كيف يتعامل بدوق مع بياناتك';
 
   @override
+  String get backup => 'نسخة احتياطية';
+
+  @override
+  String get backupSubtitle => 'تصدير أو استعادة العلامات وتقدّم القراءة';
+
+  @override
+  String get backupIntro =>
+      'صدّر ملف JSON لعلامات القرآن وموضع آخر قراءة وخطة الختمة، ثم استورده على جهاز آخر. بدوق بلا حساب؛ الملف يبقى معك.';
+
+  @override
+  String get backupExport => 'تصدير النسخة';
+
+  @override
+  String get backupImport => 'استيراد النسخة';
+
+  @override
+  String get backupImportConfirmTitle => 'استبدال بيانات العبادة؟';
+
+  @override
+  String get backupImportConfirm =>
+      'الاستيراد يستبدل العلامات وموضع آخر قراءة وخطة الختمة على هذا الجهاز. حجم النص ووضع الصفحات يبقيان كما هما.';
+
+  @override
+  String get backupImportAction => 'استبدال';
+
+  @override
+  String get backupExportDone => 'النسخة جاهزة للمشاركة.';
+
+  @override
+  String get backupImportDone => 'تمت استعادة بيانات العبادة.';
+
+  @override
+  String get backupImportFailed => 'هذا الملف ليس نسخة عبادة لبدوق.';
+
+  @override
   String get changelogUnreleased => 'لم يصدر بعد';
 
   @override

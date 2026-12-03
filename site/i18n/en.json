@@ -29,14 +29,67 @@
   "mock": {
     "label": "Bedug showing today's prayer times in {place}, with {next} up next",
     "place": "Jakarta",
-    "times": ["04:05", "11:36", "14:54", "17:47", "18:59"],
+    "times": [
+      "04:05",
+      "11:36",
+      "14:54",
+      "17:47",
+      "18:59"
+    ],
     "up_next": "Up next",
     "obligatory": "Obligatory prayer",
-    "tabs": ["Prayer Times", "Worship", "Quran", "Settings"],
-    "weekdays_short": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-    "weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-    "months_short": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "tabs": [
+      "Prayer Times",
+      "Worship",
+      "Quran",
+      "Settings"
+    ],
+    "weekdays_short": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "weekdays": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "months_short": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
     "date_format": "{weekday}, {month} {day}",
     "hijri_format": "{day} {month} {year} H"
   },
@@ -164,7 +217,10 @@
     },
     "github": {
       "name": "GitHub",
-      "devices": ["Windows 10 and 11 · Linux", "Android APK"]
+      "devices": [
+        "Windows 10 and 11 · Linux",
+        "Android APK"
+      ]
     }
   },
   "infaq": {
@@ -195,15 +251,17 @@
         "body": "Find the mosques around you."
       },
       {
-        "title": "Backup and sync",
-        "body": "Optional backup of your bookmarks and reading history across your devices."
-      },
-      {
         "title": "Alerts on Windows and Linux",
         "body": "Desktop prayer reminders later, if users ask — phones and the Mac already have them."
       }
     ],
-    "follow": "Follow the work on <a href=\"{repo}\">GitHub</a>."
+    "follow": "Follow the work on <a href=\"{repo}\">GitHub</a>.",
+    "items": [
+      {
+        "title": "Backup",
+        "body": "Export and import a JSON file of your Quran bookmarks, last-read position and khatam plan between devices. No account."
+      }
+    ]
   },
   "footer_tagline": "Your prayer reminder, rooted in Nusantara tradition.",
   "footer_label": "Footer",
@@ -222,7 +280,7 @@
     "summary": [
       "No account, no sign-up, and no Bedug account server.",
       "Your location is used on your device to calculate prayer times and the Qibla; Nearby mosques sends it only when you open that screen.",
-      "Your settings, bookmarks, reading progress and fasting log are stored only on your device.",
+      "Your settings, bookmarks, reading progress and fasting log are stored only on your device; you can optionally export a worship backup file yourself.",
       "Bedug shows no ads and has no ad or analytics SDK.",
       "This website uses no cookies and no tracking; it only counts home-page visits by where they came from."
     ],
@@ -233,7 +291,7 @@
           "<strong>Location.</strong> With auto detect on, Bedug asks your device for its location to calculate prayer times and the Qibla direction. For those features the coordinates stay on your device and are not sent to us. To show your city's name, Bedug uses your device's built-in geocoding service, which sends the coordinates to Apple (on iOS and macOS) or Google (on Android); see the <a href=\"{apple_privacy}\">Apple</a> and <a href=\"{google_privacy}\">Google</a> privacy policies. If you turn auto detect off and pick a city, Bedug doesn't use GPS.",
           "<strong>Nearby mosques.</strong> When you open Nearby mosques, Bedug sends the prayer location's coordinates (GPS or the city you picked) to bedug.ardeman.com, which queries OpenStreetMap Overpass for Muslim places of worship nearby and returns a short list. Bedug does not store those coordinates beyond serving that request. Opening a mosque launches your device's maps app. Map data is © OpenStreetMap contributors under the ODbL; see the <a href=\"https://osmfoundation.org/wiki/Privacy_Policy\">OSM Foundation privacy policy</a>. You can avoid this by not opening Nearby mosques.",
           "<strong>Compass.</strong> The Qibla compass reads your device's heading sensor. The reading is used on your device only.",
-          "<strong>Settings and your worship data.</strong> Your calculation method, city, language, theme and notification choices, your Quran bookmarks, last-read position and khatam plan, and your fasting log are stored on your device and are deleted when you uninstall the app. The zakat calculator saves only the gold price and the fitrah amount you enter; what you own is never stored.",
+          "<strong>Settings and your worship data.</strong> Your calculation method, city, language, theme and notification choices, your Quran bookmarks, last-read position and khatam plan, and your fasting log are stored on your device and are deleted when you uninstall the app. From Settings you can export those Quran bookmarks, last-read and khatam as a JSON file and import it on another device; Bedug has no account and never uploads that file. The zakat calculator saves only the gold price and the fitrah amount you enter; what you own is never stored.",
           "<strong>Notifications.</strong> Prayer, dzikir, fasting and Hijri event reminders are scheduled on your device. No server sends them.",
           "<strong>Home screen widgets.</strong> The app passes the coming days' prayer times and ayahs to its widgets on your device. They stay on your device.",
           "<strong>CarPlay and Android Auto.</strong> When your phone is connected to a car display, Bedug shows the next prayer, a countdown and today's times from the same on-device schedule the widgets use. Nothing is sent off the device for that."
@@ -257,7 +315,9 @@
       },
       {
         "heading": "Children",
-        "body": ["Bedug is not directed at children under 13, and we don't knowingly collect data from them."]
+        "body": [
+          "Bedug is not directed at children under 13, and we don't knowingly collect data from them."
+        ]
       },
       {
         "heading": "Your choices",
@@ -267,11 +327,15 @@
       },
       {
         "heading": "Changes",
-        "body": ["If this policy changes, we'll update this page and the effective date at the top."]
+        "body": [
+          "If this policy changes, we'll update this page and the effective date at the top."
+        ]
       },
       {
         "heading": "Contact",
-        "body": ["Questions about this policy? Open an issue on <a href=\"{issues}\">GitHub</a>."]
+        "body": [
+          "Questions about this policy? Open an issue on <a href=\"{issues}\">GitHub</a>."
+        ]
       }
     ]
   },
@@ -356,6 +420,19 @@
       "improved": "Improved",
       "fixed": "Fixed"
     },
-    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
   }
 }

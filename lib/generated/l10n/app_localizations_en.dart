@@ -574,6 +574,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicySubtitle => 'How Bedug handles your data';
 
   @override
+  String get backup => 'Backup';
+
+  @override
+  String get backupSubtitle =>
+      'Export or restore bookmarks and reading progress';
+
+  @override
+  String get backupIntro =>
+      'Export a JSON file of your Quran bookmarks, last-read position and khatam plan, then import it on another device. Bedug keeps no account; the file stays with you.';
+
+  @override
+  String get backupExport => 'Export backup';
+
+  @override
+  String get backupImport => 'Import backup';
+
+  @override
+  String get backupImportConfirmTitle => 'Replace worship data?';
+
+  @override
+  String get backupImportConfirm =>
+      'Importing replaces bookmarks, last-read position and the khatam plan on this device. Text size and page mode stay as they are.';
+
+  @override
+  String get backupImportAction => 'Replace';
+
+  @override
+  String get backupExportDone => 'Backup ready to share.';
+
+  @override
+  String get backupImportDone => 'Worship data restored.';
+
+  @override
+  String get backupImportFailed => 'That file isn\'t a Bedug worship backup.';
+
+  @override
   String get changelogUnreleased => 'Not released yet';
 
   @override

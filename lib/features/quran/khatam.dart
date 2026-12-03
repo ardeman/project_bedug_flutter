@@ -153,6 +153,18 @@ class KhatamNotifier extends Notifier<KhatamPlan?> {
     await _prefs.remove(_kKhatam);
   }
 
+  /// Current plan for a worship backup (null when none).
+  KhatamPlan? exportWorship() => state;
+
+  /// Replaces or clears the khatam plan from a worship backup.
+  Future<void> applyWorshipBackup(KhatamPlan? plan) async {
+    if (plan == null) {
+      await end();
+      return;
+    }
+    await _save(plan);
+  }
+
   Future<void> _save(KhatamPlan plan) async {
     state = plan;
     await _prefs.setString(_kKhatam, jsonEncode(plan.toJson()));
