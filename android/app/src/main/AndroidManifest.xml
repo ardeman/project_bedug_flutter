@@ -10,10 +10,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
-    <!-- Phone app that also projects to Android Auto; not an embedded AAOS APK. -->
-    <uses-feature
-        android:name="android.hardware.type.automotive"
-        android:required="false" />
+    <!-- Do not declare android.hardware.type.automotive here: Play rejects that
+         together with com.google.android.gms.car.application (phone + Android Auto). -->
 
     <application
         android:label="Bedug"

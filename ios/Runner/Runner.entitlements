@@ -3,8 +3,6 @@
 <plist version="1.0"><dict>
     <key>com.apple.security.application-groups</key>
     <array><string>group.com.ardeman.bedug</string></array>
-    <!-- Driving Task: required for device/App Store after Apple grants CarPlay access.
-         Simulator development works before approval; see docs/car.md. -->
-    <key>com.apple.developer.carplay-driving-task</key>
-    <true/>
+    <!-- CarPlay Driving Task omitted until Apple grants the capability;
+         re-add com.apple.developer.carplay-driving-task then — see docs/car.md. -->
 </dict></plist>

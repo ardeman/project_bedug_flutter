@@ -5,7 +5,6 @@
 • Hijri calendar sources now include KHGT (Muhammadiyah) and Diyanet beside Umm al-Qura and MABIMS.
 • A Calendar tab browses the Hijri month, day events and sunnah fasts, with Islamic events and the fasting log moved from Worship.
 • Home screen prayer and Ramadan widgets can use a transparent background so the wallpaper shows through.
-• CarPlay shows the next prayer, a countdown, today's times, and Ramadan imsak/iftar when relevant (prototype; CarPlay listing needs Apple category approval).
 • Bedug checks for updates when it opens (you can turn this off in What's New), and What's New can open the App Store when a new version is out.
 • A control-by-control app tour highlights each feature, scrolls it into view and explains it in a small nearby bubble. Permission requests still wait for your acknowledgement.
 • The Mac window and desktop cards use tighter corners, and sidebar icons match System Settings’ colored wells more closely.

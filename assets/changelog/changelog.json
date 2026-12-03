@@ -1,7 +1,7 @@
 {
   "releases": [
     {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "date": null,
       "changes": [
         {
@@ -21,7 +21,10 @@
         },
         {
           "type": "new",
-          "platforms": ["windows", "linux"],
+          "platforms": [
+            "windows",
+            "linux"
+          ],
           "text": {
             "en": "Windows and Linux release builds can redeem Bedug infaq codes from the live Dahlunas shop.",
             "id": "Rilis Windows dan Linux dapat menebus kode infak Bedug dari toko Dahlunas yang sudah live.",
@@ -77,7 +80,7 @@
             "en": "Location follows language.",
             "id": "Lokasi ikut bahasa.",
             "ms": "Lokasi ikut bahasa.",
-            "ar": "الموقع يتبع اللغة." 
+            "ar": "الموقع يتبع اللغة."
           }
         },
         {
@@ -158,27 +161,12 @@
         },
         {
           "type": "new",
-          "platforms": [
-            "ios",
-            "android"
-          ],
+          "platforms": [],
           "text": {
             "en": "CarPlay and Android Auto show the next prayer, a countdown, today's times, and Ramadan imsak/iftar when relevant (prototype; store car listing needs category approval).",
             "id": "CarPlay dan Android Auto menampilkan salat berikutnya, hitung mundur, jadwal hari ini, dan imsak/iftar Ramadan bila relevan (prototipe; daftar di mobil di toko masih menunggu persetujuan kategori).",
             "ms": "CarPlay dan Android Auto memaparkan solat seterusnya, kira detik, waktu hari ini, dan imsak/iftar Ramadan bila berkaitan (prototaip; penyenaraian kereta di kedai masih menunggu kelulusan kategori).",
             "ar": "يعرض CarPlay وAndroid Auto الصلاة التالية وعدًّا تنازليًا وأوقات اليوم وإمساك/إفطار رمضان عند الحاجة (نموذج أولي؛ إدراج السيارة في المتجر ينتظر موافقة الفئة)."
-          },
-          "store": {
-            "en": "Android Auto times.",
-            "id": "Jadwal Android Auto.",
-            "ms": "Waktu Android Auto.",
-            "ar": "أوقات Android Auto."
-          },
-          "apple": {
-            "en": "CarPlay shows the next prayer, a countdown, today's times, and Ramadan imsak/iftar when relevant (prototype; CarPlay listing needs Apple category approval).",
-            "id": "CarPlay menampilkan salat berikutnya, hitung mundur, jadwal hari ini, dan imsak/iftar Ramadan bila relevan (prototipe; daftar CarPlay masih menunggu persetujuan kategori Apple).",
-            "ms": "CarPlay memaparkan solat seterusnya, kira detik, waktu hari ini, dan imsak/iftar Ramadan bila berkaitan (prototaip; penyenaraian CarPlay masih menunggu kelulusan kategori Apple).",
-            "ar": "يعرض CarPlay الصلاة التالية وعدًّا تنازليًا وأوقات اليوم وإمساك/إفطار رمضان عند الحاجة (نموذج أولي؛ إدراج CarPlay ينتظر موافقة فئة Apple)."
           }
         },
         {

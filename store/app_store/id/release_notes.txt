@@ -5,7 +5,6 @@
 • Sumber kalender Hijriah kini mencakup KHGT (Muhammadiyah) dan Diyanet di samping Ummul Qura dan MABIMS.
 • Tab Kalender menelusuri bulan Hijriah, peristiwa harian dan puasa sunah, dengan hari besar Islam dan catatan puasa dipindah dari Ibadah.
 • Widget salat dan Ramadan di layar utama bisa memakai latar transparan agar wallpaper tetap terlihat.
-• CarPlay menampilkan salat berikutnya, hitung mundur, jadwal hari ini, dan imsak/iftar Ramadan bila relevan (prototipe; daftar CarPlay masih menunggu persetujuan kategori Apple).
 • Bedug memeriksa pembaruan saat dibuka (bisa dimatikan di Yang Baru), dan Yang Baru dapat membuka App Store saat ada versi baru.
 • Panduan aplikasi menyorot setiap kontrol, menggulirnya agar terlihat, dan menjelaskannya dalam gelembung kecil di dekatnya. Permintaan izin tetap menunggu persetujuan Anda.
 • Jendela Mac dan kartu desktop memakai sudut yang lebih rapat, dan ikon sidebar lebih mendekati well berwarna System Settings.

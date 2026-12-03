@@ -206,7 +206,7 @@ The first store release ships when everything here is done. What is already buil
 
 1. **Device checks:** every item marked "checks pending" below: scheduled notification delivery at a real prayer time and the bundled sounds on iOS and macOS (Phase 1, item 2), the Sunnah fasting reminders (Phase 4, item 5), the Ramadan countdown, fasting log, sahur reminder and Ramadan widgets (Phase 4, item 4), the remaining [home screen widget](#home-screen-widgets) checks, the Quran reader, khatam planner and ayah of the day (Phase 3), the Hijri events, date adjustment, calendar source and their reminders (Phase 4), the re-themed screens and the liquid glass on iOS and macOS ([Design](#design-re-theme-the-app)), the Linux theme on real GNOME and KDE machines ([Linux](#linux-follow-the-desktop-environment)), and the infaq page and purchases ([Revenue](#revenue-infaq)).
 2. **Content review:** someone qualified reviews the dzikir collections, daily duas, Asmaul Husna meanings and after-prayer dzikir (Phase 2), the ayah-of-the-day selection and its reasons (Phase 3, item 3), and the zakat calculator's rules and wording (Phase 5).
-3. **Licenses:** permission for the Quran translations (Kemenag, Saheeh International, Basmeih) and the dua and dzikir sources (see Open decisions).
+3. ~~**Licenses:**~~ **(ship now):** keep credited bundled Quran translations and dua/dzikir sources; take down or replace if a rights holder objects after launch (see Open decisions / `docs/decisions.md`).
 4. **Store setup:** the infaq products and agreements and the Small Business Program ([Revenue: infaq](#revenue-infaq), Phase 1 and Owner setup). Play Console declarations in [`docs/play-console.md`](docs/play-console.md).
 
 ### After release
@@ -273,7 +273,7 @@ Prayer tracking and prayer-progress features (completion logs, streaks and qada 
 
 **Open decisions**
 
-- Licenses for each language's Quran translation (Kemenag, Saheeh International, Basmeih), duas and dzikir.
+- ~~Licenses for each language's Quran translation (Kemenag, Saheeh International, Basmeih), duas and dzikir.~~ **(ship now):** keep credited bundled content; take down or replace if a rights holder objects after launch (see `docs/decisions.md`).
 - Murattal audio: Quran Foundation Content API via the Worker proxy; credit Quran Foundation and the reciter; offline files stay in private app storage (see [After release](#after-release) and their [Developer Terms](https://api-docs.quran.foundation/legal/developer-terms/)).
 
 ### Linux: follow the desktop environment
