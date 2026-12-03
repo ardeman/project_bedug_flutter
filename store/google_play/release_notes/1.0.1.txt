@@ -1,4 +1,5 @@
 <id>
+• Audio murattal.
 • Harga emas spot untuk zakat.
 • Kalender KHGT dan Diyanet.
 • Tab Kalender Hijriah baru.
@@ -12,12 +13,13 @@
 • Lokasi ikut bahasa.
 • Tombol tampilan Quran tetap.
 • Lokasi ditolak → pengaturan.
-• Lanjutkan buka pengaturan notif.
-• Sakelar notifikasi ikut sistem.
-• Pengingat terlewat tak menumpuk.
-• Hitung mundur stabil setelah zona.
+• Lanjut buka setelan notif.
+• Sakelar notif ikut sistem.
+• Pengingat lewat tak menumpuk.
+• Countdown stabil setelah zona.
 </id>
 <en-US>
+• Murattal audio.
 • Spot gold price for zakat.
 • KHGT and Diyanet calendars.
 • New Hijri Calendar tab.
@@ -32,11 +34,12 @@
 • Quran view switch stays put.
 • Denied location → settings.
 • Continue opens notif settings.
-• Notif switches follow system.
-• Missed reminders don't stack.
-• Stable countdown after time zone.
+• Notif switches follow OS.
+• Missed notifs don't stack.
+• Stable countdown after TZ.
 </en-US>
 <ms-MY>
+• Audio murattal.
 • Harga emas spot untuk zakat.
 • Takwim KHGT dan Diyanet.
 • Tab Kalendar Hijrah baharu.
@@ -52,10 +55,11 @@
 • Lokasi ditolak → tetapan.
 • Teruskan buka tetapan notif.
 • Suis notif ikut sistem.
-• Peringatan terlepas tak bertimbun.
-• Kiraan detik stabil selepas zon.
+• Peringatan lepas tak bertimbun.
+• Detik stabil selepas zon.
 </ms-MY>
 <ar>
+• تلاوة مرتلة.
 • سعر ذهب فوري للزكاة.
 • تقويم KHGT وDiyanet.
 • تبويب التقويم الهجري.

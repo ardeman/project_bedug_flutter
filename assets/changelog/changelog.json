@@ -13,10 +13,10 @@
             "ar": "يمكن تشغيل التلاوة المرتلة (العفاسي والسديس) من قارئ القرآن مع التنزيل والتكرار وعناصر التحكم في شاشة القفل على الهاتف عبر صوت Quran Foundation."
           },
           "store": {
-            "en": "Murattal in the Quran reader.",
-            "id": "Murattal di pembaca Al-Qur'an.",
-            "ms": "Murattal dalam pembaca Al-Quran.",
-            "ar": "تلاوة مرتلة في قارئ القرآن."
+            "en": "Murattal audio.",
+            "id": "Audio murattal.",
+            "ms": "Audio murattal.",
+            "ar": "تلاوة مرتلة."
           }
         },
         {
@@ -282,7 +282,7 @@
           },
           "store": {
             "en": "Continue opens notif settings.",
-            "id": "Lanjutkan buka pengaturan notif.",
+            "id": "Lanjut buka setelan notif.",
             "ms": "Teruskan buka tetapan notif.",
             "ar": "متابعة تفتح إعداد الإشعارات."
           }
@@ -296,8 +296,8 @@
             "ar": "تعكس مفاتيح الإشعارات الآن إذن النظام، بما في ذلك بعد اختيار ليس الآن أو العودة من إعدادات النظام."
           },
           "store": {
-            "en": "Notif switches follow system.",
-            "id": "Sakelar notifikasi ikut sistem.",
+            "en": "Notif switches follow OS.",
+            "id": "Sakelar notif ikut sistem.",
             "ms": "Suis notif ikut sistem.",
             "ar": "مفاتيح الإشعار تتبع النظام."
           }
@@ -344,9 +344,9 @@
             "ar": "يتجاوز أندرويد التذكيرات الفائتة أثناء إيقاف الهاتف بدلاً من إرسالها جميعاً بعد إعادة تشغيله."
           },
           "store": {
-            "en": "Missed reminders don't stack.",
-            "id": "Pengingat terlewat tak menumpuk.",
-            "ms": "Peringatan terlepas tak bertimbun.",
+            "en": "Missed notifs don't stack.",
+            "id": "Pengingat lewat tak menumpuk.",
+            "ms": "Peringatan lepas tak bertimbun.",
             "ar": "التذكيرات الفائتة لا تتراكم."
           }
         },
@@ -506,9 +506,9 @@
             "ar": "لم يعد العد التنازلي للصلاة التالية يبدأ من جديد مراراً بعد انتقالك إلى منطقة زمنية أخرى."
           },
           "store": {
-            "en": "Stable countdown after time zone.",
-            "id": "Hitung mundur stabil setelah zona.",
-            "ms": "Kiraan detik stabil selepas zon.",
+            "en": "Stable countdown after TZ.",
+            "id": "Countdown stabil setelah zona.",
+            "ms": "Detik stabil selepas zon.",
             "ar": "عد تنازلي مستقر بعد المنطقة."
           }
         },

@@ -1,3 +1,4 @@
+• Murattal recitation (Alafasy and As-Sudais) can play from the Quran reader, with downloads, repeat, and lock-screen controls on phone, using Quran Foundation audio.
 • The zakat calculator can fill the gold price per gram from the current spot market, and you can still type a price offline.
 • Hijri calendar sources now include KHGT (Muhammadiyah) and Diyanet beside Umm al-Qura and MABIMS.
 • A Calendar tab browses the Hijri month, day events and sunnah fasts, with Islamic events and the fasting log moved from Worship.
