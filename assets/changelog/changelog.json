@@ -7,6 +7,21 @@
         {
           "type": "new",
           "text": {
+            "en": "Nearby mosques lists Muslim places of worship around your prayer location from OpenStreetMap, and opens each in your maps app.",
+            "id": "Masjid terdekat menampilkan tempat ibadah Muslim di sekitar lokasi salat dari OpenStreetMap, dan membuka masing-masing di aplikasi peta.",
+            "ms": "Masjid berdekatan menyenaraikan tempat ibadah Muslim di sekitar lokasi solat daripada OpenStreetMap, dan membuka setiap satu dalam aplikasi peta.",
+            "ar": "المساجد القريبة تعرض دور عبادة المسلمين حول موقع صلاتك من OpenStreetMap، وتفتح كلًّا منها في تطبيق الخرائط."
+          },
+          "store": {
+            "en": "Nearby mosques.",
+            "id": "Masjid terdekat.",
+            "ms": "Masjid berdekatan.",
+            "ar": "مساجد قريبة."
+          }
+        },
+        {
+          "type": "new",
+          "text": {
             "en": "Murattal recitation (Alafasy and As-Sudais) can play from the Quran reader, with downloads, repeat, and lock-screen controls on phone, using Quran Foundation audio.",
             "id": "Murattal (Alafasy dan As-Sudais) dapat diputar dari pembaca Al-Qur'an, dengan unduhan, pengulangan, dan kontrol layar kunci di ponsel, memakai audio Quran Foundation.",
             "ms": "Murattal (Alafasy dan As-Sudais) boleh dimainkan dari pembaca Al-Quran, dengan muat turun, ulangan, dan kawalan skrin kunci pada telefon, menggunakan audio Quran Foundation.",
@@ -43,10 +58,10 @@
             "ar": "حاسبة الزكاة يمكنها تعبئة سعر غرام الذهب من السوق الفوري، ويمكنك إدخال السعر يدويًا دون اتصال."
           },
           "store": {
-            "en": "Spot gold price for zakat.",
-            "id": "Harga emas spot untuk zakat.",
-            "ms": "Harga emas spot untuk zakat.",
-            "ar": "سعر ذهب فوري للزكاة."
+            "en": "Spot gold for zakat.",
+            "id": "Emas spot untuk zakat.",
+            "ms": "Emas spot untuk zakat.",
+            "ar": "ذهب فوري للزكاة."
           }
         },
         {
@@ -58,9 +73,9 @@
             "ar": "مصادر التقويم الهجري تشمل الآن KHGT (محمدية) وDiyanet إلى جانب أم القرى وMABIMS."
           },
           "store": {
-            "en": "KHGT and Diyanet calendars.",
-            "id": "Kalender KHGT dan Diyanet.",
-            "ms": "Takwim KHGT dan Diyanet.",
+            "en": "KHGT & Diyanet calendars.",
+            "id": "Kalender KHGT & Diyanet.",
+            "ms": "Takwim KHGT & Diyanet.",
             "ar": "تقويم KHGT وDiyanet."
           }
         },
@@ -74,8 +89,8 @@
           },
           "store": {
             "en": "New Hijri Calendar tab.",
-            "id": "Tab Kalender Hijriah baru.",
-            "ms": "Tab Kalendar Hijrah baharu.",
+            "id": "Tab Kalender Hijriah.",
+            "ms": "Tab Kalendar Hijrah.",
             "ar": "تبويب التقويم الهجري."
           }
         },
@@ -284,7 +299,7 @@
             "en": "Continue opens notif settings.",
             "id": "Lanjut buka setelan notif.",
             "ms": "Teruskan buka tetapan notif.",
-            "ar": "متابعة تفتح إعداد الإشعارات."
+            "ar": "متابعة تفتح الإشعارات."
           }
         },
         {
@@ -359,10 +374,10 @@
             "ar": "تستخدم صلاة الفجر أيقونة النوم والمغرب أيقونة الغروب بشكل موحد في التطبيق والموقع وأدوات الشاشة الرئيسية وشاشة القفل."
           },
           "store": {
-            "en": "Matching Subuh/Maghrib icons.",
-            "id": "Ikon Subuh/Magrib seragam.",
-            "ms": "Ikon Subuh/Maghrib seragam.",
-            "ar": "أيقونات الفجر/المغرب موحدة."
+            "en": "Matching Subuh icons.",
+            "id": "Ikon Subuh seragam.",
+            "ms": "Ikon Subuh seragam.",
+            "ar": "أيقونات الفجر موحدة."
           }
         },
         {

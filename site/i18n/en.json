@@ -216,12 +216,12 @@
     "meta_title": "Privacy policy · Bedug",
     "meta_description": "How Bedug handles your data: prayer times are calculated on your device, there is no account, and your settings stay with you.",
     "title": "Privacy policy",
-    "updated": "Effective 6 November 2026",
-    "intro": "Bedug is a prayer-times app published by Ardeman. This policy explains what data the app and this website use, and why. Bedug has no account and no server of its own, so your data stays on your device.",
+    "updated": "Effective 3 December 2026",
+    "intro": "Bedug is a prayer-times app published by Ardeman. This policy explains what data the app and this website use, and why. Bedug has no account, and your worship data stays on your device.",
     "summary_title": "In short",
     "summary": [
-      "No account, no sign-up, no Bedug server.",
-      "Your location is used on your device to calculate prayer times and the Qibla.",
+      "No account, no sign-up, and no Bedug account server.",
+      "Your location is used on your device to calculate prayer times and the Qibla; Nearby mosques sends it only when you open that screen.",
       "Your settings, bookmarks, reading progress and fasting log are stored only on your device.",
       "Bedug shows no ads and has no ad or analytics SDK.",
       "This website uses no cookies and no tracking; it only counts home-page visits by where they came from."
@@ -230,7 +230,8 @@
       {
         "heading": "Data the app uses",
         "body": [
-          "<strong>Location.</strong> With auto detect on, Bedug asks your device for its location to calculate prayer times and the Qibla direction. The coordinates are used on your device and are not sent to us. To show your city's name, Bedug uses your device's built-in geocoding service, which sends the coordinates to Apple (on iOS and macOS) or Google (on Android); see the <a href=\"{apple_privacy}\">Apple</a> and <a href=\"{google_privacy}\">Google</a> privacy policies. If you turn auto detect off and pick a city, Bedug doesn't use your location.",
+          "<strong>Location.</strong> With auto detect on, Bedug asks your device for its location to calculate prayer times and the Qibla direction. For those features the coordinates stay on your device and are not sent to us. To show your city's name, Bedug uses your device's built-in geocoding service, which sends the coordinates to Apple (on iOS and macOS) or Google (on Android); see the <a href=\"{apple_privacy}\">Apple</a> and <a href=\"{google_privacy}\">Google</a> privacy policies. If you turn auto detect off and pick a city, Bedug doesn't use GPS.",
+          "<strong>Nearby mosques.</strong> When you open Nearby mosques, Bedug sends the prayer location's coordinates (GPS or the city you picked) to bedug.ardeman.com, which queries OpenStreetMap Overpass for Muslim places of worship nearby and returns a short list. Bedug does not store those coordinates beyond serving that request. Opening a mosque launches your device's maps app. Map data is © OpenStreetMap contributors under the ODbL; see the <a href=\"https://osmfoundation.org/wiki/Privacy_Policy\">OSM Foundation privacy policy</a>. You can avoid this by not opening Nearby mosques.",
           "<strong>Compass.</strong> The Qibla compass reads your device's heading sensor. The reading is used on your device only.",
           "<strong>Settings and your worship data.</strong> Your calculation method, city, language, theme and notification choices, your Quran bookmarks, last-read position and khatam plan, and your fasting log are stored on your device and are deleted when you uninstall the app. The zakat calculator saves only the gold price and the fitrah amount you enter; what you own is never stored.",
           "<strong>Notifications.</strong> Prayer, dzikir, fasting and Hijri event reminders are scheduled on your device. No server sends them.",
@@ -250,7 +251,8 @@
         "heading": "This website",
         "body": [
           "bedug.ardeman.com uses no cookies, no tracking and no third-party scripts, and serves its fonts itself. It counts visits to the home page by page, by where they came from (a link's source tag, such as Instagram, or the referring site) and by country, without your IP address or any identifier, so no visit can be linked to you or to another visit. It is hosted on Cloudflare, and Cloudflare processes your IP address and request details to deliver and protect the site; see the <a href=\"{cloudflare_privacy}\">Cloudflare privacy policy</a>.",
-          "To preview prayer times on the home page, the site uses the approximate location (city, coordinates and time zone) that Cloudflare estimates from your IP address. Your browser calculates the times from it, and it is not stored or sent anywhere else."
+          "To preview prayer times on the home page, the site uses the approximate location (city, coordinates and time zone) that Cloudflare estimates from your IP address. Your browser calculates the times from it, and it is not stored or sent anywhere else.",
+          "The same Worker also answers optional app API calls such as Nearby mosques (`/api/mosques`), which forwards your search coordinates to OpenStreetMap Overpass and returns places of worship. Those requests are not used for advertising or cross-site tracking."
         ]
       },
       {

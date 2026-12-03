@@ -537,5 +537,24 @@
   "guideLocation": "Use automatic location, or turn it off and choose a city in the row below.",
   "guideLanguage": "Change the app language here. Arabic also switches the layout to right-to-left.",
   "guideReplay": "Open App tour here whenever you want to see these controls again.",
-  "tourDone": "Done"
+  "tourDone": "Done",
+  "nearbyMosques": "Nearby mosques",
+  "nearbyMosquesSubtitle": "Places of worship around you",
+  "nearbyMosquesEmpty": "No mosques found within about 2 km. OpenStreetMap coverage is thinner in some areas.",
+  "nearbyMosquesError": "Couldn't load nearby mosques. Check your connection and try again.",
+  "nearbyMosquesNeedLocation": "Set a prayer location first so Bedug knows where to search.",
+  "nearbyMosquesUnnamed": "Mosque",
+  "nearbyMosquesDistanceMeters": "{meters} m",
+  "@nearbyMosquesDistanceMeters": {
+    "placeholders": {
+      "meters": {"type": "int"}
+    }
+  },
+  "nearbyMosquesDistanceKm": "{km} km",
+  "@nearbyMosquesDistanceKm": {
+    "placeholders": {
+      "km": {"type": "String"}
+    }
+  },
+  "nearbyMosquesOsmCredit": "Map data © OpenStreetMap contributors (ODbL)"
 }

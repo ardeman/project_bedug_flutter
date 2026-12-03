@@ -1,15 +1,16 @@
 <id>
+• Masjid terdekat.
 • Audio murattal.
-• Harga emas spot untuk zakat.
-• Kalender KHGT dan Diyanet.
-• Tab Kalender Hijriah baru.
+• Emas spot untuk zakat.
+• Kalender KHGT & Diyanet.
+• Tab Kalender Hijriah.
 • Widget utama transparan.
 • Jadwal salat Android Auto.
 • Cek pembaruan saat dibuka.
 • Panduan aplikasi.
 • Yang Baru dan pembaruan.
 • Hijriah bawaan: MABIMS.
-• Ikon Subuh/Magrib seragam.
+• Ikon Subuh seragam.
 • Lokasi ikut bahasa.
 • Tombol tampilan Quran tetap.
 • Lokasi ditolak → pengaturan.
@@ -19,9 +20,10 @@
 • Countdown stabil setelah zona.
 </id>
 <en-US>
+• Nearby mosques.
 • Murattal audio.
-• Spot gold price for zakat.
-• KHGT and Diyanet calendars.
+• Spot gold for zakat.
+• KHGT & Diyanet calendars.
 • New Hijri Calendar tab.
 • Transparent home widgets.
 • Android Auto prayer times.
@@ -29,7 +31,7 @@
 • Guided app tour.
 • What's New and updates.
 • Default Hijri: MABIMS.
-• Matching Subuh/Maghrib icons.
+• Matching Subuh icons.
 • Location follows language.
 • Quran view switch stays put.
 • Denied location → settings.
@@ -39,17 +41,18 @@
 • Stable countdown after TZ.
 </en-US>
 <ms-MY>
+• Masjid berdekatan.
 • Audio murattal.
-• Harga emas spot untuk zakat.
-• Takwim KHGT dan Diyanet.
-• Tab Kalendar Hijrah baharu.
+• Emas spot untuk zakat.
+• Takwim KHGT & Diyanet.
+• Tab Kalendar Hijrah.
 • Widget utama telus.
 • Waktu solat Android Auto.
 • Semak kemas kini bila dibuka.
 • Panduan aplikasi.
 • Apa Baharu dan kemas kini.
 • Hijrah lalai: MABIMS.
-• Ikon Subuh/Maghrib seragam.
+• Ikon Subuh seragam.
 • Lokasi ikut bahasa.
 • Butang paparan Quran kekal.
 • Lokasi ditolak → tetapan.
@@ -59,8 +62,9 @@
 • Detik stabil selepas zon.
 </ms-MY>
 <ar>
+• مساجد قريبة.
 • تلاوة مرتلة.
-• سعر ذهب فوري للزكاة.
+• ذهب فوري للزكاة.
 • تقويم KHGT وDiyanet.
 • تبويب التقويم الهجري.
 • أدوات رئيسية شفافة.
@@ -69,11 +73,11 @@
 • جولة في التطبيق.
 • ما الجديد والتحديثات.
 • الهجري افتراضيًا: MABIMS.
-• أيقونات الفجر/المغرب موحدة.
+• أيقونات الفجر موحدة.
 • الموقع يتبع اللغة.
 • زر عرض القرآن ثابت.
 • رفض الموقع → الإعدادات.
-• متابعة تفتح إعداد الإشعارات.
+• متابعة تفتح الإشعارات.
 • مفاتيح الإشعار تتبع النظام.
 • التذكيرات الفائتة لا تتراكم.
 • عد تنازلي مستقر بعد المنطقة.

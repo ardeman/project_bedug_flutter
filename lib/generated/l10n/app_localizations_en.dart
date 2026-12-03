@@ -1635,4 +1635,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tourDone => 'Done';
+
+  @override
+  String get nearbyMosques => 'Nearby mosques';
+
+  @override
+  String get nearbyMosquesSubtitle => 'Places of worship around you';
+
+  @override
+  String get nearbyMosquesEmpty =>
+      'No mosques found within about 2 km. OpenStreetMap coverage is thinner in some areas.';
+
+  @override
+  String get nearbyMosquesError =>
+      'Couldn\'t load nearby mosques. Check your connection and try again.';
+
+  @override
+  String get nearbyMosquesNeedLocation =>
+      'Set a prayer location first so Bedug knows where to search.';
+
+  @override
+  String get nearbyMosquesUnnamed => 'Mosque';
+
+  @override
+  String nearbyMosquesDistanceMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String nearbyMosquesDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get nearbyMosquesOsmCredit =>
+      'Map data © OpenStreetMap contributors (ODbL)';
 }

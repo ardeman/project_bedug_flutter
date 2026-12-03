@@ -216,12 +216,12 @@
     "meta_title": "Dasar privasi · Bedug",
     "meta_description": "Cara Bedug mengendalikan data anda: waktu solat dikira pada peranti anda, tiada akaun, dan tetapan anda kekal bersama anda.",
     "title": "Dasar privasi",
-    "updated": "Berkuat kuasa 6 November 2026",
-    "intro": "Bedug ialah aplikasi waktu solat yang diterbitkan oleh Ardeman. Dasar ini menerangkan data yang digunakan oleh aplikasi dan laman web ini, serta sebabnya. Bedug tidak mempunyai akaun atau pelayan sendiri, jadi data anda kekal pada peranti anda.",
+    "updated": "Berkuat kuasa 3 Disember 2026",
+    "intro": "Bedug ialah aplikasi waktu solat yang diterbitkan oleh Ardeman. Dasar ini menerangkan data yang digunakan oleh aplikasi dan laman web ini, serta sebabnya. Bedug tidak mempunyai akaun, dan data ibadah anda kekal pada peranti anda.",
     "summary_title": "Ringkasnya",
     "summary": [
-      "Tanpa akaun, tanpa pendaftaran, tanpa pelayan Bedug.",
-      "Lokasi anda digunakan pada peranti anda untuk mengira waktu solat dan arah kiblat.",
+      "Tanpa akaun, tanpa pendaftaran, dan tanpa pelayan akaun Bedug.",
+      "Lokasi anda digunakan pada peranti anda untuk mengira waktu solat dan kiblat; Masjid berdekatan menghantarnya hanya apabila anda membuka skrin itu.",
       "Tetapan, penanda, kemajuan bacaan dan catatan puasa anda disimpan pada peranti anda sahaja.",
       "Bedug tidak memaparkan iklan dan tidak menggunakan SDK iklan atau analitik.",
       "Laman web ini tidak menggunakan kuki atau penjejakan; ia hanya mengira lawatan ke halaman utama mengikut asalnya."
@@ -230,7 +230,8 @@
       {
         "heading": "Data yang digunakan aplikasi",
         "body": [
-          "<strong>Lokasi.</strong> Apabila pengesanan automatik dihidupkan, Bedug meminta lokasi daripada peranti anda untuk mengira waktu solat dan arah kiblat. Koordinat itu digunakan pada peranti anda dan tidak dihantar kepada kami. Untuk memaparkan nama bandar anda, Bedug menggunakan perkhidmatan geokod terbina dalam peranti, yang menghantar koordinat kepada Apple (di iOS dan macOS) atau Google (di Android); lihat dasar privasi <a href=\"{apple_privacy}\">Apple</a> dan <a href=\"{google_privacy}\">Google</a>. Jika anda mematikan pengesanan automatik dan memilih bandar, Bedug tidak menggunakan lokasi anda.",
+          "<strong>Lokasi.</strong> Apabila pengesanan automatik dihidupkan, Bedug meminta lokasi daripada peranti anda untuk mengira waktu solat dan arah kiblat. Untuk ciri itu koordinat kekal pada peranti anda dan tidak dihantar kepada kami. Untuk memaparkan nama bandar anda, Bedug menggunakan perkhidmatan geokod terbina dalam peranti, yang menghantar koordinat kepada Apple (di iOS dan macOS) atau Google (di Android); lihat dasar privasi <a href=\"{apple_privacy}\">Apple</a> dan <a href=\"{google_privacy}\">Google</a>. Jika anda mematikan pengesanan automatik dan memilih bandar, Bedug tidak menggunakan GPS.",
+          "<strong>Masjid berdekatan.</strong> Apabila anda membuka Masjid berdekatan, Bedug menghantar koordinat lokasi solat (GPS atau bandar yang anda pilih) ke bedug.ardeman.com, yang menanya OpenStreetMap Overpass untuk tempat ibadah Muslim berdekatan dan mengembalikan senarai ringkas. Bedug tidak menyimpan koordinat itu selain untuk memenuhi permintaan tersebut. Membuka sebuah masjid akan membuka aplikasi peta pada peranti anda. Data peta © penyumbang OpenStreetMap di bawah ODbL; lihat <a href=\"https://osmfoundation.org/wiki/Privacy_Policy\">dasar privasi OSM Foundation</a>. Anda boleh mengelakkannya dengan tidak membuka Masjid berdekatan.",
           "<strong>Kompas.</strong> Kompas kiblat membaca penderia arah peranti anda. Bacaannya digunakan pada peranti anda sahaja.",
           "<strong>Tetapan dan data ibadah anda.</strong> Kaedah pengiraan, bandar, bahasa, tema dan pilihan pemberitahuan anda, penanda al-Quran, kedudukan bacaan terakhir dan pelan khatam, serta catatan puasa anda disimpan pada peranti anda dan dipadam apabila anda menyahpasang aplikasi. Kalkulator zakat hanya menyimpan harga emas dan kadar fitrah yang anda masukkan; harta anda tidak pernah disimpan.",
           "<strong>Pemberitahuan.</strong> Peringatan solat, zikir, puasa dan peristiwa Hijrah dijadualkan pada peranti anda. Tiada pelayan yang menghantarnya.",
@@ -250,7 +251,8 @@
         "heading": "Laman web ini",
         "body": [
           "bedug.ardeman.com tidak menggunakan kuki, penjejakan atau skrip pihak ketiga, dan menyajikan fonnya sendiri. Laman ini mengira lawatan ke halaman utama mengikut halaman, asal lawatan (tanda sumber pada pautan, seperti Instagram, atau laman perujuk) dan negara, tanpa alamat IP atau sebarang pengecam, jadi tiada lawatan boleh dikaitkan dengan anda atau dengan lawatan lain. Laman ini dihoskan di Cloudflare, dan Cloudflare memproses alamat IP serta butiran permintaan anda untuk menghantar dan melindungi laman; lihat <a href=\"{cloudflare_privacy}\">dasar privasi Cloudflare</a>.",
-          "Untuk memaparkan pratonton waktu solat di halaman utama, laman ini menggunakan anggaran lokasi (bandar, koordinat dan zon waktu) yang dianggarkan oleh Cloudflare daripada alamat IP anda. Pelayar anda mengira waktu solat daripadanya, dan lokasi itu tidak disimpan atau dihantar ke mana-mana."
+          "Untuk memaparkan pratonton waktu solat di halaman utama, laman ini menggunakan anggaran lokasi (bandar, koordinat dan zon waktu) yang dianggarkan oleh Cloudflare daripada alamat IP anda. Pelayar anda mengira waktu solat daripadanya, dan lokasi itu tidak disimpan atau dihantar ke mana-mana.",
+          "Worker yang sama juga menjawab panggilan API pilihan daripada aplikasi seperti Masjid berdekatan (`/api/mosques`), yang menghantar koordinat carian anda ke OpenStreetMap Overpass dan mengembalikan tempat ibadah. Permintaan itu tidak digunakan untuk iklan atau penjejakan merentas laman."
         ]
       },
       {

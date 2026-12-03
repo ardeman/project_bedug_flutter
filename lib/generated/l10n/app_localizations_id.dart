@@ -1623,4 +1623,39 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tourDone => 'Selesai';
+
+  @override
+  String get nearbyMosques => 'Masjid terdekat';
+
+  @override
+  String get nearbyMosquesSubtitle => 'Tempat ibadah di sekitar Anda';
+
+  @override
+  String get nearbyMosquesEmpty =>
+      'Tidak ada masjid dalam radius sekitar 2 km. Cakupan OpenStreetMap lebih tipis di beberapa daerah.';
+
+  @override
+  String get nearbyMosquesError =>
+      'Tidak dapat memuat masjid terdekat. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String get nearbyMosquesNeedLocation =>
+      'Atur lokasi salat dulu agar Bedug tahu di mana mencari.';
+
+  @override
+  String get nearbyMosquesUnnamed => 'Masjid';
+
+  @override
+  String nearbyMosquesDistanceMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String nearbyMosquesDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get nearbyMosquesOsmCredit =>
+      'Data peta © kontributor OpenStreetMap (ODbL)';
 }

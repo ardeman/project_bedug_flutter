@@ -1644,4 +1644,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tourDone => 'تم';
+
+  @override
+  String get nearbyMosques => 'مساجد قريبة';
+
+  @override
+  String get nearbyMosquesSubtitle => 'دور عبادة من حولك';
+
+  @override
+  String get nearbyMosquesEmpty =>
+      'لا توجد مساجد في نطاق نحو 2 كم. تغطية OpenStreetMap أضعف في بعض المناطق.';
+
+  @override
+  String get nearbyMosquesError =>
+      'تعذّر تحميل المساجد القريبة. تحقق من اتصالك وحاول مجدداً.';
+
+  @override
+  String get nearbyMosquesNeedLocation =>
+      'عيّن موقع الصلاة أولاً حتى يعرف بدوغ أين يبحث.';
+
+  @override
+  String get nearbyMosquesUnnamed => 'مسجد';
+
+  @override
+  String nearbyMosquesDistanceMeters(int meters) {
+    return '$meters م';
+  }
+
+  @override
+  String nearbyMosquesDistanceKm(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String get nearbyMosquesOsmCredit =>
+      'بيانات الخريطة © مساهمو OpenStreetMap (ODbL)';
 }

@@ -4,8 +4,10 @@
 // counts the visit by where it came from (scripts/site_visits.py reads the
 // counts). No IP address, cookie or identifier is stored.
 // `/api/murattal/*` proxies Quran Foundation ayah audio URLs (secrets stay here).
+// `/api/mosques` proxies OpenStreetMap Overpass for nearby Muslim places of worship.
 
 import { handleMurattal } from './murattal.js';
+import { handleMosques } from './mosques.js';
 
 // Instagram's in-app browser sends one of these as the referrer.
 const sourceByReferrerHost = {
@@ -73,6 +75,9 @@ export default {
     const url = new URL(request.url);
     const murattal = await handleMurattal(request, env, url);
     if (murattal) return murattal;
+
+    const mosques = await handleMosques(request, env, url);
+    if (mosques) return mosques;
 
     const response = await env.ASSETS.fetch(request);
     const cf = request.cf;

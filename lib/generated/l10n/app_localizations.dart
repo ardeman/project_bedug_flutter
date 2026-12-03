@@ -2915,6 +2915,60 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Selesai'**
   String get tourDone;
+
+  /// No description provided for @nearbyMosques.
+  ///
+  /// In id, this message translates to:
+  /// **'Masjid terdekat'**
+  String get nearbyMosques;
+
+  /// No description provided for @nearbyMosquesSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tempat ibadah di sekitar Anda'**
+  String get nearbyMosquesSubtitle;
+
+  /// No description provided for @nearbyMosquesEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada masjid dalam radius sekitar 2 km. Cakupan OpenStreetMap lebih tipis di beberapa daerah.'**
+  String get nearbyMosquesEmpty;
+
+  /// No description provided for @nearbyMosquesError.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak dapat memuat masjid terdekat. Periksa koneksi Anda dan coba lagi.'**
+  String get nearbyMosquesError;
+
+  /// No description provided for @nearbyMosquesNeedLocation.
+  ///
+  /// In id, this message translates to:
+  /// **'Atur lokasi salat dulu agar Bedug tahu di mana mencari.'**
+  String get nearbyMosquesNeedLocation;
+
+  /// No description provided for @nearbyMosquesUnnamed.
+  ///
+  /// In id, this message translates to:
+  /// **'Masjid'**
+  String get nearbyMosquesUnnamed;
+
+  /// No description provided for @nearbyMosquesDistanceMeters.
+  ///
+  /// In id, this message translates to:
+  /// **'{meters} m'**
+  String nearbyMosquesDistanceMeters(int meters);
+
+  /// No description provided for @nearbyMosquesDistanceKm.
+  ///
+  /// In id, this message translates to:
+  /// **'{km} km'**
+  String nearbyMosquesDistanceKm(String km);
+
+  /// No description provided for @nearbyMosquesOsmCredit.
+  ///
+  /// In id, this message translates to:
+  /// **'Data peta © kontributor OpenStreetMap (ODbL)'**
+  String get nearbyMosquesOsmCredit;
 }
 
 class _AppLocalizationsDelegate

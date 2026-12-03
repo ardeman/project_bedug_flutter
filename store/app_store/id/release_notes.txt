@@ -1,3 +1,4 @@
+• Masjid terdekat menampilkan tempat ibadah Muslim di sekitar lokasi salat dari OpenStreetMap, dan membuka masing-masing di aplikasi peta.
 • Murattal (Alafasy dan As-Sudais) dapat diputar dari pembaca Al-Qur'an, dengan unduhan, pengulangan, dan kontrol layar kunci di ponsel, memakai audio Quran Foundation.
 • Kalkulator zakat dapat mengisi harga emas per gram dari harga spot terkini, dan Anda tetap bisa mengisinya sendiri saat offline.
 • Sumber kalender Hijriah kini mencakup KHGT (Muhammadiyah) dan Diyanet di samping Ummul Qura dan MABIMS.

@@ -102,7 +102,7 @@ Validation of the original layouts on 2026-10-21: on the connected iPhone 17 (iO
 | Fill the ayah of the day's text after editing its refs | `python3 scripts/build_daily_ayahs.py` |
 | Edit the iOS and macOS icon (re-import any changed layer from `assets/branding/layers/`) | `open -a "Icon Composer" assets/branding/AppIcon.icon` |
 | Release build | `flutter build <apk\|appbundle\|ipa\|macos\|windows\|linux>` |
-| Check landing-page output and interactions | `python3 -m unittest discover -s test -p 'site_test.py' && node --test test/site_experience_test.mjs test/site_worker_test.mjs` |
+| Check landing-page output and interactions | `python3 -m unittest discover -s test -p 'site_test.py' && node --test test/site_experience_test.mjs test/site_worker_test.mjs test/site_murattal_test.mjs test/site_mosques_test.mjs` |
 | Build the landing page into `site/dist/` | `python3 site/build.py` |
 | Preview the landing page (with the Worker, so the phone mock is live) | `python3 site/build.py && npx wrangler dev` |
 
@@ -215,7 +215,7 @@ Updates after the first release, roughly in this order. None of them blocks it.
 
 1. ~~**Murattal (audio recitation)**~~ **(done; Quran Foundation):** per-ayah playback via the [Quran Foundation Content API](https://api-docs.quran.foundation/docs/sdk/audio/) (`lib/features/murattal/`), proxied by the landing Cloudflare Worker so `client_secret` never ships in the app. Play/pause from the ayah sheet, follow-highlight, Alafasy or As-Sudais, lock-screen controls on iOS/Android, private per-ayah downloads + storage screen, and off / ayah / range repeat. Playback prefers a downloaded file, otherwise streams. Enabled in store builds under the [Developer Terms](https://api-docs.quran.foundation/legal/developer-terms/) (donations/IAP allowed when content stays in-app; credit Quran Foundation + reciter; no exporting raw audio). Still to come: word timings. Before Play listing with background audio, declare the media-playback foreground service use case in Play Console. Pass `--dart-define=BEDUG_MURATTAL=false` only to force murattal off.
 2. ~~**A gold-price source** for the zakat nisab (Phase 5)~~ **(done):** the zakat maal screen can fetch spot gold per gram from [goldprice.dev](https://goldprice.dev) (locale → IDR / MYR / USD), caches it, and still allows typing a price offline.
-3. **Nearby mosques:** needs a maps or places provider, so it waits on a cost and privacy review.
+3. ~~**Nearby mosques**~~ **(done; OpenStreetMap):** Worship → Nearby mosques lists Muslim places of worship within about 2 km of the prayer location via Overpass (`amenity=place_of_worship` + `religion=muslim`), proxied by the landing Worker (`/api/mosques`) so the app never talks to Overpass directly. Tap opens the system maps app (Apple Maps / `geo:` / OSM.org). No in-app map tiles and no Google Places key. Coverage follows OSM.
 4. **Optional backup and sync** of bookmarks and reading history across devices.
 5. **Scheduled alerts on Windows and Linux** (Phase 1, item 2; deferred until users ask): Android, iOS and macOS already schedule reminders; Windows and Linux stay on the Settings “unavailable” path for now. Windows could use `flutter_local_notifications` `zonedSchedule`; Linux still needs a closed-app design because that API is unimplemented there.
 6. **Native Linux chrome** ([Linux](#linux-follow-the-desktop-environment), step 2).
@@ -385,7 +385,7 @@ The landing page at [bedug.ardeman.com](https://bedug.ardeman.com) is a static s
 | `site/static/screens/` | The app screens on the home page: WebP iPhone renders, with Dzikir counter frames (`dzikir_count_frames_test.dart`), Qibla turn frames (`qibla_turn_frames_test.dart`), Fasting check frames (`fasting_check_frames_test.dart`) and Quran flip frames (iPhone + iPad from `quran_flip_frames_test.dart`) composited into Apple product bezels by `site/screens.sh` (needs `store/bezels/` and ffmpeg); refresh after updating goldens |
 | `site/dist/` | Build output, not committed |
 | `wrangler.jsonc` | Cloudflare Worker config that serves `site/dist/` |
-| `site/worker.js` | The Worker script: serves `site/dist/`, adds the visitor's location to the home pages, counts home-page visits by source, and proxies murattal ayah URLs (`site/murattal.js`) |
+| `site/worker.js` | The Worker script: serves `site/dist/`, adds the visitor's location to the home pages, counts home-page visits by source, proxies murattal ayah URLs (`site/murattal.js`), and nearby mosques via Overpass (`site/mosques.js`, `/api/mosques`) |
 | `.dev.vars.example` | Template for local Worker secrets (`QF_CLIENT_ID`, `QF_CLIENT_SECRET`); copy to `.dev.vars` (git-ignored) |
 
 The build copies the font and `icon.svg` from `assets/`, so the brand has one source, and builds the changelog page from `assets/changelog/changelog.json`. When a store listing or the Trakteer and Ko-fi pages go live, put the URL in `site/config.json`. When the app gains or changes a feature that the home page, the privacy policy or the terms of use describe, update every `site/i18n/*.json`.

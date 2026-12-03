@@ -13,11 +13,12 @@ import '../asmaul_husna/asmaul_husna_screen.dart';
 import '../duas/duas_screen.dart';
 import '../dzikir/dzikir.dart';
 import '../dzikir/dzikir_screen.dart';
+import '../mosques/nearby_mosques_screen.dart';
 import '../qibla/widgets/qibla_card.dart';
 import '../zakat/zakat_screen.dart';
 
-/// Worship tab: Qibla, dzikir (morning and evening, and after prayer), daily
-/// duas, the Asmaul Husna and the zakat calculator.
+/// Worship tab: Qibla, nearby mosques, dzikir (morning and evening, and after
+/// prayer), daily duas, the Asmaul Husna and the zakat calculator.
 class WorshipScreen extends StatelessWidget {
   const WorshipScreen({super.key, this.isActive = true});
 
@@ -38,6 +39,12 @@ class WorshipScreen extends StatelessWidget {
             TourTarget(
               control: TourControl.qibla,
               child: QiblaCard(feedbackEnabled: isActive),
+            ),
+            _WorshipEntry(
+              icon: Icons.mosque,
+              title: l10n.nearbyMosques,
+              subtitle: l10n.nearbyMosquesSubtitle,
+              builder: (_) => const NearbyMosquesScreen(),
             ),
             const TourTarget(
               control: TourControl.dzikir,

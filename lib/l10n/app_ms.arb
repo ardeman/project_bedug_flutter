@@ -514,5 +514,24 @@
   "guideLocation": "Gunakan lokasi automatik, atau matikannya dan pilih bandar pada baris di bawah.",
   "guideLanguage": "Tukar bahasa aplikasi di sini. Bahasa Arab juga menukar susun atur dari kanan ke kiri.",
   "guideReplay": "Buka Panduan aplikasi di sini pada bila-bila masa untuk mengenali semula kawalan ini.",
-  "tourDone": "Selesai"
+  "tourDone": "Selesai",
+  "nearbyMosques": "Masjid berdekatan",
+  "nearbyMosquesSubtitle": "Tempat ibadah di sekitar anda",
+  "nearbyMosquesEmpty": "Tiada masjid dalam jejari kira-kira 2 km. Liputan OpenStreetMap lebih nipis di sesetengah kawasan.",
+  "nearbyMosquesError": "Tidak dapat memuatkan masjid berdekatan. Semak sambungan anda dan cuba lagi.",
+  "nearbyMosquesNeedLocation": "Tetapkan lokasi solat dahulu supaya Bedug tahu di mana hendak mencari.",
+  "nearbyMosquesUnnamed": "Masjid",
+  "nearbyMosquesDistanceMeters": "{meters} m",
+  "@nearbyMosquesDistanceMeters": {
+    "placeholders": {
+      "meters": {"type": "int"}
+    }
+  },
+  "nearbyMosquesDistanceKm": "{km} km",
+  "@nearbyMosquesDistanceKm": {
+    "placeholders": {
+      "km": {"type": "String"}
+    }
+  },
+  "nearbyMosquesOsmCredit": "Data peta © penyumbang OpenStreetMap (ODbL)"
 }

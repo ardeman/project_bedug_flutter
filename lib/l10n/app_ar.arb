@@ -514,5 +514,24 @@
   "guideLocation": "استخدم الموقع التلقائي، أو أوقفه واختر مدينة من الصف التالي.",
   "guideLanguage": "غيّر لغة التطبيق هنا. تغيّر العربية أيضاً اتجاه الواجهة من اليمين إلى اليسار.",
   "guideReplay": "افتح جولة التطبيق هنا متى أردت التعرّف على هذه العناصر مجدداً.",
-  "tourDone": "تم"
+  "tourDone": "تم",
+  "nearbyMosques": "مساجد قريبة",
+  "nearbyMosquesSubtitle": "دور عبادة من حولك",
+  "nearbyMosquesEmpty": "لا توجد مساجد في نطاق نحو 2 كم. تغطية OpenStreetMap أضعف في بعض المناطق.",
+  "nearbyMosquesError": "تعذّر تحميل المساجد القريبة. تحقق من اتصالك وحاول مجدداً.",
+  "nearbyMosquesNeedLocation": "عيّن موقع الصلاة أولاً حتى يعرف بدوغ أين يبحث.",
+  "nearbyMosquesUnnamed": "مسجد",
+  "nearbyMosquesDistanceMeters": "{meters} م",
+  "@nearbyMosquesDistanceMeters": {
+    "placeholders": {
+      "meters": {"type": "int"}
+    }
+  },
+  "nearbyMosquesDistanceKm": "{km} كم",
+  "@nearbyMosquesDistanceKm": {
+    "placeholders": {
+      "km": {"type": "String"}
+    }
+  },
+  "nearbyMosquesOsmCredit": "بيانات الخريطة © مساهمو OpenStreetMap (ODbL)"
 }
