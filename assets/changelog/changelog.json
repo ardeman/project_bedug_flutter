@@ -5,6 +5,21 @@
       "date": null,
       "changes": [
         {
+          "type": "new",
+          "text": {
+            "en": "Murattal recitation (Alafasy and As-Sudais) can play from the Quran reader, with downloads, repeat, and lock-screen controls on phone, using Quran Foundation audio.",
+            "id": "Murattal (Alafasy dan As-Sudais) dapat diputar dari pembaca Al-Qur'an, dengan unduhan, pengulangan, dan kontrol layar kunci di ponsel, memakai audio Quran Foundation.",
+            "ms": "Murattal (Alafasy dan As-Sudais) boleh dimainkan dari pembaca Al-Quran, dengan muat turun, ulangan, dan kawalan skrin kunci pada telefon, menggunakan audio Quran Foundation.",
+            "ar": "يمكن تشغيل التلاوة المرتلة (العفاسي والسديس) من قارئ القرآن مع التنزيل والتكرار وعناصر التحكم في شاشة القفل على الهاتف عبر صوت Quran Foundation."
+          },
+          "store": {
+            "en": "Murattal in the Quran reader.",
+            "id": "Murattal di pembaca Al-Qur'an.",
+            "ms": "Murattal dalam pembaca Al-Quran.",
+            "ar": "تلاوة مرتلة في قارئ القرآن."
+          }
+        },
+        {
           "type": "fixed",
           "text": {
             "en": "Changing language no longer leaves the previous language's region and country in the location until you refresh.",

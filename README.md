@@ -213,10 +213,7 @@ The first store release ships when everything here is done. What is already buil
 
 Updates after the first release, roughly in this order. None of them blocks it.
 
-1. **Murattal (audio recitation; gated; license pending):** debug (and profile with `--dart-define=BEDUG_MURATTAL=true`) can play per-ayah MP3s from [EveryAyah](https://everyayah.com) (`lib/features/murattal/`), with play/pause from the ayah sheet, follow-highlight in list and mushaf, Alafasy or As-Sudais in Settings, lock-screen / background controls on iOS and Android (`audio_service`), local per-ayah downloads (surah-by-surah) plus a storage screen, and off / ayah / range repeat. Playback prefers a downloaded file, otherwise streams. Store/release builds keep murattal off until written permission. Still to come: more sources and word timings. A full Quran is roughly 0.7–1 GB per reciter at 64 kbps, so audio is never bundled. Before enabling store builds on Play, declare the media-playback foreground service use case in Play Console.
-   - **Several sources behind one interface:** each source is an adapter that turns a reciter, surah and ayah into an audio URL and optional timings, and the reciter list is data under `assets/content/`, so adding a reciter or source is mostly data. Features that only some sources have (word timings) fall back to ayah-level highlighting. Ship with one source and one or two reciters whose permission is confirmed, then add more.
-   - **Candidate sources (checked 2026-10-31):** [EveryAyah](https://everyayah.com) (one file per ayah, many reciters; no site-wide license, only a backlink request, and recitation rights unclear), the [Quran Foundation API](https://api-docs.quran.foundation/docs/sdk/audio/) (per-surah and per-ayah audio with ayah and word timings; needs API credentials through a backend; its [developer terms](https://api-docs.quran.foundation/legal/developer-terms/) require a separate written license for commercial redistribution), and [alquran.cloud](https://alquran.cloud/terms-and-conditions) (recitations licensed by the reciters for free, non-commercial redistribution only). Kemenag publishes no audio API or license.
-   - **Open:** Bedug has no ads, but the paid infaq may still count as commercial use under a candidate's terms, so check each one, and where in doubt get written permission (Quran Foundation's commercial license, or the reciter or their estate) before it ships, and each one is credited in the app.
+1. ~~**Murattal (audio recitation)**~~ **(done; Quran Foundation):** per-ayah playback via the [Quran Foundation Content API](https://api-docs.quran.foundation/docs/sdk/audio/) (`lib/features/murattal/`), proxied by the landing Cloudflare Worker so `client_secret` never ships in the app. Play/pause from the ayah sheet, follow-highlight, Alafasy or As-Sudais, lock-screen controls on iOS/Android, private per-ayah downloads + storage screen, and off / ayah / range repeat. Playback prefers a downloaded file, otherwise streams. Enabled in store builds under the [Developer Terms](https://api-docs.quran.foundation/legal/developer-terms/) (donations/IAP allowed when content stays in-app; credit Quran Foundation + reciter; no exporting raw audio). Still to come: word timings. Before Play listing with background audio, declare the media-playback foreground service use case in Play Console. Pass `--dart-define=BEDUG_MURATTAL=false` only to force murattal off.
 2. ~~**A gold-price source** for the zakat nisab (Phase 5)~~ **(done):** the zakat maal screen can fetch spot gold per gram from [goldprice.dev](https://goldprice.dev) (locale → IDR / MYR / USD), caches it, and still allows typing a price offline.
 3. **Nearby mosques:** needs a maps or places provider, so it waits on a cost and privacy review.
 4. **Optional backup and sync** of bookmarks and reading history across devices.
@@ -277,7 +274,7 @@ Prayer tracking and prayer-progress features (completion logs, streaks and qada 
 **Open decisions**
 
 - Licenses for each language's Quran translation (Kemenag, Saheeh International, Basmeih), duas and dzikir.
-- Licenses for murattal audio: EveryAyah (and reciters Alafasy / As-Sudais) for the gated MVP; ask EveryAyah / Quran Foundation help before enabling store builds (see [After release](#after-release)).
+- Murattal audio: Quran Foundation Content API via the Worker proxy; credit Quran Foundation and the reciter; offline files stay in private app storage (see [After release](#after-release) and their [Developer Terms](https://api-docs.quran.foundation/legal/developer-terms/)).
 
 ### Linux: follow the desktop environment
 
@@ -388,7 +385,8 @@ The landing page at [bedug.ardeman.com](https://bedug.ardeman.com) is a static s
 | `site/static/screens/` | The app screens on the home page: WebP iPhone renders, with Dzikir counter frames (`dzikir_count_frames_test.dart`), Qibla turn frames (`qibla_turn_frames_test.dart`), Fasting check frames (`fasting_check_frames_test.dart`) and Quran flip frames (iPhone + iPad from `quran_flip_frames_test.dart`) composited into Apple product bezels by `site/screens.sh` (needs `store/bezels/` and ffmpeg); refresh after updating goldens |
 | `site/dist/` | Build output, not committed |
 | `wrangler.jsonc` | Cloudflare Worker config that serves `site/dist/` |
-| `site/worker.js` | The Worker script: serves `site/dist/`, adds the visitor's location to the home pages and counts home-page visits by source |
+| `site/worker.js` | The Worker script: serves `site/dist/`, adds the visitor's location to the home pages, counts home-page visits by source, and proxies murattal ayah URLs (`site/murattal.js`) |
+| `.dev.vars.example` | Template for local Worker secrets (`QF_CLIENT_ID`, `QF_CLIENT_SECRET`); copy to `.dev.vars` (git-ignored) |
 
 The build copies the font and `icon.svg` from `assets/`, so the brand has one source, and builds the changelog page from `assets/changelog/changelog.json`. When a store listing or the Trakteer and Ko-fi pages go live, put the URL in `site/config.json`. When the app gains or changes a feature that the home page, the privacy policy or the terms of use describe, update every `site/i18n/*.json`.
 
@@ -402,6 +400,7 @@ Edit page markup in `site/templates/`; `${name}` inserts a value supplied by `si
 2. Project name `bedug` (it must match `name` in `wrangler.jsonc`), build command `python3 site/build.py`, deploy command `npx wrangler deploy` (the default), path `/`.
 3. Under the Worker's **Settings → Build → Build watch paths**, include `site/**`, `assets/fonts/**`, `assets/branding/**`, `assets/changelog/**` and `wrangler.jsonc` (and remove the default `*`), so app-only commits don't redeploy the site.
 4. Under **Settings → Domains & Routes**, add the custom domain `bedug.ardeman.com`. This needs `ardeman.com` as a zone in the same Cloudflare account.
+5. **Murattal (Quran Foundation):** create a Backend/server app in the [Developer Console](https://api-docs.quran.foundation/request-access/), then set Worker secrets (`npx wrangler secret put QF_CLIENT_ID` and `QF_CLIENT_SECRET`; optional `QF_ENV`, `QF_SCOPE`). Locally, copy `.dev.vars.example` to `.dev.vars`. The Flutter app calls `https://bedug.ardeman.com/api/murattal/ayah` and never holds the secret.
 
 Every push to `master` deploys, and other branches get preview URLs.
 

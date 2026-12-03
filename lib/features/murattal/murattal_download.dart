@@ -8,7 +8,7 @@ import '../quran/quran.dart';
 import 'murattal.dart';
 import 'murattal_source.dart';
 
-/// `001001.mp3`-style name matching EveryAyah files.
+/// `001001.mp3`-style private cache name (surah and ayah zero-padded).
 String murattalAyahFileName(AyahRef ayah) {
   final sss = ayah.surah.toString().padLeft(3, '0');
   final aaa = ayah.ayah.toString().padLeft(3, '0');
@@ -25,12 +25,6 @@ final murattalRootFactoryProvider = Provider<MurattalRootFactory>((ref) {
     if (!await root.exists()) await root.create(recursive: true);
     return root;
   };
-});
-
-final murattalHttpClientProvider = Provider<http.Client>((ref) {
-  final client = http.Client();
-  ref.onDispose(client.close);
-  return client;
 });
 
 class MurattalDownloadStore {
@@ -69,7 +63,7 @@ class MurattalDownloadStore {
   Future<File> downloadAyah(Reciter reciter, AyahRef ayah) async {
     final file = await fileFor(reciter.id, ayah);
     if (await file.exists()) return file;
-    final uri = source.urlFor(reciter, ayah);
+    final uri = await source.urlFor(reciter, ayah);
     final response = await client.get(uri);
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw HttpException('download failed (${response.statusCode})', uri: uri);

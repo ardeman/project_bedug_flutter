@@ -1,10 +1,10 @@
 {
-  "defaultId": "alafasy_128",
+  "defaultId": "alafasy",
   "reciters": [
     {
-      "id": "alafasy_128",
-      "source": "everyayah",
-      "folder": "Alafasy_128kbps",
+      "id": "alafasy",
+      "source": "quran_foundation",
+      "recitationId": "7",
       "name": {
         "en": "Mishary Rashid Alafasy",
         "id": "Misyari Rasyid Alafasy",
@@ -12,16 +12,16 @@
         "ar": "مشاري راشد العفاسي"
       },
       "credit": {
-        "en": "Audio from EveryAyah.com (Alafasy 128 kbps). License pending for store builds.",
-        "id": "Audio dari EveryAyah.com (Alafasy 128 kbps). Lisensi toko masih menunggu.",
-        "ms": "Audio daripada EveryAyah.com (Alafasy 128 kbps). Lesen kedai masih menunggu.",
-        "ar": "الصوت من EveryAyah.com (العفاسي 128 كيلوبت). ترخيص المتجر معلّق."
+        "en": "Audio from Quran Foundation (Alafasy). Reciter credited per their catalog.",
+        "id": "Audio dari Quran Foundation (Alafasy). Qari dicantumkan sesuai katalog mereka.",
+        "ms": "Audio daripada Quran Foundation (Alafasy). Qari dinamakan mengikut katalog mereka.",
+        "ar": "الصوت من Quran Foundation (العفاسي). يُنسب القارئ وفق فهرستها."
       }
     },
     {
-      "id": "sudais_64",
-      "source": "everyayah",
-      "folder": "Abdurrahmaan_As-Sudais_64kbps",
+      "id": "sudais",
+      "source": "quran_foundation",
+      "recitationId": "3",
       "name": {
         "en": "Abdurrahman As-Sudais",
         "id": "Abdurrahman As-Sudais",
@@ -29,10 +29,10 @@
         "ar": "عبد الرحمن السديس"
       },
       "credit": {
-        "en": "Audio from EveryAyah.com (As-Sudais 64 kbps). License pending for store builds.",
-        "id": "Audio dari EveryAyah.com (As-Sudais 64 kbps). Lisensi toko masih menunggu.",
-        "ms": "Audio daripada EveryAyah.com (As-Sudais 64 kbps). Lesen kedai masih menunggu.",
-        "ar": "الصوت من EveryAyah.com (السديس 64 كيلوبت). ترخيص المتجر معلّق."
+        "en": "Audio from Quran Foundation (As-Sudais). Reciter credited per their catalog.",
+        "id": "Audio dari Quran Foundation (As-Sudais). Qari dicantumkan sesuai katalog mereka.",
+        "ms": "Audio daripada Quran Foundation (As-Sudais). Qari dinamakan mengikut katalog mereka.",
+        "ar": "الصوت من Quran Foundation (السديس). يُنسب القارئ وفق فهرستها."
       }
     }
   ]

@@ -1,0 +1,12 @@
+# Copy to .dev.vars for `npx wrangler dev` (git-ignored).
+# Create a Backend/server app at https://api-docs.quran.foundation/request-access/
+# Production secrets:
+#   npx wrangler secret put QF_CLIENT_ID
+#   npx wrangler secret put QF_CLIENT_SECRET
+# Optional:
+#   npx wrangler secret put QF_ENV    # production | prelive
+#   npx wrangler secret put QF_SCOPE  # content.audio.read | content
+
+QF_CLIENT_ID=
+QF_CLIENT_SECRET=
+QF_ENV=production

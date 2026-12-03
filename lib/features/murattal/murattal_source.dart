@@ -1,7 +1,7 @@
 import '../quran/quran.dart';
 import 'murattal.dart';
 
-/// Turns a reciter and ayah into a streamable audio URL.
+/// Turns a reciter and ayah into a streamable audio URL (may hit the Worker).
 abstract class MurattalSource {
-  Uri urlFor(Reciter reciter, AyahRef ayah);
+  Future<Uri> urlFor(Reciter reciter, AyahRef ayah);
 }

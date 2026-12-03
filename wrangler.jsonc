@@ -19,9 +19,9 @@
   "assets": {
     "directory": "./site/dist",
     "binding": "ASSETS",
-    // Only the home pages go through the Worker; every other file is served
-    // straight from the assets.
-    "run_worker_first": ["/", "/en/", "/ar/", "/ms/"],
+    // Home pages (live phone geo) and murattal API routes go through the
+    // Worker; every other file is served straight from the assets.
+    "run_worker_first": ["/", "/en/", "/ar/", "/ms/", "/api/*"],
     "not_found_handling": "404-page"
   }
 }

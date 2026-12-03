@@ -1,6 +1,9 @@
 # Where separate projects are on this machine (see external-projects.example.json)
 external-projects.json
 
+# Cloudflare Worker local secrets (see .dev.vars.example)
+.dev.vars
+
 # Miscellaneous
 *.class
 *.log

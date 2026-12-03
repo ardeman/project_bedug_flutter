@@ -3,6 +3,9 @@
 // geolocation, so site/static/live.js can show that place's prayer times, and
 // counts the visit by where it came from (scripts/site_visits.py reads the
 // counts). No IP address, cookie or identifier is stored.
+// `/api/murattal/*` proxies Quran Foundation ayah audio URLs (secrets stay here).
+
+import { handleMurattal } from './murattal.js';
 
 // Instagram's in-app browser sends one of these as the referrer.
 const sourceByReferrerHost = {
@@ -67,6 +70,10 @@ function countVisit(request, env) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    const murattal = await handleMurattal(request, env, url);
+    if (murattal) return murattal;
+
     const response = await env.ASSETS.fetch(request);
     const cf = request.cf;
     const isHtml = (response.headers.get("content-type") || "").startsWith("text/html");

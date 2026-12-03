@@ -91,7 +91,9 @@ class MurattalAudioHandler extends BaseAudioHandler with SeekHandler {
       if (local != null) {
         await _player.setFilePath(local.path);
       } else {
-        await _player.setUrl(source.urlFor(reciter, ayah).toString());
+        final uri = await source.urlFor(reciter, ayah);
+        if (generation != _generation) return;
+        await _player.setUrl(uri.toString());
       }
       if (generation != _generation) return;
       await _player.play();
