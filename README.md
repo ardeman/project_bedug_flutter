@@ -207,19 +207,19 @@ The first store release ships when everything here is done. What is already buil
 1. **Device checks:** every item marked "checks pending" below: scheduled notification delivery at a real prayer time and the bundled sounds on iOS and macOS (Phase 1, item 2), the Sunnah fasting reminders (Phase 4, item 5), the Ramadan countdown, fasting log, sahur reminder and Ramadan widgets (Phase 4, item 4), the remaining [home screen widget](#home-screen-widgets) checks, the Quran reader, khatam planner and ayah of the day (Phase 3), the Hijri events, date adjustment, calendar source and their reminders (Phase 4), the re-themed screens and the liquid glass on iOS and macOS ([Design](#design-re-theme-the-app)), the Linux theme on real GNOME and KDE machines ([Linux](#linux-follow-the-desktop-environment)), and the infaq page and purchases ([Revenue](#revenue-infaq)).
 2. **Content review:** someone qualified reviews the dzikir collections, daily duas, Asmaul Husna meanings and after-prayer dzikir (Phase 2), the ayah-of-the-day selection and its reasons (Phase 3, item 3), and the zakat calculator's rules and wording (Phase 5).
 3. **Licenses:** permission for the Quran translations (Kemenag, Saheeh International, Basmeih) and the dua and dzikir sources (see Open decisions).
-4. **Store setup:** the infaq products and agreements, the Trakteer and Ko-fi pages and the Small Business Program ([Revenue: infaq](#revenue-infaq), Phase 1 and Owner setup).
+4. **Store setup:** the infaq products and agreements and the Small Business Program ([Revenue: infaq](#revenue-infaq), Phase 1 and Owner setup). Play Console declarations in [`docs/play-console.md`](docs/play-console.md).
 
 ### After release
 
 Updates after the first release, roughly in this order. None of them blocks it.
 
-1. ~~**Murattal (audio recitation)**~~ **(done; Quran Foundation):** per-ayah playback via the [Quran Foundation Content API](https://api-docs.quran.foundation/docs/sdk/audio/) (`lib/features/murattal/`), proxied by the landing Cloudflare Worker so `client_secret` never ships in the app. Play/pause from the ayah sheet, follow-highlight, Alafasy or As-Sudais, lock-screen controls on iOS/Android, private per-ayah downloads + storage screen, and off / ayah / range repeat. Playback prefers a downloaded file, otherwise streams. Enabled in store builds under the [Developer Terms](https://api-docs.quran.foundation/legal/developer-terms/) (donations/IAP allowed when content stays in-app; credit Quran Foundation + reciter; no exporting raw audio). Still to come: word timings. Before Play listing with background audio, declare the media-playback foreground service use case in Play Console. Pass `--dart-define=BEDUG_MURATTAL=false` only to force murattal off.
+1. ~~**Murattal (audio recitation)**~~ **(done; Quran Foundation):** per-ayah playback via the [Quran Foundation Content API](https://api-docs.quran.foundation/docs/sdk/audio/) (`lib/features/murattal/`), proxied by the landing Cloudflare Worker so `client_secret` never ships in the app. Play/pause from the ayah sheet, follow-highlight, Alafasy or As-Sudais, lock-screen controls on iOS/Android, private per-ayah downloads + storage screen, and off / ayah / range repeat. Playback prefers a downloaded file, otherwise streams. Enabled in store builds under the [Developer Terms](https://api-docs.quran.foundation/legal/developer-terms/) (donations/IAP allowed when content stays in-app; credit Quran Foundation + reciter; no exporting raw audio). Still to come: word timings. Declare media-playback + Data safety in Play Console before production with background audio ([`docs/play-console.md`](docs/play-console.md)). Pass `--dart-define=BEDUG_MURATTAL=false` only to force murattal off.
 2. ~~**A gold-price source** for the zakat nisab (Phase 5)~~ **(done):** the zakat maal screen can fetch spot gold per gram from [goldprice.dev](https://goldprice.dev) (locale → IDR / MYR / USD), caches it, and still allows typing a price offline.
 3. ~~**Nearby mosques**~~ **(done; OpenStreetMap):** Worship → Nearby mosques lists Muslim places of worship within about 2 km of the prayer location via Overpass (`amenity=place_of_worship` + `religion=muslim`), proxied by the landing Worker (`/api/mosques`) so the app never talks to Overpass directly. Tap opens the system maps app (Apple Maps / `geo:` / OSM.org). No in-app map tiles and no Google Places key. Coverage follows OSM.
 4. ~~**Optional backup and sync**~~ **(done; export/import):** Settings → Backup exports a `bedug.worship.v1` JSON file (bookmarks, last-read, khatam) and imports it on another device after confirm; no account and no cloud sync.
 5. ~~**Scheduled alerts on Windows and Linux**~~ **(skipped):** deferred until users ask; Android, iOS and macOS already schedule reminders.
 6. ~~**Native Linux chrome**~~ **(skipped):** not in the active After-release queue; see [Linux](#linux-follow-the-desktop-environment) if revisited.
-7. ~~**Infaq through Dahlunas on direct builds**~~ **(done; production live):** direct builds redeem Dahlunas codes (sandbox in debug/profile; production key id 2 in release). Trakteer and Ko-fi pages remain optional extras.
+7. ~~**Infaq through Dahlunas on direct builds**~~ **(done; production live):** direct builds redeem Dahlunas codes (sandbox in debug/profile; production key id 2 in release). Trakteer and Ko-fi pages are not planned.
 8. ~~**CarPlay and Android Auto**~~ **(skipped for now):** prototype stays in-tree; store car listing needs Apple Driving Task and Android Auto Weather approval first. See [`docs/car.md`](docs/car.md).
 ### Features: support daily Muslim activity
 
@@ -315,7 +315,7 @@ Bedug stays free and has no ads, on every platform and for good. It earns only f
 | --- | --- |
 | Android | In-app purchase (`in_app_purchase`, Play Billing, which in Indonesia supports e-wallets and carrier billing) |
 | iOS, macOS | In-app purchase (StoreKit) |
-| Windows, Linux | External links via `url_launcher`: [Trakteer](https://trakteer.id) (QRIS, e-wallets, bank transfer) listed first for the Indonesian locale, [Ko-fi](https://ko-fi.com) (PayPal, cards) listed first for other locales |
+| Windows, Linux | [Dahlunas](https://dahlunas.ardeman.com/projects/bedug) shop + redeemable infaq codes (QRIS via Midtrans) |
 
 Store rules require developer support on iOS, macOS and Android to go through in-app purchase, so the external links appear only on Windows and Linux.
 
@@ -327,8 +327,8 @@ The infaq method depends on where the build is distributed, not only on the plat
 | --- | --- | --- |
 | `play` | Android on Google Play | Play Billing |
 | `appstore` | iOS App Store (iPhone and iPad) and Mac App Store (native macOS) | StoreKit |
-| `direct` | Windows and Linux from the GitHub releases; later perhaps an Android APK | Dahlunas infaq code (Phase 2), Trakteer / Ko-fi links until then |
-| `fdroid` (later) | Android on F-Droid | Trakteer / Ko-fi links, plus F-Droid's Donate metadata |
+| `direct` | Windows and Linux from the GitHub releases; later perhaps an Android APK | Dahlunas infaq codes |
+| `fdroid` (later) | Android on F-Droid | Dahlunas codes and/or F-Droid Donate metadata |
 
 - Rollout order: `play` and `appstore` (iPhone, iPad and Mac) first; Windows and Linux ship as `direct` on GitHub releases. Do not Remove from Sale for macOS alone (universal purchase locks both Apple platforms; that would also pull iOS). Designed for iPad on Mac is unavailable while native macOS is approved. A direct Android APK stays available while Play is in closed testing; a macOS DMG, Snap, AppImage and `fdroid` stay skipped.
 - F-Droid bans proprietary SDKs, so a define flag is not enough there. Its build recipe must remove `in_app_purchase` from `pubspec.yaml` with a pre-build patch, and the code must compile without it.
@@ -338,25 +338,25 @@ The infaq method depends on where the build is distributed, not only on the plat
 
 1. **Store setup (manual):** paid-apps agreement, tax and bank details. Create the same product IDs in App Store Connect and Play Console:
    - non-consumables `infaq_small`, `infaq_medium` and `infaq_large`, priced as in Coba Lagi: a US base price of $0.99, $2.99 and $4.99, with Indonesia set by hand to Rp 5,000, 19,000 and 49,000, the same in both stores. Any of them is restored on a new device. Keep the US base: with an Indonesian base, Apple rounds Rp 5,000 and Rp 19,000 both up to $0.99 elsewhere. Family Sharing, once on, can't be turned off again.
-   Create the Trakteer and Ko-fi pages. In the App Store review notes, explain: "Infaq is a voluntary in-app purchase that funds Bedug's development. No money goes to a charity or a third party."
+   In the App Store review notes, explain: "Infaq is a voluntary in-app purchase that funds Bedug's development. No money goes to a charity or a third party."
 2. **`lib/features/infaq/` (done):** `infaqProvider` picks in-app purchase or links from the build channel (`DistributionChannel` in `lib/core/services/distribution_channel.dart`; without `CHANNEL`, a build gets its platform's store), listens for purchases from launch, loads the products, buys and completes purchases, restores earlier infaq, and handles cancellation and errors. It stores a `given` flag in `shared_preferences` (under the key `infaq_ad_free`, named when an infaq turned ads off), set by any infaq bought or restored, so the app keeps thanking the giver; the page says Restore purchases brings it back after a reinstall.
-3. **UI (done; device visual checks pending):** an "Infaq" row in Settings → About opens a page (`InfaqScreen`) with the tiers and their store prices, a restore row and a thank-you state after payment; on direct builds, Trakteer and Ko-fi rows. It is a pushed page like the other Settings pages rather than a sheet, so it uses the same grouped rows on every platform and needs no double-open guard. No nag pop-ups.
+3. **UI (done; device visual checks pending):** an "Infaq" row in Settings → About opens a page (`InfaqScreen`) with the tiers and their store prices, a restore row and a thank-you state after payment; on direct builds, Dahlunas shop and code entry. It is a pushed page like the other Settings pages rather than a sheet, so it uses the same grouped rows on every platform and needs no double-open guard. No nag pop-ups.
 4. **l10n keys (done)** (`infaq*`) in every ARB file, and tests (`test/infaq_test.dart`) for the provider with a fake `InAppPurchase` and for the page.
 
 **Phase 2: Infaq through Dahlunas on direct builds** (done; production catalog and key live)
 
-[Dahlunas](https://github.com/ardeman/project-dahlunas-go), Ardeman's own shop, sells Bedug infaq codes (project 2) at the same Rp 5,000, 19,000 and 49,000, paid through Midtrans. Sandbox since 2026-10-26; Midtrans production is open, but Bedug is not yet in the production catalog. Only `direct` (and later `fdroid`) builds use codes: store builds keep in-app purchase. A code is active on one device at a time and moves up to 3 times ([`docs/activation.md`](https://github.com/ardeman/project-dahlunas-go/blob/main/docs/activation.md), [`docs/code-format.md`](https://github.com/ardeman/project-dahlunas-go/blob/main/docs/code-format.md)). GitHub Android APKs pass `--dart-define=CHANNEL=direct` so they use Dahlunas rather than Play Billing. The landing Infak section links Dahlunas first.
+[Dahlunas](https://github.com/ardeman/project-dahlunas-go), Ardeman's own shop, sells Bedug infaq codes (project 2) at the same Rp 5,000, 19,000 and 49,000, paid through Midtrans. Sandbox and production catalogs are live. Only `direct` (and later `fdroid`) builds use codes: store builds keep in-app purchase. A code is active on one device at a time and moves up to 3 times ([`docs/activation.md`](https://github.com/ardeman/project-dahlunas-go/blob/main/docs/activation.md), [`docs/code-format.md`](https://github.com/ardeman/project-dahlunas-go/blob/main/docs/code-format.md)). GitHub Android APKs pass `--dart-define=CHANNEL=direct` so they use Dahlunas rather than Play Billing. The landing Infak section links Dahlunas first.
 
 1. **Install ID (done):** 16 random bytes in `shared_preferences`, 32 lowercase hex characters.
 2. **Code entry (done):** "Have a code?" on the infaq page for direct builds; posts to Dahlunas `/activations` with `"move": true`, verifies `DA1.` offline, stores code and activation, sets `given`.
 3. **Checks (done):** offline verify on launch; weekly online check with `"move": false`; on `moved`, clear and prompt re-entry.
-4. **Links (done):** Dahlunas shop row on direct builds (sandbox URL in debug/profile); landing `#infaq` CTA; Trakteer and Ko-fi stay until those pages exist and Bedug is on the production catalog.
+4. **Links (done):** Dahlunas shop row on direct builds (sandbox URL in debug/profile; production shop in release); landing `#infaq` CTA.
 5. **Keys (done):** debug/profile use sandbox key 1 `31267471750b709622d73dbf2dc88df415d67895609910fa967a0545b04f7e50` and `dah-lunas-sandbox.web.app`. Release uses production key id 2 `820275c082708b4be3887c0a51e468712c4f3fdc040d5124b5580a4d7d340b87` in [`lib/features/infaq/dahlunas_config.dart`](lib/features/infaq/dahlunas_config.dart).
 6. **Privacy and l10n (done):** site privacy + `infaqCode*` ARB keys; tests in `test/dahlunas_test.dart`.
 
 **Owner setup (not code)**
 
-- Create the Trakteer and Ko-fi accounts and put the handles in the code (`InfaqLinks` in `lib/features/infaq/infaq_provider.dart` assumes `trakteer.id/bedug` and `ko-fi.com/bedug`).
+- Play Console listing, media-playback foreground service, and Data safety: [`docs/play-console.md`](docs/play-console.md).
 - Enroll in Apple's Small Business Program so the App Store takes 15% instead of 30% (Google applies 15% to the first US$1M a year automatically).
 
 ## Store screenshots
@@ -388,7 +388,7 @@ The landing page at [bedug.ardeman.com](https://bedug.ardeman.com) is a static s
 | `site/worker.js` | The Worker script: serves `site/dist/`, adds the visitor's location to the home pages, counts home-page visits by source, proxies murattal ayah URLs (`site/murattal.js`), and nearby mosques via Overpass (`site/mosques.js`, `/api/mosques`) |
 | `.dev.vars.example` | Template for local Worker secrets (`QF_CLIENT_ID`, `QF_CLIENT_SECRET`); copy to `.dev.vars` (git-ignored) |
 
-The build copies the font and `icon.svg` from `assets/`, so the brand has one source, and builds the changelog page from `assets/changelog/changelog.json`. When a store listing or the Trakteer and Ko-fi pages go live, put the URL in `site/config.json`. When the app gains or changes a feature that the home page, the privacy policy or the terms of use describe, update every `site/i18n/*.json`.
+The build copies the font and `icon.svg` from `assets/`, so the brand has one source, and builds the changelog page from `assets/changelog/changelog.json`. When a store listing URL goes live, put it in `site/config.json`. When the app gains or changes a feature that the home page, the privacy policy or the terms of use describe, update every `site/i18n/*.json`.
 
 The phone preview uses exact Material glyph outlines from Flutter, stored with their license in `site/static/vendor/material-icons/`. After changing its icons, regenerate them on macOS with `swift scripts/export_site_icons.swift /path/to/flutter`.
 
@@ -447,7 +447,7 @@ The Play app is **Bedug: Jadwal Salat** (`com.ardeman.bedug`, default language I
 flutter build appbundle --release   # → build/app/outputs/bundle/release/app-release.aab
 ```
 
-The build number comes from `pubspec.yaml`, as for the Apple builds. The listing text is in `store/google_play/<locale>/`, the release notes for every language in one file to paste, `store/google_play/release_notes/<version>.txt`, and the graphics come from `store/render.sh`. A new developer account must run a closed test with at least 12 testers for 14 days before it can apply for production access.
+The build number comes from `pubspec.yaml`, as for the Apple builds. The listing text is in `store/google_play/<locale>/`, the release notes for every language in one file to paste, `store/google_play/release_notes/<version>.txt`, and the graphics come from `store/render.sh`. Foreground-service media playback, Data safety answers and listing limits: [`docs/play-console.md`](docs/play-console.md). A new developer account must run a closed test with at least 12 testers for 14 days before it can apply for production access.
 
 ## macOS
 
@@ -481,6 +481,7 @@ Each topic has one home. Update that file instead of copying its content somewhe
 | `docs/apple-ui.md` | AI coding agents and contributors | Liquid Glass, macOS window and nav bar, and sheet rules for iOS and macOS |
 | `docs/car.md` | AI coding agents and contributors | CarPlay and Android Auto templates, shared cache, store categories and device checks |
 | `docs/releasing.md` | AI coding agents and contributors | Release notes and store notes, release builds, iPhone delivery, app icons, version and build number |
+| `docs/play-console.md` | Owner and agents | Google Play listing paste paths, murattal media-playback FGS declaration, Data safety answers |
 | `docs/website.md` | AI coding agents and contributors | Landing page rules and the external projects file |
 | `docs/decisions.md` | Everyone | Architectural decisions, one line each |
 | `CONTRIBUTING.md` | Human contributors | Branches, bug reports, feature requests, pull requests |

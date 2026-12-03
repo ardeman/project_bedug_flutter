@@ -4,6 +4,8 @@ Release notes, store builds, icons and versions.
 
 CarPlay and Android Auto store categories, entitlement request text, operator checklist (Apple + Play), host allowlist and car device checks live in [`docs/car.md`](car.md). Do not claim car support in store listing copy, feature graphics or App Review marketing text until those categories are approved; follow the post-approval steps there before unlocking listing copy.
 
+Google Play listing paste paths, murattal media-playback foreground-service declaration and Data safety answers: [`docs/play-console.md`](play-console.md).
+
 ## Release notes
 
 - Release notes live in `assets/changelog/changelog.json`, newest release first, each change typed `new`, `improved` or `fixed` and written in all four languages. The app's What's New screen shows only the newest release (and check for updates); the website's changelog page lists every release. Both read the same JSON, so it is the one place user-facing text skips the ARB files. When a commit changes what users see, add a line to the top release. The top release's version must match `version:` in `pubspec.yaml` (a test checks this); its `date` stays `null` until it ships. Give a change `platforms` (`android`, `ios`, `macos`, `windows`, `linux`, `web`) when it doesn't reach every app platform, a short `store` text in all four languages when Play's 500-character limit needs it, and an `apple` text in all four when the full text names other platforms, stores or GitHub, which App Review rejects (Guideline 2.3.10); App Store descriptions likewise never mention Android or other platforms; then run `scripts/store_release_notes.py`, which writes the Play and App Store notes under `store/` (CI fails if they are out of date).

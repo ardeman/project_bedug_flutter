@@ -106,3 +106,4 @@ Architectural choices, one line each: date, decision, reason. Add new ones here.
 - 2026-12-03: After-release skips Win/Linux alerts, native Linux chrome, and CarPlay/Android Auto store work for now; active queue is optional backup/sync, then Dahlunas infaq (car prototype stays in-tree).
 - 2026-12-03: Worship backup is manual JSON export/import (`bedug.worship.v1`: last-read, bookmarks, khatam) from Settings, replacing those keys on import after confirm—no account or cloud sync.
 - 2026-12-03: Dahlunas production sells Bedug infaq codes (catalog key id 2); release direct builds verify with public key `820275c082708b4be3887c0a51e468712c4f3fdc040d5124b5580a4d7d340b87`.
+- 2026-12-03: Direct-build Infaq is Dahlunas-only; Trakteer and Ko-fi pages are not planned. Play Console listing, media-playback FGS and Data safety paste pack live in `docs/play-console.md`.

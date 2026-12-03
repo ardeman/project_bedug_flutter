@@ -8,7 +8,6 @@ import '../../core/constants/app_colors.dart';
 import '../../core/design/glass_controls.dart';
 import '../../core/design/liquid_glass.dart';
 import '../../core/design/platform_capabilities.dart';
-import '../../core/providers/locale_provider.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../settings/settings_section.dart';
@@ -16,8 +15,8 @@ import 'dahlunas_config.dart';
 import 'infaq_provider.dart';
 
 /// The infaq page: store tiers and restore on Play and App Store builds,
-/// Trakteer, Ko-fi and Dahlunas codes on direct builds. Opened from Settings,
-/// never as a pop-up.
+/// Dahlunas shop and codes on direct builds. Opened from Settings, never as a
+/// pop-up.
 class InfaqScreen extends ConsumerStatefulWidget {
   const InfaqScreen({super.key});
 
@@ -159,34 +158,21 @@ class _InfaqScreenState extends ConsumerState<InfaqScreen> {
   ) {
     final accent = AppColors.accentOf(ctx);
     final error = Theme.of(ctx).colorScheme.error;
-    PlatformListTile link(String name, String methods, Uri url) =>
-        PlatformListTile(
-          leading: Icon(Icons.volunteer_activism_outlined, color: accent),
-          title: Text(name),
-          subtitle: Text(methods),
-          trailing: const Icon(Icons.open_in_new),
-          onTap: () => launchUrl(url, mode: LaunchMode.externalApplication),
-        );
-    final trakteer = link(
-      l10n.infaqTrakteer,
-      l10n.infaqTrakteerMethods,
-      InfaqLinks.trakteer,
-    );
-    final kofi = link(l10n.infaqKofi, l10n.infaqKofiMethods, InfaqLinks.kofi);
-    // Trakteer takes Indonesian payments (QRIS, e-wallets); Ko-fi suits
-    // everyone else. Dahlunas is sandbox-first until Bedug is on production.
-    final indonesian = ref.watch(localeProvider).languageCode == 'id';
     final rows = <Widget>[
       if (DahlunasConfig.codesEnabled)
-        link(
-          l10n.infaqDahlunas,
-          l10n.infaqDahlunasMethods,
-          InfaqLinks.dahlunas,
+        PlatformListTile(
+          leading: Icon(Icons.volunteer_activism_outlined, color: accent),
+          title: Text(l10n.infaqDahlunas),
+          subtitle: Text(l10n.infaqDahlunasMethods),
+          trailing: const Icon(Icons.open_in_new),
+          onTap: () => launchUrl(
+            InfaqLinks.dahlunas,
+            mode: LaunchMode.externalApplication,
+          ),
         ),
-      ...indonesian ? [trakteer, kofi] : [kofi, trakteer],
     ];
     return [
-      SettingsSection(title: l10n.infaq, children: rows),
+      if (rows.isNotEmpty) SettingsSection(title: l10n.infaq, children: rows),
       if (DahlunasConfig.codesEnabled) ...[
         SettingsSection(
           children: [

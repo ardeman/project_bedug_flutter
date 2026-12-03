@@ -1,0 +1,62 @@
+# Google Play Console (Bedug)
+
+Paste pack for listing, murattal foreground service, and Data safety. Listing files live under `store/google_play/`. Release notes: `scripts/store_release_notes.py`.
+
+## Listing (App content / Store presence)
+
+Default language is Indonesian. Paste from the matching locale folder:
+
+| Field | Limit | Source |
+| --- | --- | --- |
+| App name | 30 | `store/google_play/<locale>/title.txt` |
+| Short description | 80 | `store/google_play/<locale>/short_description.txt` |
+| Full description | 4000 | `store/google_play/<locale>/full_description.txt` |
+| Release notes | 500 | `store/google_play/release_notes/<version>.txt` (one file, all locales) |
+
+Short descriptions are already ≤80 characters. Graphics: `store/render.sh` → feature graphic and phone screenshots under each locale.
+
+## Foreground service: media playback
+
+Manifest already declares `FOREGROUND_SERVICE_MEDIA_PLAYBACK` and `AudioService` with `foregroundServiceType="mediaPlayback"` for murattal (`audio_service`).
+
+In Play Console → **App content** → **Foreground service permissions** (wording varies), declare **Media playback** for Bedug:
+
+**Use case:** Media playback  
+
+**Description (paste):**
+
+```text
+Bedug plays Quran murattal (recitation) from the reader with optional background playback and lock-screen / notification media controls. The mediaPlayback foreground service runs only while murattal audio is playing; it is not used for prayer notifications or other features.
+```
+
+If Play asks for a demo video, record: open Quran → play murattal → leave the app → show the media notification / lock-screen controls continuing playback.
+
+## Data safety
+
+Policy: https://bedug.ardeman.com/privacy/ (and locale variants). Approximate answers for the form:
+
+| Topic | Answer |
+| --- | --- |
+| Collects personal info? | Yes (see rows below) |
+| Account / sign-in | No |
+| Encrypted in transit | Yes (HTTPS where anything leaves the device) |
+| Users can request deletion | Data is on-device; uninstall deletes it. No Bedug account to delete. |
+| Independent security review | No |
+
+**Data types**
+
+| Type | Collected? | Shared? | Purpose | Optional? | Ephemeral? |
+| --- | --- | --- | --- | --- | --- |
+| Approximate location | Yes | Yes — device geocoding (Google on Android) for the city label; when Nearby mosques is opened, coordinates go to bedug.ardeman.com then Overpass | App functionality (prayer times, Qibla, nearby mosques) | Yes (user can pick a city instead of GPS) | Not retained on Bedug servers beyond serving the mosques request |
+| Precise location | Yes | Same as approximate when GPS is used | Same | Yes | Same |
+| App interactions / in-app search | No analytics SDK | — | — | — | — |
+| Audio files | User may download murattal into private app storage | No | App functionality | Yes | On device until user deletes |
+| Purchase history | Play Billing only; Bedug stores a local “given” flag after a successful infaq | Handled by Google Play | App functionality | Yes | Local flag on device |
+
+Do **not** declare ads, advertising ID, crash logs, or analytics — Bedug has none.
+
+**Permissions reminder:** location (optional city mode), notifications, exact alarms (Android), internet (murattal stream, mosques, gold price, updates), foreground service media playback.
+
+## After filling
+
+Submit the declarations with the release that includes murattal background audio. Keep this file in sync when privacy or permissions change; update every `site/i18n/*/privacy` too.

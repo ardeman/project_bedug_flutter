@@ -25,8 +25,6 @@ abstract final class InfaqProducts {
 
 /// External infaq pages for builds without store billing.
 abstract final class InfaqLinks {
-  static final trakteer = Uri.parse('https://trakteer.id/bedug');
-  static final kofi = Uri.parse('https://ko-fi.com/bedug');
   static Uri get dahlunas => DahlunasConfig.shopUri;
 }
 

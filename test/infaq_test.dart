@@ -264,17 +264,17 @@ void main() {
     expect(store.bought, ['non-consumable:${InfaqProducts.medium}']);
   });
 
-  for (final (locale, first) in [('id', 'Trakteer'), ('en', 'Ko-fi')]) {
-    testWidgets('direct builds link $first first in $locale', (tester) async {
-      final container = await _container(
-        channel: DistributionChannel.direct,
-        prefs: {'app_locale': locale},
-      );
-      await _pumpInfaq(tester, container);
-      final trakteer = tester.getTopLeft(find.text('Trakteer')).dy;
-      final kofi = tester.getTopLeft(find.text('Ko-fi')).dy;
-      expect(first == 'Trakteer' ? trakteer < kofi : kofi < trakteer, isTrue);
-      expect(find.text('Restore purchases'), findsNothing);
-    });
-  }
+  testWidgets('direct builds show Dahlunas and no store restore', (
+    tester,
+  ) async {
+    final container = await _container(
+      channel: DistributionChannel.direct,
+      prefs: {'app_locale': 'en'},
+    );
+    await _pumpInfaq(tester, container);
+    expect(find.text('Dahlunas'), findsOneWidget);
+    expect(find.text('Trakteer'), findsNothing);
+    expect(find.text('Ko-fi'), findsNothing);
+    expect(find.text('Restore purchases'), findsNothing);
+  });
 }
