@@ -1,3 +1,4 @@
+• Optional Makkah and Madinah adhan, with Play full adhan on the alert.
 • Settings → Backup exports and imports a JSON file of Quran bookmarks, last-read position and khatam plan between devices, with no account.
 • Nearby mosques lists Muslim places of worship around your prayer location from OpenStreetMap, and opens each in your maps app.
 • Murattal recitation (Alafasy and As-Sudais) can play from the Quran reader, with downloads, repeat, and lock-screen controls on phone, using Quran Foundation audio.

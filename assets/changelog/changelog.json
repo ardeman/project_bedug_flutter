@@ -13,10 +13,10 @@
             "ar": "يمكن لكل تنبيه صلاة تشغيل أذان قصير من مكة أو المدينة (اختياري؛ الافتراضي يبقى صوت النظام أو البدوغ أو الصفارة أو الصامت). واختيار أي منهما يشغّل التسجيل الكامل عند وقت الصلاة على أندرويد، وعلى آبل عندما يكون بِدوغ مفتوحًا أو عند الضغط على تشغيل الأذان الكامل."
           },
           "store": {
-            "en": "Optional full Makkah and Madinah adhan.",
-            "id": "Azan lengkap Makkah dan Madinah opsional.",
-            "ms": "Azan penuh Makkah dan Madinah pilihan.",
-            "ar": "أذان مكة والمدينة الكامل الاختياري."
+            "en": "Optional azan sounds.",
+            "id": "Suara azan opsional.",
+            "ms": "Bunyi azan pilihan.",
+            "ar": "أصوات أذان اختيارية."
           },
           "apple": {
             "en": "Optional Makkah and Madinah adhan, with Play full adhan on the alert.",

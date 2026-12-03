@@ -1,3 +1,4 @@
+• Azan Makkah dan Madinah pilihan, dengan Main azan penuh pada amaran.
 • Tetapan → Sandaran mengeksport dan mengimport fail JSON penanda buku Al-Quran, kedudukan bacaan terakhir dan pelan khatam antara peranti, tanpa akaun.
 • Masjid berdekatan menyenaraikan tempat ibadah Muslim di sekitar lokasi solat daripada OpenStreetMap, dan membuka setiap satu dalam aplikasi peta.
 • Murattal (Alafasy dan As-Sudais) boleh dimainkan dari pembaca Al-Quran, dengan muat turun, ulangan, dan kawalan skrin kunci pada telefon, menggunakan audio Quran Foundation.

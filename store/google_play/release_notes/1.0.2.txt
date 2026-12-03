@@ -1,4 +1,5 @@
 <id>
+• Suara azan opsional.
 • Cadangan ibadah.
 • Masjid terdekat.
 • Audio murattal.
@@ -20,6 +21,7 @@
 • Countdown setelah zona.
 </id>
 <en-US>
+• Optional azan sounds.
 • Worship backup file.
 • Nearby mosques.
 • Murattal audio.
@@ -41,6 +43,7 @@
 • Stable countdown after TZ.
 </en-US>
 <ms-MY>
+• Bunyi azan pilihan.
 • Sandaran ibadah.
 • Masjid berdekatan.
 • Audio murattal.
@@ -62,6 +65,7 @@
 • Detik selepas zon.
 </ms-MY>
 <ar>
+• أصوات أذان اختيارية.
 • نسخة العبادة.
 • مساجد قريبة.
 • تلاوة مرتلة.

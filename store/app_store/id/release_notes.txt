@@ -1,3 +1,4 @@
+• Azan Makkah dan Madinah opsional, dengan Putar azan lengkap pada peringatan.
 • Pengaturan → Cadangan mengekspor dan mengimpor berkas JSON penanda Al-Qur'an, posisi terakhir dibaca, dan rencana khatam antarpangkat, tanpa akun.
 • Masjid terdekat menampilkan tempat ibadah Muslim di sekitar lokasi salat dari OpenStreetMap, dan membuka masing-masing di aplikasi peta.
 • Murattal (Alafasy dan As-Sudais) dapat diputar dari pembaca Al-Qur'an, dengan unduhan, pengulangan, dan kontrol layar kunci di ponsel, memakai audio Quran Foundation.
