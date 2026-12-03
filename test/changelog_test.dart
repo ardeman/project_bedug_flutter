@@ -55,7 +55,8 @@ void main() {
       for (final change in release['changes'] as List) {
         final listed = change['platforms'] as List?;
         if (listed != null) {
-          expect(listed, isNotEmpty, reason: release['version'] as String);
+          // Empty means in-app What's New only (omit from store notes).
+          if (listed.isEmpty) continue;
           expect(platforms.containsAll(listed), isTrue, reason: '$listed');
         }
         for (final key in ['store', 'apple']) {

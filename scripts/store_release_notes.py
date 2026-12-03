@@ -10,12 +10,13 @@ Usage: scripts/store_release_notes.py [version] [--check]
 
 The version defaults to the newest release. A change's optional "platforms"
 list (android, ios, macos, windows, linux, web) keeps it out of stores it
-doesn't reach; without it, the change applies to every app platform. Play
-uses a change's optional short "store" text, since it allows only 500
-characters per language; the App Store gets the full text, or a change's
-optional "apple" text when the full text names other platforms or download
-sources, which Apple rejects (Guideline 2.3.10). A language over its store's
-limit fails the run rather than dropping changes.
+doesn't reach; without it, the change applies to every app platform; an empty
+list keeps it out of every store note (in-app What's New only). Play uses a
+change's optional short "store" text, since it allows only 500 characters per
+language; the App Store gets the full text, or a change's optional "apple"
+text when the full text names other platforms or download sources, which
+Apple rejects (Guideline 2.3.10). A language over its store's limit fails the
+run rather than dropping changes.
 
 --check writes nothing and fails if a file is missing or out of date.
 """
