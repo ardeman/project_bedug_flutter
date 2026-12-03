@@ -9,7 +9,7 @@ A cross-platform Muslim prayer times app with a Hijri calendar, in Indonesian, E
 
 ## Features
 
-- A skippable first-launch tour spotlights individual controls with a small explanation beside each, scrolling them into view and skipping unavailable features; replay it from **Settings → App tour**. Permission prompts wait until the tour ends and require acknowledging an explanation. “Not now” defers access; retry location or enable notifications in Settings later.
+- A skippable first-launch tour spotlights individual controls with a small explanation beside each, scrolling them into view and skipping unavailable features; replay it from **Settings → App tour**. Permission prompts wait until the tour ends and require acknowledging an explanation. On Apple, the location explanation always continues to the system prompt (Guideline 5.1.1(iv)); “Not now” still defers notifications, and on Android it can defer location. Retry location or enable notifications in Settings later.
 
 - Live next-prayer countdown and adhan notifications.
 - Location source:

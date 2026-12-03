@@ -13,6 +13,7 @@
 • Tanggal Hijriah kini mengikuti kalender MABIMS secara bawaan, seperti yang dipakai Indonesia, Malaysia, Brunei, dan Singapura. Umm al-Qura tetap tersedia di Pengaturan.
 • Ikon Subuh menggunakan simbol tidur dan Magrib simbol matahari terbenam secara konsisten di aplikasi, situs web, widget layar utama, dan widget layar kunci.
 • Pada iPhone Duo yang setengah terlipat, halaman mushaf Al-Qur'an kini memenuhi layar.
+• Penjelasan lokasi di Apple selalu dilanjutkan ke permintaan izin sistem, tanpa penundaan Nanti saja.
 • Mengganti bahasa tidak lagi meninggalkan nama wilayah dan negara bahasa sebelumnya di lokasi sampai Anda menyegarkan.
 • Tombol ganti tampilan Al-Qur'an tetap di tepi kanan, jadi ketukan kedua setelah keluar mode halaman tidak lagi mengenai perbesar teks secara tidak sengaja.
 • Jika izin lokasi ditolak permanen, mengaktifkan kembali deteksi lokasi otomatis kini menawarkan untuk membuka pengaturan aplikasi Bedug.

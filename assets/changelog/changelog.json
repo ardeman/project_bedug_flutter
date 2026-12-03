@@ -5,6 +5,19 @@
       "date": null,
       "changes": [
         {
+          "type": "fixed",
+          "platforms": [
+            "ios",
+            "macos"
+          ],
+          "text": {
+            "en": "The location explanation on Apple always continues to the system permission prompt, with no Not now deferral.",
+            "id": "Penjelasan lokasi di Apple selalu dilanjutkan ke permintaan izin sistem, tanpa penundaan Nanti saja.",
+            "ms": "Penjelasan lokasi pada Apple sentiasa diteruskan ke permintaan kebenaran sistem, tanpa penangguhan Bukan sekarang.",
+            "ar": "شرح الموقع على أجهزة آبل ينتقل دائمًا إلى طلب إذن النظام دون تأجيل بـ ليس الآن."
+          }
+        },
+        {
           "type": "new",
           "text": {
             "en": "Settings → Backup exports and imports a JSON file of Quran bookmarks, last-read position and khatam plan between devices, with no account.",

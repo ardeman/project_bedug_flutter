@@ -110,3 +110,4 @@ Architectural choices, one line each: date, decision, reason. Add new ones here.
 - 2026-12-03: Direct-build Infaq is Dahlunas-only; Trakteer and Ko-fi pages are not planned. Play Console listing, media-playback FGS and Data safety paste pack live in `docs/play-console.md`.
 - 2026-12-03: Ship with bundled Quran translations and zikir/doa sources as credited; if a rights holder objects after launch, take the contested content down or replace it rather than blocking the first release on unanswered license letters.
 - 2026-12-03: AndroidManifest omits `android.hardware.type.automotive` while keeping `com.google.android.gms.car.application` for the Android Auto template service — Play forbids declaring both on one APK.
+- 2026-12-03: On Apple, the location permission rationale has only Continue (no “Not now”), so the system prompt always follows the custom message (Guideline 5.1.1(iv)); notifications and Settings-open prompts still allow deferral.

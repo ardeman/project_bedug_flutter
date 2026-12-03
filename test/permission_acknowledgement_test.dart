@@ -43,40 +43,73 @@ void main() {
     );
   });
 
-  for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
-    testWidgets(
-      'permission explanations can be declined and serialize on $platform',
-      (tester) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            navigatorKey: appNavigatorKey,
-            locale: const Locale('en'),
-            supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: const [
-              GlobalMaterialLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-              ...AppLocalizations.localizationsDelegates,
-            ],
-            home: const Scaffold(),
-          ),
-        );
-        final first = showPermissionAcknowledgement(AppPermission.location);
-        final duplicate = showPermissionAcknowledgement(AppPermission.location);
-        expect(identical(first, duplicate), isTrue);
-        final next = showPermissionAcknowledgement(AppPermission.notifications);
-        await tester.pumpAndSettle();
-        expect(find.text('Use your location?'), findsOneWidget);
-        expect(find.text('Notifications'), findsNothing);
-        await tester.tap(find.text('Not now'));
-        await tester.pumpAndSettle();
-        expect(await first, isFalse);
-        expect(find.text('Notifications'), findsOneWidget);
-        await tester.tap(find.text('Continue'));
-        await tester.pumpAndSettle();
-        expect(await next, isTrue);
-        expect(tester.takeException(), isNull);
-      },
-      variant: TargetPlatformVariant({platform}),
+  Future<void> pumpApp(WidgetTester tester) {
+    return tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: appNavigatorKey,
+        locale: const Locale('en'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          ...AppLocalizations.localizationsDelegates,
+        ],
+        home: const Scaffold(),
+      ),
     );
   }
+
+  testWidgets('Android permission explanations can be declined and serialize', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final first = showPermissionAcknowledgement(AppPermission.location);
+    final duplicate = showPermissionAcknowledgement(AppPermission.location);
+    expect(identical(first, duplicate), isTrue);
+    final next = showPermissionAcknowledgement(AppPermission.notifications);
+    await tester.pumpAndSettle();
+    expect(find.text('Use your location?'), findsOneWidget);
+    expect(find.text('Notifications'), findsNothing);
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    expect(await first, isFalse);
+    expect(find.text('Notifications'), findsOneWidget);
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(await next, isTrue);
+    expect(tester.takeException(), isNull);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets(
+    'Apple location acknowledgement has no Not now and always continues',
+    (tester) async {
+      await pumpApp(tester);
+      final location = showPermissionAcknowledgement(AppPermission.location);
+      await tester.pumpAndSettle();
+      expect(find.text('Use your location?'), findsOneWidget);
+      expect(find.text('Not now'), findsNothing);
+      expect(find.text('Continue'), findsOneWidget);
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(await location, isTrue);
+      expect(tester.takeException(), isNull);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+  );
+
+  testWidgets('Apple notifications can still be declined with Not now', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final notifications = showPermissionAcknowledgement(
+      AppPermission.notifications,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Notifications'), findsOneWidget);
+    expect(find.text('Not now'), findsOneWidget);
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    expect(await notifications, isFalse);
+    expect(tester.takeException(), isNull);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 }
