@@ -49,16 +49,16 @@ Use this when submitting the Driving Task request:
 
 > Bedug shows the next Muslim prayer time and a live countdown on CarPlay so drivers can see when the next prayer is due and plan a stop, without unlocking the phone or reading a full app UI. The CarPlay UI is read-only Information and List templates (next prayer, today's times, Ramadan imsak/iftar when relevant). No messaging, media browsing, maps, settings, or account flows appear in CarPlay.
 
-After Apple grants the entitlement: enable Driving Task on App ID `com.ardeman.bedug`, regenerate the provisioning profile, and keep `com.apple.developer.carplay-driving-task` in [`ios/Runner/Runner.entitlements`](../ios/Runner/Runner.entitlements).
+Apple granted Driving Task (email 2026-12-03). `com.apple.developer.carplay-driving-task` is in [`ios/Runner/Runner.entitlements`](../ios/Runner/Runner.entitlements) and [`RunnerDebug.entitlements`](../ios/Runner/RunnerDebug.entitlements). Still required once per App ID: enable **CarPlay Driving Task App** on `com.ardeman.bedug` in Certificates, Identifiers & Profiles, then regenerate (or let Xcode refresh) the provisioning profiles so device and App Store signing include the entitlement.
 
 ### Operator status (update as you go)
 
 | Step | Status |
 | --- | --- |
-| Apple Driving Task request submitted | submitted 2026-12-02 (Driving Task; Apple email pending) |
-| Apple entitlement granted | — |
-| App ID `com.ardeman.bedug` Driving Task capability + new provisioning profile | — |
-| Debug device builds | use `RunnerDebug.entitlements` (no Driving Task) so install works before Apple grants the capability; Release keeps `Runner.entitlements` |
+| Apple Driving Task request submitted | submitted 2026-12-02 |
+| Apple entitlement granted | granted 2026-12-03 (Apple Developer email) |
+| App ID `com.ardeman.bedug` Driving Task capability + new provisioning profile | done 2026-12-07 — **CarPlay Driving Task App** enabled on the App ID; signed Release device build embeds the entitlement and profile |
+| Entitlements in repo | `carplay-driving-task` in Release + Debug (2026-12-07) |
 | Play Console Android Auto / car app declared for review | not submitted |
 | Weather car-app quality checklist signed off | self-audit 2026-12-02 (see below); Play still decides |
 | Android Auto host allowlist | release uses library `hosts_allowlist_sample` (Google’s recommended production list); debug allows all for DHU |
