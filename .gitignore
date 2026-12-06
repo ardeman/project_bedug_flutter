@@ -59,3 +59,6 @@ app.*.map.json
 # Store screenshot renders (tool/screenshots) and device frames (tool/fetch_bezels.sh); Apple's frames may not be shared.
 /tool/screenshots/out/
 /store/bezels/
+
+# Scratch output (screenshots, recordings, temp files); keep out of git.
+/tmp/
