@@ -59,7 +59,7 @@ Apple granted Driving Task (email 2026-12-03). `com.apple.developer.carplay-driv
 | Apple entitlement granted | granted 2026-12-03 (Apple Developer email) |
 | App ID `com.ardeman.bedug` Driving Task capability + new provisioning profile | done 2026-12-07 — **CarPlay Driving Task App** enabled on the App ID; signed Release device build embeds the entitlement and profile |
 | Entitlements in repo | `carplay-driving-task` in Release + Debug (2026-12-07) |
-| Play Console Android Auto / car app declared for review | reviewed 2026-12-10 on version code 12 — crash at Auto launch (missing application `minCarApiLevel`); fixed in-tree, resubmit with a new version code |
+| Play Console Android Auto / car app declared for review | reviewed 2026-12-10 on version code 12 (Auto launch crash); fixed `minCarApiLevel`; **1.0.2+14** uploaded to closed testing (alpha) 2026-12-10 via `tools/play_upload.py` — confirm Publishing overview / Auto re-review in Console |
 | Weather car-app quality checklist signed off | self-audit 2026-12-02 (see below); Play still decides |
 | Android Auto host allowlist | release uses library `hosts_allowlist_sample` (Google’s recommended production list); debug allows all for DHU |
 | `androidx.car.app.minCarApiLevel` | must live under `<application>` meta-data — `AppInfo.retrieveMinCarAppApiLevel` ignores service meta-data (Play Auto launch crash on v12) |

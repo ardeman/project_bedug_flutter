@@ -2,6 +2,23 @@
 
 Paste pack for listing, murattal foreground service, and Data safety. Listing files live under `store/google_play/`. Release notes: `scripts/store_release_notes.py`.
 
+## CLI upload (closed testing)
+
+Same pattern as Bilah Aksara: ADC via `gcloud`, then [`tools/play_upload.py`](../tools/play_upload.py) (Android Publisher API). One-time auth and quota project `pamer-studio` are documented in that script’s docstring. Credentials live in gitignored `.secrets/play-adc.json`.
+
+```bash
+flutter build appbundle --release
+# venv with google-api-python-client + google-auth, then:
+python3 tools/play_upload.py \
+  --aab build/app/outputs/bundle/release/app-release.aab \
+  --name "1.0.2+14 closed" \
+  --notes store/google_play/release_notes/1.0.2.txt \
+  --track alpha \
+  --status completed
+```
+
+Closed testing uses the **alpha** track. After upload, send the change for review from **Publishing overview** if Play still shows a pending policy item.
+
 ## Listing (App content / Store presence)
 
 Default language is Indonesian. Paste from the matching locale folder:

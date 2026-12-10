@@ -4,6 +4,9 @@ external-projects.json
 # Cloudflare Worker local secrets (see .dev.vars.example)
 .dev.vars
 
+# Play Console ADC for tools/play_upload.py (never commit)
+.secrets/
+
 # Miscellaneous
 *.class
 *.log
