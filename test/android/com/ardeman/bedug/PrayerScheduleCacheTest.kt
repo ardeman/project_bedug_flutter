@@ -27,6 +27,23 @@ class PrayerScheduleCacheTest {
     }
 
     @Test
+    fun `blank and missing labels fall back to non-empty defaults`() {
+        val blank = PrayerScheduleCache.fromJson(
+            JSONObject("""{"title":"","today":"","refresh":""}"""),
+            nowMillis = now,
+            zone = zone,
+        )
+        assertEquals("Bedug", blank.title)
+        assertEquals("Today", blank.todayLabel)
+        assertEquals("Bedug", blank.refresh)
+
+        val missing = PrayerScheduleCache.fromJson(JSONObject(), nowMillis = now, zone = zone)
+        assertEquals("Bedug", missing.title)
+        assertEquals("Today", missing.todayLabel)
+        assertEquals("Bedug", missing.refresh)
+    }
+
+    @Test
     fun `picks the first future prayer as next and builds the day list`() {
         // Keep the JVM default zone aligned with the civil-day helper under test.
         val previous = TimeZone.getDefault()

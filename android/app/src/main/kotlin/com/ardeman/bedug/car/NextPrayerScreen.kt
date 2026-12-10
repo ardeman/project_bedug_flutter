@@ -74,9 +74,11 @@ class NextPrayerScreen(carContext: CarContext) : Screen(carContext) {
                 .build(),
         )
         if (snapshot.ramadanPhase != null || snapshot.ramadanMessage != null) {
+            val ramadanActionTitle =
+                (snapshot.ramadanTitle ?: snapshot.title).ifEmpty { snapshot.title }
             pane.addAction(
                 Action.Builder()
-                    .setTitle(snapshot.ramadanTitle ?: snapshot.title)
+                    .setTitle(ramadanActionTitle)
                     .setOnClickListener(
                         OnClickListener {
                             screenManager.push(RamadanCarScreen(carContext))

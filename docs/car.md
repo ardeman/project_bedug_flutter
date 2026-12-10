@@ -59,10 +59,11 @@ Apple granted Driving Task (email 2026-12-03). `com.apple.developer.carplay-driv
 | Apple entitlement granted | granted 2026-12-03 (Apple Developer email) |
 | App ID `com.ardeman.bedug` Driving Task capability + new provisioning profile | done 2026-12-07 — **CarPlay Driving Task App** enabled on the App ID; signed Release device build embeds the entitlement and profile |
 | Entitlements in repo | `carplay-driving-task` in Release + Debug (2026-12-07) |
-| Play Console Android Auto / car app declared for review | not submitted |
+| Play Console Android Auto / car app declared for review | reviewed 2026-12-10 on version code 12 — crash at Auto launch (missing application `minCarApiLevel`); fixed in-tree, resubmit with a new version code |
 | Weather car-app quality checklist signed off | self-audit 2026-12-02 (see below); Play still decides |
 | Android Auto host allowlist | release uses library `hosts_allowlist_sample` (Google’s recommended production list); debug allows all for DHU |
-| DHU smoke test | blocked 2026-12-02 — emulator installs Bedug + registers `BedugCarAppService` (AA settings even lists Bedug); DHU TCP connects then drops until Android Auto **Start head unit server** runs (needs developer mode). Pixel_XL AVD ships AA 4.3 without a usable overflow path from automation; use a physical phone with Play-updated Android Auto, or finish developer mode + head unit server by hand on the AVD |
+| `androidx.car.app.minCarApiLevel` | must live under `<application>` meta-data — `AppInfo.retrieveMinCarAppApiLevel` ignores service meta-data (Play Auto launch crash on v12) |
+| DHU smoke test | still operator-blocked (no device/AVD attached 2026-12-10); release merged manifest now has application `minCarApiLevel=1`. Re-run DHU on a physical phone with Play-updated Android Auto (developer mode → **Start head unit server**) before the next Play Auto upload |
 | Store listing / screenshots claim car support | **blocked** until both categories approved |
 
 ### Google Play / Android Auto path

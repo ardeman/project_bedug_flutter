@@ -5,6 +5,24 @@
       "date": null,
       "changes": [
         {
+          "type": "fixed",
+          "platforms": [
+            "android"
+          ],
+          "text": {
+            "en": "Android Auto opens again after a launch crash from a misplaced car API level declaration.",
+            "id": "Android Auto terbuka lagi setelah crash saat diluncurkan akibat deklarasi tingkat API mobil yang salah tempat.",
+            "ms": "Android Auto dibuka semula selepas ranap semasa pelancaran akibat pengisytiharan tahap API kereta yang tersalah tempat.",
+            "ar": "يعمل Android Auto مجددًا بعد تعطل عند التشغيل بسبب إعلان مستوى واجهة السيارة في المكان الخطأ."
+          },
+          "store": {
+            "en": "Android Auto launch crash fixed.",
+            "id": "Crash peluncuran Android Auto diperbaiki.",
+            "ms": "Ranap pelancaran Android Auto dibaiki.",
+            "ar": "إصلاح تعطل تشغيل Android Auto."
+          }
+        },
+        {
           "type": "new",
           "text": {
             "en": "Each prayer alert can play a short Makkah or Madinah adhan (opt-in; defaults stay the system sound, bedug, siren or silent). Choosing either also plays the full recording at prayer time on Android, and on Apple when Bedug is open or you tap Play full adhan.",

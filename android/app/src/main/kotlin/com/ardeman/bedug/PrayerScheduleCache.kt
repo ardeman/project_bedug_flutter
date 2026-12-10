@@ -99,10 +99,12 @@ object PrayerScheduleCache {
             phase != null -> null
             else -> ramadanIdleMessage(data, ramadan, locale, nowMillis)
         }
+        // Car App Library rejects blank template/row titles; optString(key, default)
+        // still returns "" when the key exists empty, so normalize here.
         return PrayerScheduleSnapshot(
-            title = data.optString("title", "Bedug"),
-            todayLabel = data.optString("today", "Today"),
-            refresh = data.optString("refresh", "Bedug"),
+            title = data.optString("title").ifEmpty { "Bedug" },
+            todayLabel = data.optString("today").ifEmpty { "Today" },
+            refresh = data.optString("refresh").ifEmpty { "Bedug" },
             location = data.optString("location"),
             localeTag = data.optString("locale", "id"),
             next = next,
@@ -165,8 +167,10 @@ object PrayerScheduleCache {
             when {
                 nowMillis in since until imsak -> {
                     return RamadanPhaseSnapshot(
-                        title = fast.optString("title"),
-                        label = ramadan.optString("untilImsak"),
+                        title = fast.optString("title").ifEmpty {
+                            ramadan.optString("title").ifEmpty { "Ramadan" }
+                        },
+                        label = ramadan.optString("untilImsak").ifEmpty { " " },
                         detail = "${ramadan.optString("imsak")} ${time(imsak)} · " +
                             "${ramadan.optString("fajr")} ${time(fajr)}",
                         targetMillis = imsak,
@@ -175,8 +179,10 @@ object PrayerScheduleCache {
                 }
                 nowMillis in imsak until iftar -> {
                     return RamadanPhaseSnapshot(
-                        title = fast.optString("title"),
-                        label = ramadan.optString("untilIftar"),
+                        title = fast.optString("title").ifEmpty {
+                            ramadan.optString("title").ifEmpty { "Ramadan" }
+                        },
+                        label = ramadan.optString("untilIftar").ifEmpty { " " },
                         detail = "${ramadan.optString("maghrib")} ${time(iftar)}",
                         targetMillis = iftar,
                         isSahur = false,
@@ -195,7 +201,9 @@ object PrayerScheduleCache {
     ): String {
         val expired = !ramadan.has("until") || nowMillis >= ramadan.optLong("until")
         val next = ramadan.optString("next")
-        if (expired || next.isEmpty()) return data.optString("refresh", "Bedug")
+        if (expired || next.isEmpty()) {
+            return data.optString("refresh").ifEmpty { "Bedug" }
+        }
         val date = DateFormat.getDateInstance(DateFormat.LONG, locale)
             .format(Date(ramadan.optLong("nextStart")))
         return next.replace("{date}", date)

@@ -19,8 +19,8 @@ class RamadanCarScreen(carContext: CarContext) : Screen(carContext) {
         if (phase != null) {
             pane.addRow(
                 Row.Builder()
-                    .setTitle(phase.title)
-                    .addText(phase.label)
+                    .setTitle(phase.title.ifEmpty { snapshot.ramadanTitle ?: snapshot.title })
+                    .addText(phase.label.ifEmpty { " " })
                     .build(),
             )
             val remaining = ((phase.targetMillis - System.currentTimeMillis())
@@ -42,12 +42,14 @@ class RamadanCarScreen(carContext: CarContext) : Screen(carContext) {
         } else {
             pane.addRow(
                 Row.Builder()
-                    .setTitle(snapshot.ramadanMessage ?: snapshot.refresh)
+                    .setTitle(
+                        (snapshot.ramadanMessage ?: snapshot.refresh).ifEmpty { snapshot.refresh },
+                    )
                     .build(),
             )
         }
         return PaneTemplate.Builder(pane.build())
-            .setTitle(snapshot.ramadanTitle ?: snapshot.title)
+            .setTitle((snapshot.ramadanTitle ?: snapshot.title).ifEmpty { snapshot.title })
             .setHeaderAction(Action.BACK)
             .build()
     }
