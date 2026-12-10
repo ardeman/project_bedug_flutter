@@ -12,6 +12,7 @@
 • Yang Baru dan pembaruan.
 • Hijriah bawaan: MABIMS.
 • Ikon Subuh.
+• Crash Auto diperbaiki.
 • Lokasi ikut bahasa.
 • Tampilan Quran tetap.
 • Lokasi → pengaturan.
@@ -34,13 +35,14 @@
 • What's New and updates.
 • Default Hijri: MABIMS.
 • Matching Subuh icons.
+• Auto crash fixed.
 • Location follows language.
 • Quran view stays put.
-• Denied location → settings.
-• Continue → notif settings.
+• Location → settings.
+• Continue → notifs.
 • Notif switches follow OS.
 • Missed notifs don't stack.
-• Stable countdown after TZ.
+• Countdown after TZ.
 </en-US>
 <ms-MY>
 • Bunyi azan pilihan.
@@ -56,6 +58,7 @@
 • Apa Baharu dan kemas kini.
 • Hijrah lalai: MABIMS.
 • Ikon Subuh.
+• Ranap Auto dibaiki.
 • Lokasi ikut bahasa.
 • Paparan Quran kekal.
 • Lokasi → tetapan.
@@ -78,6 +81,7 @@
 • ما الجديد والتحديثات.
 • الهجري افتراضيًا: MABIMS.
 • أيقونات الفجر.
+• إصلاح تعطل Auto.
 • الموقع يتبع اللغة.
 • عرض القرآن ثابت.
 • الموقع → الإعدادات.

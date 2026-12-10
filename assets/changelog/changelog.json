@@ -16,10 +16,10 @@
             "ar": "يعمل Android Auto مجددًا بعد تعطل عند التشغيل بسبب إعلان مستوى واجهة السيارة في المكان الخطأ."
           },
           "store": {
-            "en": "Android Auto launch crash fixed.",
-            "id": "Crash peluncuran Android Auto diperbaiki.",
-            "ms": "Ranap pelancaran Android Auto dibaiki.",
-            "ar": "إصلاح تعطل تشغيل Android Auto."
+            "en": "Auto crash fixed.",
+            "id": "Crash Auto diperbaiki.",
+            "ms": "Ranap Auto dibaiki.",
+            "ar": "إصلاح تعطل Auto."
           }
         },
         {
@@ -352,7 +352,7 @@
             "ar": "إذا رُفض إذن الموقع نهائياً، يعرض تفعيل اكتشاف الموقع تلقائياً مجدداً الآن فتح إعدادات تطبيق Bedug."
           },
           "store": {
-            "en": "Denied location → settings.",
+            "en": "Location → settings.",
             "id": "Lokasi → pengaturan.",
             "ms": "Lokasi → tetapan.",
             "ar": "الموقع → الإعدادات."
@@ -367,7 +367,7 @@
             "ar": "إذا كانت الإشعارات متوقفة في إعدادات النظام، يؤدي اختيار متابعة الآن إلى فتح إعدادات إشعارات Bedug."
           },
           "store": {
-            "en": "Continue → notif settings.",
+            "en": "Continue → notifs.",
             "id": "Lanjut buka setelan notif.",
             "ms": "Teruskan buka tetapan notif.",
             "ar": "متابعة تفتح الإشعارات."
@@ -592,7 +592,7 @@
             "ar": "لم يعد العد التنازلي للصلاة التالية يبدأ من جديد مراراً بعد انتقالك إلى منطقة زمنية أخرى."
           },
           "store": {
-            "en": "Stable countdown after TZ.",
+            "en": "Countdown after TZ.",
             "id": "Countdown setelah zona.",
             "ms": "Detik selepas zon.",
             "ar": "عدّ بعد المنطقة."
