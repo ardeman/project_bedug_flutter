@@ -14,7 +14,7 @@ Requires: google-api-python-client + google-auth
 Usage:
   python3 tools/play_upload.py \\
     --aab build/app/outputs/bundle/release/app-release.aab \\
-    --name "1.0.2+14 closed" \\
+    --name "14 (1.0.2)" \\
     --notes store/google_play/release_notes/1.0.2.txt \\
     --track alpha
 """
@@ -79,7 +79,11 @@ def _notes_from_plain(path: Path | None, lang: str) -> list[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--aab", type=Path, required=True)
-    ap.add_argument("--name", required=True, help='Release name, e.g. "1.0.2+14 closed"')
+    ap.add_argument(
+        "--name",
+        required=True,
+        help='Release name, e.g. "14 (1.0.2)" (Play Console default style)',
+    )
     ap.add_argument(
         "--notes",
         type=Path,

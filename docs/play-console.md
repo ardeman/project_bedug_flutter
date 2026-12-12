@@ -11,7 +11,7 @@ flutter build appbundle --release
 # venv with google-api-python-client + google-auth, then:
 python3 tools/play_upload.py \
   --aab build/app/outputs/bundle/release/app-release.aab \
-  --name "1.0.2+14 closed" \
+  --name "14 (1.0.2)" \
   --notes store/google_play/release_notes/1.0.2.txt \
   --track alpha \
   --status completed
