@@ -447,7 +447,11 @@ The Play app is **Bedug: Jadwal Salat** (`com.ardeman.bedug`, default language I
 flutter build appbundle --release   # → build/app/outputs/bundle/release/app-release.aab
 ```
 
-The build number comes from `pubspec.yaml`, as for the Apple builds. The listing text is in `store/google_play/<locale>/`, the release notes for every language in one file to paste, `store/google_play/release_notes/<version>.txt`, and the graphics come from `store/render.sh`. Foreground-service media playback, Data safety answers and listing limits: [`docs/play-console.md`](docs/play-console.md). A new developer account must run a closed test with at least 12 testers for 14 days before it can apply for production access.
+The build number comes from `pubspec.yaml`, as for the Apple builds. The listing text is in `store/google_play/<locale>/`, the release notes for every language in one file to paste, `store/google_play/release_notes/<version>.txt`, and the graphics come from `store/render.sh`. Foreground-service media playback, Data safety answers and listing limits: [`docs/play-console.md`](docs/play-console.md).
+
+Production stays closed until Google grants production access. This personal account has to keep a closed test (the alpha track) with at least 12 testers opted in continuously for 14 days, then apply from the Dashboard. A tester who opts out and back in restarts their own 14 days. When a review says the app needs more testing, those 14 days start again from that review: the Dashboard's third line ("14 days starting from the review date") has to be checked before applying again. Applying while it is empty starts another 14 days. Google also looks for testers who actually open the app, and for a closed-testing update that acts on their feedback. The next application should describe that new window.
+
+Play denied production access on 2026-12-16 at 23:14, the second denial. That application went in the same day at 07:31, after the previous 14-day line had already checked. Closed testing stays on alpha. Apply again only after the third line is checked, earliest about 2026-12-31.
 
 ## macOS
 
