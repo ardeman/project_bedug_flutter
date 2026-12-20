@@ -14,10 +14,10 @@ import 'khatam.dart';
 import 'quran.dart';
 import 'quran_mushaf.dart';
 
-/// One surah's ayahs, the Arabic with the translation for the app language,
-/// opened at [initialAyah], or in page mode the mushaf's pages. Remembers the
-/// ayah at the top of the screen, or the page's first ayah, as the last-read
-/// position.
+/// One surah's ayahs, the Arabic with how to read it and the translation for
+/// the app language, opened at [initialAyah], or in page mode the mushaf's
+/// pages. Remembers the ayah at the top of the screen, or the page's first
+/// ayah, as the last-read position.
 class QuranReaderScreen extends ConsumerStatefulWidget {
   final int surah;
   final int initialAyah;
@@ -99,14 +99,23 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
     final index = ref.watch(quranIndexProvider).value;
     final text = ref.watch(quranTextProvider);
     final translation = ref.watch(quranTranslationProvider);
+    final transliteration = ref.watch(quranTransliterationProvider);
+    final showTransliteration = ref.watch(
+      quranReadingProvider.select((r) => r.showTransliteration),
+    );
     final scale = ref.watch(quranReadingProvider.select((r) => r.textScale));
     final pageMode = ref.watch(quranReadingProvider.select((r) => r.pageMode));
     final titleSurah = pageMode
         ? _pageSurah ?? _position.surah
         : _position.surah;
 
-    final failed = text.hasError || translation.hasError;
-    final ready = index != null && text.hasValue && translation.hasValue;
+    final failed =
+        text.hasError || translation.hasError || transliteration.hasError;
+    final ready =
+        index != null &&
+        text.hasValue &&
+        translation.hasValue &&
+        transliteration.hasValue;
     return Scaffold(
       extendBodyBehindAppBar: PlatformCapabilities.isApple,
       appBar: GlassTopBar(
@@ -115,6 +124,16 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
           // Font-size controls lead so the view-mode switch stays on the
           // trailing edge in both modes; otherwise leaving page mode puts
           // A+ where the switch was and a second tap enlarges the text.
+          if (transliteration.value != null)
+            GlassTopBarAction(
+              icon: showTransliteration ? Icons.abc : Icons.abc_outlined,
+              tooltip: showTransliteration
+                  ? l10n.quranHideTransliteration
+                  : l10n.quranShowTransliteration,
+              onPressed: () => ref
+                  .read(quranReadingProvider.notifier)
+                  .setShowTransliteration(!showTransliteration),
+            ),
           if (!pageMode) ...[
             GlassTopBarAction(
               icon: Icons.text_decrease,
@@ -179,7 +198,13 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
             )
           : KeyedSubtree(
               key: ValueKey(_position),
-              child: _reader(ctx, index, text.requireValue, translation.value),
+              child: _reader(
+                ctx,
+                index,
+                text.requireValue,
+                translation.value,
+                showTransliteration ? transliteration.value : null,
+              ),
             ),
     );
   }
@@ -195,6 +220,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
     QuranIndex index,
     QuranText text,
     QuranText? translation,
+    QuranText? transliteration,
   ) {
     final surah = index.surah(_position.surah);
     final initial = _position.ayah.clamp(1, surah.ayahCount);
@@ -205,6 +231,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
       ayah: AyahRef(surah.number, ayah),
       arabic: ayahWithoutBasmala(text, AyahRef(surah.number, ayah)),
       translation: translation?.ayah(AyahRef(surah.number, ayah)),
+      transliteration: transliteration?.ayah(AyahRef(surah.number, ayah)),
       onAttach: (ctx) => _tiles[ayah] = ctx,
       onDetach: () => _tiles.remove(ayah),
     );
@@ -322,6 +349,9 @@ class _AyahTile extends ConsumerStatefulWidget {
   /// Null for Arabic readers, who read the text itself.
   final String? translation;
 
+  /// Latin reading aid; null when hidden or for Arabic readers.
+  final String? transliteration;
+
   /// Registers the tile's context while it is on screen.
   final ValueChanged<BuildContext> onAttach;
   final VoidCallback onDetach;
@@ -331,6 +361,7 @@ class _AyahTile extends ConsumerStatefulWidget {
     required this.ayah,
     required this.arabic,
     required this.translation,
+    required this.transliteration,
     required this.onAttach,
     required this.onDetach,
   });
@@ -421,6 +452,20 @@ class _AyahTileState extends ConsumerState<_AyahTile> {
                         .apply(fontSizeFactor: reading.textScale),
                   ),
                 ),
+                if (widget.transliteration case final transliteration?) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      end: AppSpacing.sm,
+                    ),
+                    child: Text(
+                      transliteration,
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: accent, fontStyle: FontStyle.italic)
+                          .apply(fontSizeFactor: reading.textScale),
+                    ),
+                  ),
+                ],
                 if (widget.translation case final translation?) ...[
                   const SizedBox(height: AppSpacing.sm),
                   Padding(

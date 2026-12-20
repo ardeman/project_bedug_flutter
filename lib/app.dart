@@ -14,8 +14,10 @@ import 'core/providers/system_accent_provider.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/app_theme_scope.dart';
 import 'home/home_screen.dart';
-import 'core/widgets/permission_acknowledgement.dart';
+import 'core/services/app_identity.dart';
 import 'core/services/prayer_widget_service.dart';
+import 'core/widgets/debug_build_marker.dart';
+import 'core/widgets/permission_acknowledgement.dart';
 import 'features/infaq/infaq_provider.dart';
 import 'features/quran/daily_ayah_widget.dart';
 import 'features/update/update_flow.dart';
@@ -45,7 +47,12 @@ class BedugApp extends ConsumerWidget {
 
     return MaterialApp(
       navigatorKey: appNavigatorKey,
-      onGenerateTitle: (ctx) => AppLocalizations.of(ctx).appName,
+      onGenerateTitle: (ctx) {
+        final name = AppLocalizations.of(ctx).appName;
+        return AppIdentity.showDebugMarker
+            ? '$name ${AppLocalizations.of(ctx).debugBuildBanner}'
+            : name;
+      },
       debugShowCheckedModeBanner: false,
       locale: locale,
       supportedLocales: supportedLocales,
@@ -73,7 +80,7 @@ class BedugApp extends ConsumerWidget {
       home: const HomeScreen(),
       builder: (context, child) => GlassAccessibilityScope(
         settings: glass,
-        child: AppThemeScope(child: child!),
+        child: AppThemeScope(child: DebugBuildMarker(child: child!)),
       ),
     );
   }

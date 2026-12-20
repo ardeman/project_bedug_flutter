@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/locale_provider.dart';
+import '../guides/madhhab.dart';
+import '../guides/madhhab_notes.dart';
 
 /// Bundled dzikir collections, keyed by id, in the order the picker lists
 /// them. Adding a collection is adding its JSON here and to `pubspec.yaml`.
@@ -43,6 +45,9 @@ class DzikirItem {
   /// always does.
   final Map<String, String> note;
 
+  /// How the schools differ on this dzikir, if they do.
+  final Map<WorshipMadhhab, Map<String, String>> madhhabNotes;
+
   const DzikirItem({
     required this.sessions,
     required this.arabic,
@@ -51,6 +56,7 @@ class DzikirItem {
     required this.repeat,
     required this.reference,
     this.note = const {},
+    this.madhhabNotes = const {},
   });
 
   String? noteFor(String languageCode) => note[languageCode] ?? note['en'];
@@ -114,6 +120,7 @@ DzikirCollection parseDzikirCollection(String source) {
           repeat: i['repeat'] as int,
           reference: i['reference'] as String,
           note: Map<String, String>.from(i['note'] as Map? ?? const {}),
+          madhhabNotes: parseMadhhabNotes(i['madhhab']),
         ),
     ],
   );

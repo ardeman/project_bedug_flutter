@@ -1,0 +1,6 @@
+// Store identity for TestFlight and the App Store. Sideload.local.xcconfig,
+// when present, overrides these.
+BEDUG_BUNDLE_ID = com.ardeman.bedug
+BEDUG_WIDGET_BUNDLE_ID = com.ardeman.bedug.PrayerWidget
+BEDUG_DISPLAY_NAME = Bedug
+BEDUG_APP_GROUP = group.com.ardeman.bedug

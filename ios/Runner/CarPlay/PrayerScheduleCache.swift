@@ -47,7 +47,7 @@ struct PrayerScheduleCache: Decodable {
   let refresh: String
   let ramadan: CarRamadanData?
 
-  static let appGroup = "group.com.ardeman.bedug"
+  static var appGroup: String { BedugAppGroup.id }
   static let key = "prayer_widget"
 
   static func load() -> PrayerScheduleCache? {

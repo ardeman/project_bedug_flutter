@@ -28,6 +28,9 @@ void main() {
   final english = parseQuranText(
     File(quranTranslationAsset('en')!).readAsStringSync(),
   );
+  final transliteration = parseQuranText(
+    File(quranTransliterationAsset).readAsStringSync(),
+  );
 
   test('the index lists 114 surahs, 6236 ayahs and 30 juz', () {
     expect(index.surahs, hasLength(114));
@@ -51,6 +54,13 @@ void main() {
       );
       expect(translation.surahs.map((s) => s.length), counts, reason: language);
       expect(translation.source, isNotEmpty, reason: language);
+    }
+    expect(transliteration.surahs.map((s) => s.length), counts);
+    expect(transliteration.source, isNotEmpty);
+    for (final surah in transliteration.surahs) {
+      for (final ayah in surah) {
+        expect(ayah, isNot(contains('<')), reason: ayah);
+      }
     }
   });
 
@@ -258,6 +268,9 @@ void main() {
         quranIndexProvider.overrideWith((ref) async => index),
         quranTextProvider.overrideWith((ref) async => text),
         quranTranslationProvider.overrideWith((ref) async => english),
+        quranTransliterationProvider.overrideWith(
+          (ref) async => transliteration,
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -317,6 +330,10 @@ void main() {
 
     final ayatAlKursi = find.text(english.ayah(const AyahRef(2, 255)));
     expect(ayatAlKursi, findsOneWidget);
+    expect(
+      find.text(transliteration.ayah(const AyahRef(2, 255))),
+      findsOneWidget,
+    );
     // The ayah sits at the top, with the ones before it built above.
     expect(tester.getTopLeft(find.text('2:255')).dy, lessThan(100));
 
@@ -335,6 +352,27 @@ void main() {
     expect(container.read(quranReadingProvider).bookmarks, [
       const AyahRef(2, 255),
     ]);
+  });
+
+  testWidgets('hides the Latin reading aid from the reader bar', (
+    tester,
+  ) async {
+    final container = await pump(
+      tester,
+      const QuranReaderScreen(surah: 2, initialAyah: 255),
+    );
+
+    expect(
+      find.text(transliteration.ayah(const AyahRef(2, 255))),
+      findsOneWidget,
+    );
+    await tester.tap(find.byTooltip('Hide how to read'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(transliteration.ayah(const AyahRef(2, 255))),
+      findsNothing,
+    );
+    expect(container.read(quranReadingProvider).showTransliteration, isFalse);
   });
 
   testWidgets('starts a khatam plan and marks reading in the reader', (
@@ -452,6 +490,10 @@ void main() {
       covered ? findsOneWidget : findsNothing,
     );
 
+    // The reading aid makes the sheet taller than its first detent, so the
+    // bookmark sits below the fold until the list is dragged.
+    await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Bookmark verse'));
     await tester.pump();
     expect(container.read(quranReadingProvider).bookmarks, [ayatAlKursi]);

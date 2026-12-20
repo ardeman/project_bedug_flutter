@@ -8,6 +8,7 @@ tanzil.net and writes them as JSON:
                        mushaf page starts
   text.json            the Arabic text, one list of ayahs per surah
   translation_XX.json  each language's translation in the same shape
+  transliteration.json Tanzil's English transliteration, a reading aid
 
 The text is kept verbatim, with Tanzil's copyright block, as its license
 requires. Run from the repository root:
@@ -17,6 +18,7 @@ requires. Run from the repository root:
 
 import json
 import pathlib
+import re
 import urllib.request
 import xml.etree.ElementTree as ElementTree
 
@@ -35,6 +37,10 @@ TRANSLATIONS = {
     "en": "en.sahih",
     "ms": "ms.basmeih",
 }
+
+# Latin reading aid for readers who cannot yet read the Arabic. Same
+# non-commercial Tanzil terms as the translations.
+TRANSLITERATION_ID = "en.transliteration"
 
 # Surah names as transliterated by Kemenag RI, also used for Malay. English
 # uses Tanzil's transliteration and Arabic the name itself.
@@ -90,6 +96,43 @@ def notice_field(notice, name):
     raise ValueError(f"{name} missing from the notice")
 
 
+def readable_transliteration(text):
+    """Turns Tanzil's marked-up transliteration into plain Latin text.
+
+    Underlined vowels become macrons, underlined consonants the matching
+    emphatic or fricative, AA the ayn, and bold tags (assimilation and
+    case endings) are dropped. Italic `th`/`dh` and the strong capital in
+    Allah keep their letters without the markup.
+    """
+    marks = {
+        "a": "ā",
+        "i": "ī",
+        "u": "ū",
+        "h": "ḥ",
+        "s": "ṣ",
+        "d": "ḍ",
+        "t": "ṭ",
+        "z": "ẓ",
+        "th": "th",
+        "dh": "dh",
+    }
+
+    def underline(match):
+        inner = match.group(1)
+        lower = inner.lower()
+        mapped = marks.get(lower, inner)
+        if inner[:1].isupper() and mapped:
+            mapped = mapped[0].upper() + mapped[1:]
+        return mapped
+
+    text = re.sub(r"<u>(.*?)</u>", underline, text, flags=re.I)
+    text = re.sub(r"</?b>", "", text, flags=re.I)
+    text = re.sub(r"</?i>", "", text, flags=re.I)
+    text = re.sub(r"</?strong>", "", text, flags=re.I)
+    text = text.replace("AA", "'").replace("aa", "'")
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def write(name, data):
     path = OUT / name
     path.write_text(
@@ -142,6 +185,17 @@ def main():
             "notice": notice,
             "surahs": ayahs,
         })
+
+    ayahs, notice = parse_tanzil(
+        fetch(TRANSLATION_URL.format(TRANSLITERATION_ID)), ayah_counts
+    )
+    write("transliteration.json", {
+        "source": "English Transliteration, via tanzil.net",
+        "notice": notice,
+        "surahs": [
+            [readable_transliteration(ayah) for ayah in surah] for surah in ayahs
+        ],
+    })
 
 
 if __name__ == "__main__":

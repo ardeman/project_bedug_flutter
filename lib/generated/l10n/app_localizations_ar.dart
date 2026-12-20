@@ -144,6 +144,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get madhabHanafi => 'الحنفي';
 
   @override
+  String get madhabMaliki => 'المالكي';
+
+  @override
+  String get madhabHanbali => 'الحنبلي';
+
+  @override
   String get hijriAdjustment => 'التاريخ الهجري';
 
   @override
@@ -175,6 +181,53 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '−$count $_temp0';
   }
+
+  @override
+  String get prayerAdjustment => 'تعديل أوقات الصلاة';
+
+  @override
+  String get prayerAdjustmentSubtitle =>
+      'حرّك كل وقت بالدقائق ليوافق الجدول المحلي';
+
+  @override
+  String get prayerAdjustmentNone => 'كما هو محسوب';
+
+  @override
+  String prayerAdjustmentLater(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'دقيقة',
+      many: 'دقيقة',
+      few: 'دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة',
+    );
+    return '+$count $_temp0';
+  }
+
+  @override
+  String prayerAdjustmentEarlier(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'دقيقة',
+      many: 'دقيقة',
+      few: 'دقائق',
+      two: 'دقيقتان',
+      one: 'دقيقة',
+    );
+    return '−$count $_temp0';
+  }
+
+  @override
+  String get prayerAdjustmentDecrease => 'دقيقة أبكر';
+
+  @override
+  String get prayerAdjustmentIncrease => 'دقيقة لاحقة';
+
+  @override
+  String get prayerAdjustmentReset => 'إعادة التعديلات';
 
   @override
   String get hijriSource => 'التقويم الهجري';
@@ -1064,6 +1117,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get duasLoadError => 'تعذّر تحميل الأدعية.';
 
   @override
+  String get wuduGuide => 'دليل الوضوء';
+
+  @override
+  String get wuduGuideSubtitle => 'الصفة والمصادر وملاحظات المذاهب';
+
+  @override
+  String get salatGuide => 'دليل الصلاة';
+
+  @override
+  String get salatGuideSubtitle => 'صفة الفريضة مع المصادر وملاحظات المذاهب';
+
+  @override
+  String get guideLoadError => 'تعذّر تحميل الدليل.';
+
+  @override
+  String get guideMadhhabHint =>
+      'اختر مذهبك. وتبقى ملاحظات المذاهب الأخرى ظاهرة ليتعارف الناس.';
+
+  @override
+  String get guideRulingWajib => 'واجب';
+
+  @override
+  String get guideRulingSunnah => 'سنة';
+
+  @override
+  String get guideRulingNotDone => 'لا يُفعل';
+
+  @override
+  String get guideOtherMadhhabs => 'ملاحظات المذاهب';
+
+  @override
   String get asmaulHusna => 'الأسماء الحسنى';
 
   @override
@@ -1071,6 +1155,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get asmaulHusnaLoadError => 'تعذّر تحميل الأسماء الحسنى.';
+
+  @override
+  String get recitationPlay => 'تشغيل التلاوة';
+
+  @override
+  String get recitationPause => 'إيقاف التلاوة مؤقتًا';
+
+  @override
+  String get recitationSlow => 'إبطاء التلاوة';
+
+  @override
+  String get recitationRepeat => 'تكرار التلاوة';
+
+  @override
+  String get quranShowTransliteration => 'إظهار طريقة القراءة';
+
+  @override
+  String get quranHideTransliteration => 'إخفاء طريقة القراءة';
+
+  @override
+  String get recitationAudioCredit =>
+      'تسجيل التلاوة: محمد جمعة لمشروع OpenDua، CC BY 4.0. ومقاطع القرآن تستخدم التلاوة في القارئ.';
+
+  @override
+  String get recitationAsmaAudioCredit =>
+      'النطق: محمد صادق، ويكيميديا كومنز، CC BY-SA 4.0.';
+
+  @override
+  String get debugBuildBanner => 'DEBUG';
 
   @override
   String get dzikirMorningReminder => 'أذكار الصباح';

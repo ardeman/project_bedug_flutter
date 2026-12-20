@@ -143,6 +143,8 @@ jobs:
       - name: Build
         run: |
           flutter pub get
+          cp macos/Runner/Configs/GitHub.xcconfig \
+            macos/Runner/Configs/GitHub.local.xcconfig
           FLUTTER_XCODE_CODE_SIGNING_ALLOWED=NO flutter build macos --release \
             --dart-define=BEDUG_DISTRIBUTION=github
           ditto -c -k --sequesterRsrc --keepParent \

@@ -9,6 +9,8 @@ import 'package:bedug/core/services/notification_preferences.dart';
 import 'package:bedug/core/services/notification_sound_preview.dart';
 import 'package:bedug/core/services/phone_sound_picker.dart';
 import 'package:bedug/core/services/prayer_service.dart';
+import 'package:bedug/core/services/prayer_time_adjustments.dart';
+import 'package:bedug/features/settings/prayer_adjustment_screen.dart';
 import 'package:bedug/core/widgets/calculation_method_picker.dart';
 import 'package:bedug/features/settings/settings_screen.dart';
 import 'package:bedug/core/services/widget_appearance.dart';
@@ -446,6 +448,54 @@ void main() {
       expect(container.read(settingsProvider).isHanafi, isFalse);
       expect(tester.takeException(), isNull);
     }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+  }
+
+  testWidgets('prayer adjustments move a time by a minute', (tester) async {
+    final container = await _pumpSettings(tester);
+
+    await tester.tap(find.text('Prayer time adjustment'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PrayerAdjustmentScreen), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('prayer-adjust-fajr-later')));
+    await tester.pumpAndSettle();
+    expect(container.read(settingsProvider).prayerAdjustments.fajr, 1);
+    await tester.tap(
+      find.byKey(const ValueKey('prayer-adjust-maghrib-earlier')),
+    );
+    await tester.pumpAndSettle();
+    expect(container.read(settingsProvider).prayerAdjustments.maghrib, -1);
+    await tester.tap(find.byTooltip('Reset adjustments'));
+    await tester.pumpAndSettle();
+    expect(
+      container.read(settingsProvider).prayerAdjustments,
+      const PrayerTimeAdjustments(),
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    container.invalidate(prayerProvider);
+  });
+
+  for (final brightness in Brightness.values) {
+    testWidgets(
+      'narrow Arabic prayer adjustments support large text in $brightness',
+      (tester) async {
+        final container = await _pumpSettings(
+          tester,
+          size: const Size(320, 932),
+          locale: const Locale('ar'),
+          textScale: 1.6,
+          brightness: brightness,
+          home: const PrayerAdjustmentScreen(),
+        );
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+        container.invalidate(prayerProvider);
+      },
+      variant: TargetPlatformVariant({
+        TargetPlatform.android,
+        TargetPlatform.iOS,
+        TargetPlatform.macOS,
+      }),
+    );
   }
 
   testWidgets('Expressive controls save settings', (tester) async {

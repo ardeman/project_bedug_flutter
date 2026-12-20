@@ -137,7 +137,8 @@ class PrayerNotifier extends Notifier<PrayerState> {
     ref.listen(settingsProvider, (prev, next) {
       if (prev?.method != next.method ||
           prev?.isHanafi != next.isHanafi ||
-          prev?.useAutoLocation != next.useAutoLocation) {
+          prev?.useAutoLocation != next.useAutoLocation ||
+          prev?.prayerAdjustments != next.prayerAdjustments) {
         load(
           requestPermission:
               prev?.useAutoLocation == false && next.useAutoLocation,
@@ -214,9 +215,10 @@ class PrayerNotifier extends Notifier<PrayerState> {
         locationLabel = city.name;
       }
 
-      final params = settings.method.getParameters();
-      if (settings.isHanafi) params.madhab = Madhab.hanafi;
-      final times = PrayerTimes.today(coords, params);
+      final times = PrayerTimes.today(
+        coords,
+        calculationParametersFor(settings),
+      );
 
       if (!ref.mounted || loadId != _loadId) return;
       state = state.copyWith(
@@ -466,8 +468,18 @@ class PrayerNotifier extends Notifier<PrayerState> {
   }
 }
 
-/// Prayer times on [date]'s calendar day, for the same place and method as
-/// [reference]. Calculated on demand, so the schedule can reach any date.
+/// Parameters for [settings]: the method, the Asr madhab and the user's
+/// minute offsets. Other days, widgets and notifications reuse these.
+CalculationParameters calculationParametersFor(AppSettings settings) {
+  final params = settings.method.getParameters();
+  if (settings.isHanafi) params.madhab = Madhab.hanafi;
+  settings.prayerAdjustments.applyTo(params);
+  return params;
+}
+
+/// Prayer times on [date]'s calendar day, for the same place, method and
+/// adjustments as [reference]. Calculated on demand, so the schedule can
+/// reach any date.
 PrayerTimes prayerTimesOn(PrayerTimes reference, DateTime date) => PrayerTimes(
   reference.coordinates,
   // Date only, so the time of day and DST never shift the result.

@@ -1,0 +1,7 @@
+// Optional override for ad-hoc / sideload Release builds. Copy this file to
+// Sideload.local.xcconfig (git-ignored) or pass the same keys from a script.
+// Release.xcconfig includes Sideload.local.xcconfig when it exists.
+BEDUG_BUNDLE_ID = com.ardeman.bedug.github
+BEDUG_WIDGET_BUNDLE_ID = com.ardeman.bedug.github.PrayerWidget
+BEDUG_DISPLAY_NAME = Bedug Sideload
+BEDUG_APP_GROUP = group.com.ardeman.bedug.github

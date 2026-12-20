@@ -4,6 +4,7 @@ import 'package:adhan/adhan.dart';
 import 'package:bedug/core/providers/locale_provider.dart';
 import 'package:bedug/core/services/prayer_service.dart';
 import 'package:bedug/core/services/notification_preferences.dart';
+import 'package:bedug/core/services/prayer_time_adjustments.dart';
 import 'package:bedug/features/dzikir/dzikir.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:geocoding/geocoding.dart';
@@ -295,6 +296,28 @@ void main() {
       },
     );
   }
+
+  test('prayer adjustments reload the schedule', () async {
+    SharedPreferences.setMockInitialValues({'use_auto_location': false});
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        notificationSchedulerProvider.overrideWithValue((_, _, _, _) async {}),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.listen(prayerProvider, (_, _) {});
+    await pumpEventQueue();
+    final before = container.read(prayerProvider).times!;
+    await container
+        .read(settingsProvider.notifier)
+        .setPrayerAdjustment(PrayerTimeSlot.fajr, 1);
+    await pumpEventQueue();
+    final after = container.read(prayerProvider).times!;
+    expect(after.fajr.difference(before.fajr), const Duration(minutes: 1));
+    expect(after.dhuhr, before.dhuhr);
+  });
 
   test(
     'notification changes reschedule without reloading prayer times',

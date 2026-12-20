@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/providers/locale_provider.dart';
 import '../quran/quran.dart';
+import '../recitation/recitation_player.dart';
 import 'murattal.dart';
 import 'murattal_download.dart';
 import 'murattal_handler.dart';
@@ -148,6 +149,59 @@ class MurattalPlayerNotifier extends Notifier<MurattalPlayerState> {
       ayah: ayah,
       ayahCount: surah.ayahCount,
       title: '${surah.nameFor('en')}: ${ayah.ayah}',
+    );
+  }
+
+  /// Plays [from] through [to] once, then stops. Does not change the
+  /// reader's saved repeat setting.
+  Future<void> playAyahRange(
+    AyahRef from,
+    AyahRef to, {
+    bool slow = false,
+    bool repeat = false,
+  }) async {
+    if (!ref.read(murattalFeatureProvider)) return;
+    if (from.surah != to.surah || to.ayah < from.ayah) return;
+    final catalog = await ref.read(murattalCatalogProvider.future);
+    final reciter = catalog.byId(ref.read(murattalReciterIdProvider));
+    final index = await ref.read(quranIndexProvider.future);
+    final surah = index.surah(from.surah);
+    final handler = await _ensureHandler();
+    handler.configureRepeat(
+      repeat: repeat ? MurattalRepeat.range : MurattalRepeat.off,
+      rangeStart: from.ayah,
+      rangeEnd: to.ayah,
+    );
+    await handler.playAyah(
+      reciter: reciter,
+      ayah: from,
+      ayahCount: surah.ayahCount,
+      title: '${surah.nameFor('en')}: ${from.ayah}',
+      stopAfterAyah: to.ayah,
+      speed: slow ? recitationSlowRate : 1,
+    );
+  }
+
+  /// Changes speed for the current recitation without saving a preference.
+  Future<void> setPlaybackSpeed(double speed) async {
+    final handler = _handler;
+    if (handler == null) return;
+    await handler.setPlaybackSpeed(speed);
+  }
+
+  /// Repeats [start]–[end] for a dzikir or dua passage, without changing the
+  /// reader's saved repeat setting.
+  Future<void> setSessionRepeat({
+    required bool repeat,
+    required int start,
+    required int end,
+  }) async {
+    final handler = _handler;
+    if (handler == null) return;
+    handler.configureRepeat(
+      repeat: repeat ? MurattalRepeat.range : MurattalRepeat.off,
+      rangeStart: start,
+      rangeEnd: end,
     );
   }
 

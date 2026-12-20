@@ -1,23 +1,3 @@
-• Azan Makkah dan Madinah opsional, dengan Putar azan lengkap pada peringatan.
-• Pengaturan → Cadangan mengekspor dan mengimpor berkas JSON penanda Al-Qur'an, posisi terakhir dibaca, dan rencana khatam antarpangkat, tanpa akun.
-• Masjid terdekat menampilkan tempat ibadah Muslim di sekitar lokasi salat dari OpenStreetMap, dan membuka masing-masing di aplikasi peta.
-• Murattal (Alafasy dan As-Sudais) dapat diputar dari pembaca Al-Qur'an, dengan unduhan, pengulangan, dan kontrol layar kunci di ponsel, memakai audio Quran Foundation.
-• Kalkulator zakat dapat mengisi harga emas per gram dari harga spot terkini, dan Anda tetap bisa mengisinya sendiri saat offline.
-• Sumber kalender Hijriah kini mencakup KHGT (Muhammadiyah) dan Diyanet di samping Ummul Qura dan MABIMS.
-• Tab Kalender menelusuri bulan Hijriah, peristiwa harian dan puasa sunah, dengan hari besar Islam dan catatan puasa dipindah dari Ibadah.
-• Widget salat dan Ramadan di layar utama bisa memakai latar transparan agar wallpaper tetap terlihat.
-• Bedug memeriksa pembaruan saat dibuka (bisa dimatikan di Yang Baru), dan Yang Baru dapat membuka App Store saat ada versi baru.
-• Panduan aplikasi menyorot setiap kontrol, menggulirnya agar terlihat, dan menjelaskannya dalam gelembung kecil di dekatnya. Permintaan izin tetap menunggu persetujuan Anda.
-• Jendela Mac dan kartu desktop memakai sudut yang lebih rapat, dan ikon sidebar lebih mendekati well berwarna System Settings.
-• Di Mac, tab berada di sidebar seperti System Settings, dan jendela lebar menjaga daftar pada lebar yang mudah dibaca.
-• Pengaturan → Yang Baru menampilkan perubahan versi ini dan periksa pembaruan di satu tempat; daftar perubahan lengkap tetap di situs.
-• Tanggal Hijriah kini mengikuti kalender MABIMS secara bawaan, seperti yang dipakai Indonesia, Malaysia, Brunei, dan Singapura. Umm al-Qura tetap tersedia di Pengaturan.
-• Ikon Subuh menggunakan simbol tidur dan Magrib simbol matahari terbenam secara konsisten di aplikasi, situs web, widget layar utama, dan widget layar kunci.
-• Pada iPhone Duo yang setengah terlipat, halaman mushaf Al-Qur'an kini memenuhi layar.
-• Penjelasan lokasi di Apple selalu dilanjutkan ke permintaan izin sistem, tanpa penundaan Nanti saja.
-• Mengganti bahasa tidak lagi meninggalkan nama wilayah dan negara bahasa sebelumnya di lokasi sampai Anda menyegarkan.
-• Tombol ganti tampilan Al-Qur'an tetap di tepi kanan, jadi ketukan kedua setelah keluar mode halaman tidak lagi mengenai perbesar teks secara tidak sengaja.
-• Jika izin lokasi ditolak permanen, mengaktifkan kembali deteksi lokasi otomatis kini menawarkan untuk membuka pengaturan aplikasi Bedug.
-• Jika notifikasi dinonaktifkan di pengaturan sistem, memilih Lanjutkan kini membuka pengaturan notifikasi Bedug.
-• Sakelar notifikasi kini mengikuti izin sistem, termasuk setelah memilih Nanti saja atau kembali dari pengaturan sistem.
-• Hitung mundur salat berikutnya tidak lagi terus berulang setelah Anda berpindah zona waktu.
+• Setiap waktu salat dapat digeser beberapa menit, dari 30 menit lebih awal hingga 30 menit lebih lambat, agar jadwal, notifikasi, dan widget sesuai jadwal setempat.
+• Panduan wudu dan salat, serta doa dan zikir, mencantumkan sumbernya dan menampilkan perbedaan mazhab Syafi'i, Hanafi, Maliki, dan Hanbali.
+• Doa, zikir, Asmaul Husna, dan Al-Qur'an menampilkan cara baca teks Arab, dengan putar, perlambat, dan ulang untuk bacaan yang punya rekaman berlisensi.

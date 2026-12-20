@@ -124,14 +124,14 @@
         "alt": "Pembaca al-Quran memaparkan halaman pertama al-Baqarah",
         "alt_ipad": "Pembaca al-Quran pada iPad memaparkan hamparan mushaf dua halaman",
         "title": "Tersusun seperti mushaf.",
-        "body": "Selak 604 halaman mushaf Madinah seperti kertas, atau baca ayat demi ayat dengan terjemahan, penanda dan pelan khatam mengikut juzuk."
+        "body": "Selak 604 halaman mushaf Madinah seperti kertas, atau baca ayat demi ayat dengan cara baca, terjemahan, penanda dan pelan khatam mengikut juzuk."
       },
       {
         "screen": "dzikir",
         "label": "Zikir",
         "alt": "Kad zikir pagi untuk Al-Ikhlas dengan transliterasinya dan kiraan 3×",
         "title": "Kiraannya ada pada kad.",
-        "body": "Kumpulan pagi dan petang dengan Arab, transliterasi dan terjemahan — ketik untuk mengira, tekan lama untuk bermula semula."
+        "body": "Kumpulan pagi dan petang dengan Arab, transliterasi, terjemahan dan audio — ketik untuk mengira, tekan lama untuk bermula semula."
       },
       {
         "screen": "qibla",
@@ -178,7 +178,7 @@
       },
       {
         "title": "Doa dan Asmaul Husna",
-        "body": "Zikir selepas solat, doa harian untuk bangun tidur, makan dan bermusafir, serta 99 nama Allah."
+        "body": "Zikir selepas solat, doa harian untuk bangun tidur, makan dan bermusafir, panduan wuduk dan solat, serta 99 nama Allah, masing-masing dengan sumbernya, cara baca, dan catatan empat mazhab jika berbeza."
       },
       {
         "title": "Zakat",
@@ -377,7 +377,7 @@
       {
         "heading": "Teks al-Quran dan kandungan lain",
         "body": [
-          "Teks al-Quran ialah teks Uthmani daripada <a href=\"{tanzil}\">Tanzil</a>, dipaparkan tanpa diubah di bawah lesen Creative Commons Attribution 3.0. Terjemahannya daripada Tanzil untuk kegunaan bukan komersial, dan zikir, doa serta kandungan lain daripada sumber yang dinyatakan dalam aplikasi. Setiap satu kekal di bawah lesennya sendiri, jadi jangan salin daripada Bedug untuk tujuan komersial."
+          "Teks al-Quran ialah teks Uthmani daripada <a href=\"{tanzil}\">Tanzil</a>, dipaparkan tanpa diubah di bawah lesen Creative Commons Attribution 3.0. Terjemahan dan transliterasinya daripada Tanzil untuk kegunaan bukan komersial, zikir, doa serta kandungan lain daripada sumber yang dinyatakan dalam aplikasi, dan audio bacaan daripada OpenDua (CC BY 4.0) serta Wikimedia Commons (CC BY-SA 4.0). Setiap satu kekal di bawah lesennya sendiri, jadi jangan salin daripada Bedug untuk tujuan komersial."
         ]
       },
       {

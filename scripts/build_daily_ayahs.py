@@ -19,11 +19,13 @@ QURAN = pathlib.Path("assets/content/quran")
 DAILY = QURAN / "daily_ayahs.json"
 
 # Language → the file with its text; Arabic readers read the text itself.
+# `tr` is Tanzil's transliteration, shown as a reading aid.
 TEXTS = {
     "ar": "text.json",
     "id": "translation_id.json",
     "en": "translation_en.json",
     "ms": "translation_ms.json",
+    "tr": "transliteration.json",
 }
 
 

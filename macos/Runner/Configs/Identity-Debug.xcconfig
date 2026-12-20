@@ -1,0 +1,3 @@
+// Debug and profile installs sit beside the Mac App Store app.
+PRODUCT_BUNDLE_IDENTIFIER = com.ardeman.bedug.debug
+BEDUG_DISPLAY_NAME = Bedug Debug

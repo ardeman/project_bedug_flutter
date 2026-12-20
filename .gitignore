@@ -7,6 +7,10 @@ external-projects.json
 # Play Console ADC for tools/play_upload.py (never commit)
 .secrets/
 
+# Local sideload identity (see scripts/prepare_sideload_identity.sh)
+/ios/Flutter/Sideload.local.xcconfig
+/macos/Runner/Configs/GitHub.local.xcconfig
+
 # Miscellaneous
 *.class
 *.log
@@ -65,3 +69,6 @@ app.*.map.json
 
 # Scratch output (screenshots, recordings, temp files); keep out of git.
 /tmp/
+
+# Wikimedia Commons OGG sources; the build converts them to AAC.
+/assets/content/recitation/_asma_src/

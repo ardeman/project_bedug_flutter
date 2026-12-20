@@ -47,6 +47,10 @@ class MurattalAudioHandler extends BaseAudioHandler with SeekHandler {
   int _rangeEnd = 1;
   int _generation = 0;
 
+  /// When set, playback stops after this ayah instead of continuing through
+  /// the surah. Used when a dzikir or dua is a Quran passage.
+  int? _stopAfterAyah;
+
   final _ayahController = StreamController<AyahRef?>.broadcast();
 
   /// Current ayah for the Quran highlight UI.
@@ -71,9 +75,12 @@ class MurattalAudioHandler extends BaseAudioHandler with SeekHandler {
     required AyahRef ayah,
     required int ayahCount,
     String? title,
+    int? stopAfterAyah,
+    double speed = 1,
   }) async {
     _reciter = reciter;
     _ayahCount = ayahCount;
+    _stopAfterAyah = stopAfterAyah;
     final generation = ++_generation;
     _setAyah(ayah);
     final label = title ?? '${ayah.surah}:${ayah.ayah}';
@@ -96,12 +103,17 @@ class MurattalAudioHandler extends BaseAudioHandler with SeekHandler {
         await _player.setUrl(uri.toString());
       }
       if (generation != _generation) return;
+      await _player.setSpeed(speed);
       await _player.play();
       _emitPlaying(true);
     } catch (_) {
       if (generation != _generation) return;
       await stop();
     }
+  }
+
+  Future<void> setPlaybackSpeed(double speed) async {
+    await _player.setSpeed(speed);
   }
 
   @override
@@ -119,6 +131,7 @@ class MurattalAudioHandler extends BaseAudioHandler with SeekHandler {
   @override
   Future<void> stop() async {
     _generation++;
+    _stopAfterAyah = null;
     await _player.stop();
     _setAyah(null);
     _emitPlaying(false);
@@ -179,6 +192,11 @@ class MurattalAudioHandler extends BaseAudioHandler with SeekHandler {
     final current = _ayah;
     final reciter = _reciter;
     if (current == null || reciter == null) return;
+    final stopAfter = _stopAfterAyah;
+    if (stopAfter != null && current.ayah >= stopAfter) {
+      await stop();
+      return;
+    }
     final next = nextMurattalAyah(
       current: current,
       ayahCount: _ayahCount,
@@ -190,7 +208,13 @@ class MurattalAudioHandler extends BaseAudioHandler with SeekHandler {
       await stop();
       return;
     }
-    await playAyah(reciter: reciter, ayah: next, ayahCount: _ayahCount);
+    await playAyah(
+      reciter: reciter,
+      ayah: next,
+      ayahCount: _ayahCount,
+      stopAfterAyah: stopAfter,
+      speed: _player.speed,
+    );
   }
 
   void _setAyah(AyahRef? ayah) {

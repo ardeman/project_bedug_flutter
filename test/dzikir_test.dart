@@ -9,6 +9,7 @@ import 'package:bedug/core/services/selection_feedback.dart';
 import 'package:bedug/core/widgets/recitation_card.dart';
 import 'package:bedug/features/dzikir/dzikir.dart';
 import 'package:bedug/features/dzikir/dzikir_screen.dart';
+import 'package:bedug/features/recitation/recitation.dart';
 import 'package:bedug/generated/l10n/app_localizations.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,6 +27,9 @@ void main() {
     for (final MapEntry(:key, :value) in dzikirCollectionAssets.entries)
       key: parseDzikirCollection(File(value).readAsStringSync()),
   };
+  final recitation = parseRecitationCatalog(
+    File(recitationAsset).readAsStringSync(),
+  );
 
   test('every collection is complete in every app language', () {
     final languages = AppLocalizations.supportedLocales
@@ -136,6 +140,7 @@ void main() {
             sharedPreferencesProvider.overrideWithValue(prefs),
             prayerProvider.overrideWith(_NoPrayerTimes.new),
             dzikirCollectionsProvider.overrideWith((ref) async => [collection]),
+            recitationCatalogProvider.overrideWith((ref) async => recitation),
           ],
           child: const MaterialApp(
             locale: Locale('en'),
@@ -226,6 +231,7 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           prayerProvider.overrideWith(_NoPrayerTimes.new),
           afterPrayerDzikirProvider.overrideWith((ref) async => afterPrayer),
+          recitationCatalogProvider.overrideWith((ref) async => recitation),
         ],
         child: const MaterialApp(
           locale: Locale('en'),

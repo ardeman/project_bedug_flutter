@@ -7,6 +7,10 @@ import '../../core/design/liquid_glass.dart';
 import '../../core/design/platform_capabilities.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/recitation_card.dart';
+import '../../core/widgets/recitation_play_button.dart';
+import '../guides/madhhab.dart';
+import '../guides/madhhab_notes.dart';
+import '../recitation/recitation.dart';
 import '../../generated/l10n/app_localizations.dart';
 import 'duas.dart';
 
@@ -20,6 +24,7 @@ class DuasScreen extends ConsumerWidget {
     'clothing': Icons.checkroom,
     'toilet': Icons.wc,
     'wudu': Icons.water_drop_outlined,
+    'prayer': Icons.self_improvement,
     'home': Icons.home_outlined,
     'mosque': Icons.mosque,
     'travel': Icons.directions_car_outlined,
@@ -74,7 +79,13 @@ class DuasScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-            _Source(text: book.sourceFor(languageCode)),
+            _Source(
+              text: [
+                book.sourceFor(languageCode),
+                if (ref.watch(recitationCatalogProvider).value != null)
+                  AppLocalizations.of(ctx).recitationAudioCredit,
+              ].join(' '),
+            ),
           ],
         ),
       ),
@@ -82,30 +93,47 @@ class DuasScreen extends ConsumerWidget {
   }
 }
 
-class _DuaCategoryScreen extends StatelessWidget {
+class _DuaCategoryScreen extends ConsumerWidget {
   final DuaBook book;
   final DuaCategory category;
 
   const _DuaCategoryScreen({required this.book, required this.category});
 
   @override
-  Widget build(BuildContext ctx) {
+  Widget build(BuildContext ctx, WidgetRef ref) {
     final languageCode = Localizations.localeOf(ctx).languageCode;
+    final l10n = AppLocalizations.of(ctx);
+    final madhhab = ref.watch(worshipMadhhabProvider);
+    final source = [
+      book.sourceFor(languageCode),
+      if (ref.watch(recitationCatalogProvider).value != null)
+        l10n.recitationAudioCredit,
+    ].join(' ');
     return Scaffold(
       extendBodyBehindAppBar: PlatformCapabilities.isApple,
       appBar: GlassTopBar(title: category.nameFor(languageCode)),
       body: _ReadableList(
         children: [
           const SizedBox(height: AppSpacing.sm),
-          for (final dua in category.items)
+          for (final (index, dua) in category.items.indexed)
             RecitationCard(
               title: dua.titleFor(languageCode),
               arabic: dua.arabic,
               transliteration: dua.transliteration,
               translation: dua.translationFor(languageCode),
               reference: dua.reference,
+              audio: RecitationPlayButton(
+                itemKey: duaRecitationKey(category.id, index),
+              ),
+              footer: dua.madhhabNotes.isEmpty
+                  ? null
+                  : MadhhabNotes(
+                      notes: dua.madhhabNotes,
+                      selected: madhhab,
+                      languageCode: languageCode,
+                    ),
             ),
-          _Source(text: book.sourceFor(languageCode)),
+          _Source(text: source),
         ],
       ),
     );

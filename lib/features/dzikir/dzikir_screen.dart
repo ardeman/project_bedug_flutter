@@ -9,6 +9,10 @@ import '../../core/services/prayer_service.dart';
 import '../../core/services/selection_feedback.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/recitation_card.dart';
+import '../../core/widgets/recitation_play_button.dart';
+import '../guides/madhhab.dart';
+import '../guides/madhhab_notes.dart';
+import '../recitation/recitation.dart';
 import '../../generated/l10n/app_localizations.dart';
 import 'dzikir.dart';
 
@@ -117,6 +121,7 @@ class _DzikirScreenState extends ConsumerState<DzikirScreen> {
           : selectedDzikirCollectionProvider,
     );
     final languageCode = Localizations.localeOf(ctx).languageCode;
+    final madhhab = ref.watch(worshipMadhhabProvider);
 
     return Scaffold(
       extendBodyBehindAppBar: PlatformCapabilities.isApple,
@@ -187,6 +192,19 @@ class _DzikirScreenState extends ConsumerState<DzikirScreen> {
                     transliteration: item.transliteration,
                     translation: item.translationFor(languageCode),
                     reference: item.reference,
+                    audio: RecitationPlayButton(
+                      itemKey: dzikirRecitationKey(
+                        collection.id,
+                        collection.items.indexOf(item),
+                      ),
+                    ),
+                    footer: item.madhhabNotes.isEmpty
+                        ? null
+                        : MadhhabNotes(
+                            notes: item.madhhabNotes,
+                            selected: madhhab,
+                            languageCode: languageCode,
+                          ),
                   ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
@@ -196,7 +214,13 @@ class _DzikirScreenState extends ConsumerState<DzikirScreen> {
                     AppSpacing.xl,
                   ),
                   child: Text(
-                    l10n.dzikirSource(collection.sourceFor(languageCode)),
+                    l10n.dzikirSource(
+                      [
+                        collection.sourceFor(languageCode),
+                        if (ref.watch(recitationCatalogProvider).value != null)
+                          l10n.recitationAudioCredit,
+                      ].join(' '),
+                    ),
                     textAlign: TextAlign.center,
                     style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
                       color: Theme.of(ctx).colorScheme.onSurfaceVariant,

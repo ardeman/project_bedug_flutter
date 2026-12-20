@@ -124,14 +124,14 @@
         "alt": "The Quran reader showing the first page of Al-Baqara",
         "alt_ipad": "The Quran reader on iPad showing a two-page mushaf spread",
         "title": "Laid out like the mushaf.",
-        "body": "Turn the 604 Madinah pages like paper, or read ayah by ayah with a translation, bookmarks and a khatam plan by juz."
+        "body": "Turn the 604 Madinah pages like paper, or read ayah by ayah with how to read the Arabic, a translation, bookmarks and a khatam plan by juz."
       },
       {
         "screen": "dzikir",
         "label": "Dzikir",
         "alt": "A morning dzikir card for Al-Ikhlas with its transliteration and a 3× counter",
         "title": "The count lives on the card.",
-        "body": "Morning and evening collections with Arabic, transliteration and translation — tap to count, long-press to begin again."
+        "body": "Morning and evening collections with Arabic, transliteration, translation and audio — tap to count, long-press to begin again."
       },
       {
         "screen": "qibla",
@@ -178,7 +178,7 @@
       },
       {
         "title": "Duas and Asmaul Husna",
-        "body": "Dzikir after prayer, daily duas for waking, eating and travel, and the 99 names of Allah."
+        "body": "Dzikir after prayer, daily duas for waking, eating and travel, wudu and prayer guides, and the 99 names of Allah, each with its source, how to read the Arabic, and the four madhhabs where they differ."
       },
       {
         "title": "Zakat",
@@ -377,7 +377,7 @@
       {
         "heading": "Quran text and other content",
         "body": [
-          "The Quran text is the Uthmani text from <a href=\"{tanzil}\">Tanzil</a>, shown verbatim under the Creative Commons Attribution 3.0 license. The translations come from Tanzil for non-commercial use, and the dzikir, duas and other content come from the sources credited in the app. Each keeps its own license, so don't copy it out of Bedug for commercial use."
+          "The Quran text is the Uthmani text from <a href=\"{tanzil}\">Tanzil</a>, shown verbatim under the Creative Commons Attribution 3.0 license. The translations and transliteration come from Tanzil for non-commercial use, the dzikir, duas and other content come from the sources credited in the app, and recitation audio is OpenDua (CC BY 4.0) and Wikimedia Commons (CC BY-SA 4.0). Each keeps its own license, so don't copy it out of Bedug for commercial use."
         ]
       },
       {

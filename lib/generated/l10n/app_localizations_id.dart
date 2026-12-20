@@ -146,6 +146,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get madhabHanafi => 'Hanafi';
 
   @override
+  String get madhabMaliki => 'Maliki';
+
+  @override
+  String get madhabHanbali => 'Hanbali';
+
+  @override
   String get hijriAdjustment => 'Tanggal Hijriah';
 
   @override
@@ -164,6 +170,35 @@ class AppLocalizationsId extends AppLocalizations {
   String hijriAdjustmentEarlier(num count) {
     return '−$count hari';
   }
+
+  @override
+  String get prayerAdjustment => 'Penyesuaian waktu salat';
+
+  @override
+  String get prayerAdjustmentSubtitle =>
+      'Geser tiap waktu beberapa menit agar sesuai jadwal setempat';
+
+  @override
+  String get prayerAdjustmentNone => 'Sesuai perhitungan';
+
+  @override
+  String prayerAdjustmentLater(num count) {
+    return '+$count menit';
+  }
+
+  @override
+  String prayerAdjustmentEarlier(num count) {
+    return '−$count menit';
+  }
+
+  @override
+  String get prayerAdjustmentDecrease => 'Satu menit lebih awal';
+
+  @override
+  String get prayerAdjustmentIncrease => 'Satu menit lebih lambat';
+
+  @override
+  String get prayerAdjustmentReset => 'Atur ulang penyesuaian';
 
   @override
   String get hijriSource => 'Kalender Hijriah';
@@ -1058,6 +1093,38 @@ class AppLocalizationsId extends AppLocalizations {
   String get duasLoadError => 'Doa gagal dimuat.';
 
   @override
+  String get wuduGuide => 'Panduan wudu';
+
+  @override
+  String get wuduGuideSubtitle => 'Tata cara, sumber, dan catatan mazhab';
+
+  @override
+  String get salatGuide => 'Panduan salat';
+
+  @override
+  String get salatGuideSubtitle =>
+      'Tata cara salat fardu, sumber, dan catatan mazhab';
+
+  @override
+  String get guideLoadError => 'Panduan gagal dimuat.';
+
+  @override
+  String get guideMadhhabHint =>
+      'Pilih mazhabmu. Catatan mazhab lain tetap ditampilkan agar saling memahami.';
+
+  @override
+  String get guideRulingWajib => 'Wajib';
+
+  @override
+  String get guideRulingSunnah => 'Sunnah';
+
+  @override
+  String get guideRulingNotDone => 'Tidak dikerjakan';
+
+  @override
+  String get guideOtherMadhhabs => 'Catatan mazhab';
+
+  @override
   String get asmaulHusna => 'Asmaul Husna';
 
   @override
@@ -1065,6 +1132,35 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get asmaulHusnaLoadError => 'Asmaul Husna gagal dimuat.';
+
+  @override
+  String get recitationPlay => 'Putar bacaan';
+
+  @override
+  String get recitationPause => 'Jeda bacaan';
+
+  @override
+  String get recitationSlow => 'Perlambat bacaan';
+
+  @override
+  String get recitationRepeat => 'Ulangi bacaan';
+
+  @override
+  String get quranShowTransliteration => 'Tampilkan cara baca';
+
+  @override
+  String get quranHideTransliteration => 'Sembunyikan cara baca';
+
+  @override
+  String get recitationAudioCredit =>
+      'Audio bacaan: Muhammad Jumah untuk OpenDua, CC BY 4.0. Potongan Al-Qur\'an memakai murattal di pembaca.';
+
+  @override
+  String get recitationAsmaAudioCredit =>
+      'Pelafalan: Mohammed Sadiq, Wikimedia Commons, CC BY-SA 4.0.';
+
+  @override
+  String get debugBuildBanner => 'DEBUG';
 
   @override
   String get dzikirMorningReminder => 'Zikir pagi';

@@ -29,7 +29,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        // Store ID. Debug/profile add `.debug`; GitHub APKs add `.github`, so
+        // those installs sit beside the Play Store app.
         applicationId = "com.ardeman.bedug"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -41,13 +42,22 @@ android {
 
     sourceSets.getByName("test").java.srcDir("../../test/android")
 
-    // GitHub release APKs (`flutter build apk -P bedug.distribution=github`)
-    // install their own updates: src/github adds the install permission and
-    // the file provider. Play builds must not declare REQUEST_INSTALL_PACKAGES.
-    if (providers.gradleProperty("bedug.distribution").orNull == "github") {
+    val githubDist = providers.gradleProperty("bedug.distribution").orNull == "github"
+    val buildingBundle = gradle.startParameter.taskNames.any {
+        it.contains("bundle", ignoreCase = true)
+    }
+    // Sideload APKs use a distinct name. GitHub release APKs
+    // (`flutter build apk -P bedug.distribution=github`) also install their
+    // own updates: src/github adds the install permission and file provider.
+    // Play builds must not declare REQUEST_INSTALL_PACKAGES.
+    if (githubDist || !buildingBundle) {
+        sourceSets.getByName("release") {
+            res.srcDir("src/github/res")
+        }
+    }
+    if (githubDist) {
         sourceSets.getByName("release") {
             manifest.srcFile("src/github/AndroidManifest.xml")
-            res.srcDir("src/github/res")
         }
     }
 
@@ -63,6 +73,14 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+        }
+        // Flutter's profile build type is created from release; keep it beside
+        // the store app as well.
+        maybeCreate("profile").apply {
+            applicationIdSuffix = ".debug"
+        }
         release {
             // Without android/key.properties, release builds are debug-signed:
             // fine for local testing, rejected by Google Play.
@@ -72,6 +90,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            // Play ships an app bundle with the store ID. APKs are sideload
+            // installs and must not replace the Play Store app.
+            if (!buildingBundle || githubDist) {
+                applicationIdSuffix = ".github"
+            }
         }
     }
 }

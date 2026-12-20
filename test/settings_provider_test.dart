@@ -2,6 +2,7 @@ import 'package:bedug/core/constants/city_catalog.dart';
 import 'package:bedug/core/providers/locale_provider.dart';
 import 'package:bedug/core/services/kemenag_method.dart';
 import 'package:bedug/core/services/notification_preferences.dart';
+import 'package:bedug/core/services/prayer_time_adjustments.dart';
 import 'package:bedug/core/utils/hijri_utils.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -90,6 +91,36 @@ void main() {
     );
     container = await _container({'hijri_adjustment': 5});
     expect(container.read(settingsProvider).hijriAdjustment, 0);
+  });
+
+  test('keeps stored prayer adjustments and drops an unknown one', () async {
+    var container = await _container({
+      'prayer_adjust_fajr': 1,
+      'prayer_adjust_maghrib': -1,
+    });
+    expect(
+      container.read(settingsProvider).prayerAdjustments,
+      const PrayerTimeAdjustments(fajr: 1, maghrib: -1),
+    );
+    await container
+        .read(settingsProvider.notifier)
+        .setPrayerAdjustment(PrayerTimeSlot.isha, 2);
+    expect(container.read(settingsProvider).prayerAdjustments.isha, 2);
+    expect(
+      container.read(sharedPreferencesProvider).getInt('prayer_adjust_isha'),
+      2,
+    );
+    await container.read(settingsProvider.notifier).resetPrayerAdjustments();
+    expect(
+      container.read(settingsProvider).prayerAdjustments,
+      const PrayerTimeAdjustments(),
+    );
+    expect(
+      container.read(sharedPreferencesProvider).getInt('prayer_adjust_fajr'),
+      isNull,
+    );
+    container = await _container({'prayer_adjust_dhuhr': 31});
+    expect(container.read(settingsProvider).prayerAdjustments.dhuhr, 0);
   });
 
   test('keeps a stored Hijri source and drops an unknown one', () async {

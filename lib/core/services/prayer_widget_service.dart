@@ -11,6 +11,7 @@ import '../../features/fasting/ramadan.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../constants/app_colors.dart';
 import '../providers/locale_provider.dart';
+import 'app_identity.dart';
 import '../utils/hijri_utils.dart';
 import 'extra_prayer_times.dart';
 import 'notification_preferences.dart';
@@ -178,7 +179,7 @@ Map<String, Object> widgetPalette() => {
 };
 
 class PrayerWidgetService {
-  static const appGroup = 'group.com.ardeman.bedug';
+  static String get appGroup => AppIdentity.appGroup;
   Future<void> _pending = Future.value();
 
   /// Serialize writes so a slow update cannot replace a newer city or locale.

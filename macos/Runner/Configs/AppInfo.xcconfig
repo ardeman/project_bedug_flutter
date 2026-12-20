@@ -9,6 +9,8 @@ PRODUCT_NAME = bedug
 
 // The application's bundle identifier
 PRODUCT_BUNDLE_IDENTIFIER = com.ardeman.bedug
+BEDUG_DISPLAY_NAME = Bedug
+#include? "GitHub.local.xcconfig"
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 Ardeman. All rights reserved.

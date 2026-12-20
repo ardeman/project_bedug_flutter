@@ -36,6 +36,7 @@ class DailyAyahCard extends ConsumerWidget {
     );
     final ayahRef = pick.ayah.ref;
     final translation = pick.ayah.translationFor(languageCode);
+    final transliteration = pick.ayah.transliterationFor(languageCode);
     final mq = MediaQuery.of(ctx);
 
     return Semantics(
@@ -103,6 +104,16 @@ class DailyAyahCard extends ConsumerWidget {
                   height: 2.2,
                 ),
               ),
+              if (transliteration != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  transliteration,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: accent,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ],
               if (translation != null) ...[
                 const SizedBox(height: AppSpacing.sm),
                 Text(translation, style: theme.textTheme.bodyMedium),

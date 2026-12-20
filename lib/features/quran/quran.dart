@@ -9,6 +9,7 @@ import '../../core/providers/locale_provider.dart';
 
 const quranIndexAsset = 'assets/content/quran/surahs.json';
 const quranTextAsset = 'assets/content/quran/text.json';
+const quranTransliterationAsset = 'assets/content/quran/transliteration.json';
 
 /// The bundled Amiri Quran face, which draws the Uthmani marks.
 const quranFontFamily = 'AmiriQuran';
@@ -218,12 +219,20 @@ final quranTranslationProvider = FutureProvider<QuranText?>((ref) async {
   return asset == null ? null : _loadText(asset);
 });
 
+/// Latin reading aid for the Arabic. Hidden for Arabic readers.
+final quranTransliterationProvider = FutureProvider<QuranText?>(
+  (ref) async => ref.watch(localeProvider).languageCode == 'ar'
+      ? null
+      : _loadText(quranTransliterationAsset),
+);
+
 // ─── Reading progress ─────────────────────────────────────────────────────────
 
 const _kLastRead = 'quran_last_read';
 const _kBookmarks = 'quran_bookmarks';
 const _kTextScale = 'quran_text_scale';
 const _kPageMode = 'quran_page_mode';
+const _kTransliteration = 'quran_transliteration';
 
 /// Text sizes the reader steps through, as a factor of the default size.
 const quranTextScales = [0.8, 0.9, 1.0, 1.15, 1.3, 1.5, 1.75, 2.0];
@@ -242,11 +251,15 @@ class QuranReading {
   /// scrolling a surah.
   final bool pageMode;
 
+  /// Whether the Latin reading aid is shown under the Arabic.
+  final bool showTransliteration;
+
   const QuranReading({
     this.lastRead,
     this.bookmarks = const [],
     this.textScale = 1.0,
     this.pageMode = true,
+    this.showTransliteration = true,
   });
 
   QuranReading copyWith({
@@ -254,11 +267,13 @@ class QuranReading {
     List<AyahRef>? bookmarks,
     double? textScale,
     bool? pageMode,
+    bool? showTransliteration,
   }) => QuranReading(
     lastRead: lastRead ?? this.lastRead,
     bookmarks: bookmarks ?? this.bookmarks,
     textScale: textScale ?? this.textScale,
     pageMode: pageMode ?? this.pageMode,
+    showTransliteration: showTransliteration ?? this.showTransliteration,
   );
 
   bool isBookmarked(AyahRef ref) => bookmarks.contains(ref);
@@ -279,6 +294,7 @@ class QuranReadingNotifier extends Notifier<QuranReading> {
       ),
       textScale: quranTextScales.contains(scale) ? scale! : 1.0,
       pageMode: _prefs.getBool(_kPageMode) ?? true,
+      showTransliteration: _prefs.getBool(_kTransliteration) ?? true,
     );
   }
 
@@ -309,6 +325,11 @@ class QuranReadingNotifier extends Notifier<QuranReading> {
     await _prefs.setBool(_kPageMode, pageMode);
   }
 
+  Future<void> setShowTransliteration(bool show) async {
+    state = state.copyWith(showTransliteration: show);
+    await _prefs.setBool(_kTransliteration, show);
+  }
+
   /// Last-read and bookmarks for a worship backup (excludes UI prefs).
   ({AyahRef? lastRead, List<AyahRef> bookmarks}) exportWorship() =>
       (lastRead: state.lastRead, bookmarks: state.bookmarks);
@@ -323,6 +344,7 @@ class QuranReadingNotifier extends Notifier<QuranReading> {
       bookmarks: List.unmodifiable(bookmarks),
       textScale: state.textScale,
       pageMode: state.pageMode,
+      showTransliteration: state.showTransliteration,
     );
     if (lastRead == null) {
       await _prefs.remove(_kLastRead);

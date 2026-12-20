@@ -1,0 +1,619 @@
+{
+  "id": "wudu",
+  "source": {
+    "id": "Al-Ma'idah 6; tata cara wudu Nabi menurut hadis Humran dari Utsman (Al-Bukhari 159, Muslim 226). Perbedaan mazhab dirangkum dari Al-Umm (Syafi'i), Nur al-Idah (Hanafi), Mukhtasar Khalil (Maliki), dan Zad al-Mustaqni' (Hanbali). Terjemahan oleh Bedug.",
+    "en": "Al-Ma'idah 6; the Prophet's wudu as Humran reported it from Uthman (al-Bukhari 159, Muslim 226). Madhhab differences are summarised from al-Umm (Shafi'i), Nur al-Idah (Hanafi), Mukhtasar Khalil (Maliki) and Zad al-Mustaqni' (Hanbali). Translated by Bedug.",
+    "ms": "Al-Ma'idah 6; cara wuduk Nabi menurut hadis Humran daripada Uthman (Al-Bukhari 159, Muslim 226). Perbezaan mazhab diringkaskan daripada Al-Umm (Syafi'i), Nur al-Idah (Hanafi), Mukhtasar Khalil (Maliki) dan Zad al-Mustaqni' (Hanbali). Terjemahan oleh Bedug.",
+    "ar": "المائدة ٦؛ وصفة وضوء النبي كما رواها حمران عن عثمان (البخاري ١٥٩، مسلم ٢٢٦). وخلاف المذاهب ملخّص من الأم للشافعي، ونور الإيضاح للحنفية، ومختصر خليل للمالكية، وزاد المستقنع للحنابلة."
+  },
+  "steps": [
+    {
+      "id": "intention",
+      "title": {
+        "id": "Niat",
+        "en": "Intention",
+        "ms": "Niat",
+        "ar": "النية"
+      },
+      "body": {
+        "id": "Niatkan wudu di dalam hati untuk mengangkat hadas. Melafalkan niat tidak disyaratkan.",
+        "en": "Intend in the heart to lift the minor impurity. Saying the intention aloud is not required.",
+        "ms": "Niatkan wuduk dalam hati untuk mengangkat hadas. Melafazkan niat tidak disyaratkan.",
+        "ar": "انوِ بقلبك رفع الحدث الأصغر. ولا يُشترط التلفظ بالنية."
+      },
+      "reference": "Al-Bukhari 1, Muslim 1907",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Niat wajib, dan waktunya saat mulai membasuh wajah.",
+            "en": "The intention is obligatory, and its time is when washing the face begins.",
+            "ms": "Niat wajib, dan waktunya ketika mula membasuh muka.",
+            "ar": "النية واجبة، ووقتها عند غسل الوجه."
+          }
+        },
+        "hanafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Niat sunnah; wudu tetap sah jika air mengenai anggota yang wajib.",
+            "en": "The intention is sunnah; wudu is still valid if water reaches the obligatory parts.",
+            "ms": "Niat sunat; wuduk tetap sah jika air mengenai anggota yang wajib.",
+            "ar": "النية سنة، ويصح الوضوء إذا وصل الماء إلى الأعضاء الواجبة."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Niat wajib di awal wudu.",
+            "en": "The intention is obligatory at the start of wudu.",
+            "ms": "Niat wajib pada permulaan wuduk.",
+            "ar": "النية واجبة في أول الوضوء."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Niat wajib; tempatnya di hati.",
+            "en": "The intention is obligatory, and it belongs in the heart.",
+            "ms": "Niat wajib; tempatnya di hati.",
+            "ar": "النية واجبة، ومحلها القلب."
+          }
+        }
+      }
+    },
+    {
+      "id": "basmala",
+      "title": {
+        "id": "Membaca basmalah",
+        "en": "Saying the basmala",
+        "ms": "Membaca basmalah",
+        "ar": "التسمية"
+      },
+      "body": {
+        "id": "Ucapkan Bismillah sebelum membasuh.",
+        "en": "Say Bismillah before washing.",
+        "ms": "Ucapkan Bismillah sebelum membasuh.",
+        "ar": "قل بسم الله قبل الغسل."
+      },
+      "arabic": "بِسْمِ اللَّهِ",
+      "transliteration": "Bismillāh.",
+      "translation": {
+        "id": "Dengan nama Allah.",
+        "en": "In the name of Allah.",
+        "ms": "Dengan nama Allah."
+      },
+      "reference": "Abu Dawud 101, Ibnu Majah 397",
+      "madhhab": {
+        "shafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah di awal wudu.",
+            "en": "Sunnah at the start of wudu.",
+            "ms": "Sunat pada permulaan wuduk.",
+            "ar": "سنة في أول الوضوء."
+          }
+        },
+        "hanafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah di awal wudu.",
+            "en": "Sunnah at the start of wudu.",
+            "ms": "Sunat pada permulaan wuduk.",
+            "ar": "سنة في أول الوضوء."
+          }
+        },
+        "maliki": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah; sebagian ulama Maliki menyebutnya mustahab.",
+            "en": "Sunnah; some Maliki scholars call it recommended.",
+            "ms": "Sunat; sebahagian ulama Maliki menyebutnya mustahab.",
+            "ar": "سنة، وبعض المالكية يعدّها مستحبة."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib jika ingat; jika lupa, wudu tetap sah.",
+            "en": "Obligatory if remembered; if forgotten, wudu is still valid.",
+            "ms": "Wajib jika ingat; jika terlupa, wuduk tetap sah.",
+            "ar": "واجبة مع الذكر، وتسقط بالنسيان."
+          }
+        }
+      }
+    },
+    {
+      "id": "hands",
+      "title": {
+        "id": "Membasuh kedua telapak tangan",
+        "en": "Washing the hands",
+        "ms": "Membasuh kedua tapak tangan",
+        "ar": "غسل الكفين"
+      },
+      "body": {
+        "id": "Basuh kedua telapak tangan sampai pergelangan tiga kali, sela-selai jari.",
+        "en": "Wash both hands to the wrists three times, and pass water between the fingers.",
+        "ms": "Basuh kedua tapak tangan hingga pergelangan tiga kali, dan selati jari.",
+        "ar": "اغسل الكفين إلى الرسغين ثلاثًا، وخلّل الأصابع."
+      },
+      "reference": "Al-Bukhari 159, Muslim 226",
+      "madhhab": {
+        "shafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah tiga kali di awal, sebelum berkumur.",
+            "en": "Sunnah three times at the start, before rinsing the mouth.",
+            "ms": "Sunat tiga kali pada permulaan, sebelum berkumur.",
+            "ar": "سنة ثلاثًا في الأول قبل المضمضة."
+          }
+        },
+        "hanafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah tiga kali di awal.",
+            "en": "Sunnah three times at the start.",
+            "ms": "Sunat tiga kali pada permulaan.",
+            "ar": "سنة ثلاثًا في الأول."
+          }
+        },
+        "maliki": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah di awal; membasuh sampai siku tetap wajib kemudian.",
+            "en": "Sunnah at the start; washing to the elbows remains obligatory later.",
+            "ms": "Sunat pada permulaan; membasuh hingga siku tetap wajib kemudian.",
+            "ar": "سنة في الأول، وغسل اليدين إلى المرفقين واجب بعد ذلك."
+          }
+        },
+        "hanbali": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah tiga kali; wajib tiga kali jika bangun dari tidur malam menurut mazhab ini.",
+            "en": "Sunnah three times; this school makes it obligatory three times after waking from night sleep.",
+            "ms": "Sunat tiga kali; mazhab ini mewajibkannya tiga kali selepas bangun tidur malam.",
+            "ar": "سنة ثلاثًا، وتجب ثلاثًا بعد نوم الليل عند الحنابلة."
+          }
+        }
+      }
+    },
+    {
+      "id": "mouth_nose",
+      "title": {
+        "id": "Berkumur dan membasuh hidung",
+        "en": "Rinsing the mouth and nose",
+        "ms": "Berkumur dan membasuh hidung",
+        "ar": "المضمضة والاستنشاق"
+      },
+      "body": {
+        "id": "Masukkan air ke mulut lalu ke hidung, kemudian keluarkan. Kerjakan tiga kali.",
+        "en": "Take water into the mouth, then the nose, then expel it. Do this three times.",
+        "ms": "Masukkan air ke mulut kemudian ke hidung, lalu keluarkan. Lakukan tiga kali.",
+        "ar": "أدخل الماء في الفم ثم الأنف ثم أخرجه. وافعل ذلك ثلاثًا."
+      },
+      "reference": "Al-Bukhari 159, Muslim 226",
+      "madhhab": {
+        "shafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah; wajah yang wajib dibasuh adalah dari tempat tumbuh rambut sampai dagu dan dari telinga ke telinga.",
+            "en": "Sunnah; the obligatory face is from the hairline to the chin and from ear to ear.",
+            "ms": "Sunat; muka yang wajib dibasuh dari tempat tumbuh rambut hingga dagu dan dari telinga ke telinga.",
+            "ar": "سنة، والوجه الواجب من منابت الشعر إلى الذقن ومن الأذن إلى الأذن."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Berkumur dan istinsyaq wajib dalam mandi wajib; dalam wudu keduanya sunnah muakkad menurut pendapat yang masyhur.",
+            "en": "Rinsing the mouth and nose is obligatory in the obligatory bath; in wudu the well-known view makes both emphasised sunnah.",
+            "ms": "Berkumur dan istinsyaq wajib dalam mandi wajib; dalam wuduk kedua-duanya sunat muakkad menurut pendapat yang masyhur.",
+            "ar": "المضمضة والاستنشاق واجبان في الغسل، وسنتان مؤكدتان في الوضوء على المشهور."
+          }
+        },
+        "maliki": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah dalam wudu.",
+            "en": "Sunnah in wudu.",
+            "ms": "Sunat dalam wuduk.",
+            "ar": "سنة في الوضوء."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Berkumur dan istinsyaq termasuk membasuh wajah, jadi wajib.",
+            "en": "Rinsing the mouth and nose is part of washing the face, so both are obligatory.",
+            "ms": "Berkumur dan istinsyaq termasuk membasuh muka, jadi wajib.",
+            "ar": "المضمضة والاستنشاق من غسل الوجه فهما واجبان."
+          }
+        }
+      }
+    },
+    {
+      "id": "face",
+      "title": {
+        "id": "Membasuh wajah",
+        "en": "Washing the face",
+        "ms": "Membasuh muka",
+        "ar": "غسل الوجه"
+      },
+      "body": {
+        "id": "Basuh seluruh wajah tiga kali: dari tempat tumbuh rambut sampai bawah dagu, dan dari telinga ke telinga.",
+        "en": "Wash the whole face three times: from the hairline to below the chin, and from ear to ear.",
+        "ms": "Basuh seluruh muka tiga kali: dari tempat tumbuh rambut hingga bawah dagu, dan dari telinga ke telinga.",
+        "ar": "اغسل الوجه كله ثلاثًا: من منابت الشعر إلى أسفل الذقن، ومن الأذن إلى الأذن."
+      },
+      "reference": "Al-Ma'idah 6; Al-Bukhari 159",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib meratakan air ke seluruh wajah.",
+            "en": "Water must reach the whole face.",
+            "ms": "Wajib meratakan air ke seluruh muka.",
+            "ar": "يجب إيصال الماء إلى جميع الوجه."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib meratakan air ke seluruh wajah.",
+            "en": "Water must reach the whole face.",
+            "ms": "Wajib meratakan air ke seluruh muka.",
+            "ar": "يجب إيصال الماء إلى جميع الوجه."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib, dan disertai menggosok (dalk) menurut mazhab ini.",
+            "en": "Obligatory, and this school also requires rubbing (dalk).",
+            "ms": "Wajib, dan disertai menggosok (dalk) menurut mazhab ini.",
+            "ar": "واجب، ومع الدلك عند المالكية."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib, termasuk bagian dalam mulut dan hidung.",
+            "en": "Obligatory, including the inside of the mouth and nose.",
+            "ms": "Wajib, termasuk bahagian dalam mulut dan hidung.",
+            "ar": "واجب، ومعه داخل الفم والأنف."
+          }
+        }
+      }
+    },
+    {
+      "id": "arms",
+      "title": {
+        "id": "Membasuh kedua tangan sampai siku",
+        "en": "Washing the arms to the elbows",
+        "ms": "Membasuh kedua tangan hingga siku",
+        "ar": "غسل اليدين إلى المرفقين"
+      },
+      "body": {
+        "id": "Basuh tangan kanan lalu kiri sampai siku tiga kali. Siku ikut dibasuh.",
+        "en": "Wash the right arm then the left, up to and including the elbows, three times.",
+        "ms": "Basuh tangan kanan kemudian kiri hingga siku tiga kali. Siku turut dibasuh.",
+        "ar": "اغسل اليمنى ثم اليسرى إلى المرفقين ثلاثًا، والمرفق داخل في الغسل."
+      },
+      "reference": "Al-Ma'idah 6; Muslim 246",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib sampai siku.",
+            "en": "Obligatory up to the elbows.",
+            "ms": "Wajib hingga siku.",
+            "ar": "واجب إلى المرفقين."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib sampai siku.",
+            "en": "Obligatory up to the elbows.",
+            "ms": "Wajib hingga siku.",
+            "ar": "واجب إلى المرفقين."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib sampai siku, dengan menggosok.",
+            "en": "Obligatory up to the elbows, with rubbing.",
+            "ms": "Wajib hingga siku, dengan menggosok.",
+            "ar": "واجب إلى المرفقين مع الدلك."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib sampai siku.",
+            "en": "Obligatory up to the elbows.",
+            "ms": "Wajib hingga siku.",
+            "ar": "واجب إلى المرفقين."
+          }
+        }
+      }
+    },
+    {
+      "id": "head",
+      "title": {
+        "id": "Mengusap kepala",
+        "en": "Wiping the head",
+        "ms": "Menyapu kepala",
+        "ar": "مسح الرأس"
+      },
+      "body": {
+        "id": "Usap kepala dengan air yang baru. Cara yang masyhur: dari depan ke belakang lalu kembali.",
+        "en": "Wipe the head with fresh water. The well-known way is from front to back, then back to the front.",
+        "ms": "Sapu kepala dengan air yang baharu. Cara yang masyhur: dari depan ke belakang kemudian kembali.",
+        "ar": "امسح الرأس بماء جديد. والمشهور من مقدّمه إلى قفاه ثم الرد."
+      },
+      "reference": "Al-Ma'idah 6; Al-Bukhari 185, Muslim 235",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib mengusap sebagian kepala, meski sedikit; menyempurnakan seluruh kepala sunnah.",
+            "en": "Wiping part of the head is obligatory, even a little; wiping the whole head is sunnah.",
+            "ms": "Wajib menyapu sebahagian kepala, walaupun sedikit; menyempurnakan seluruh kepala sunat.",
+            "ar": "يجب مسح بعض الرأس ولو قليلاً، واستيعابه سنة."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib mengusap seperempat kepala.",
+            "en": "Wiping a quarter of the head is obligatory.",
+            "ms": "Wajib menyapu seperempat kepala.",
+            "ar": "يجب مسح ربع الرأس."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib mengusap seluruh kepala.",
+            "en": "Wiping the whole head is obligatory.",
+            "ms": "Wajib menyapu seluruh kepala.",
+            "ar": "يجب مسح جميع الرأس."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib mengusap seluruh kepala, termasuk telinga.",
+            "en": "Wiping the whole head is obligatory, including the ears.",
+            "ms": "Wajib menyapu seluruh kepala, termasuk telinga.",
+            "ar": "يجب مسح جميع الرأس ومعه الأذنان."
+          }
+        }
+      }
+    },
+    {
+      "id": "ears",
+      "title": {
+        "id": "Mengusap kedua telinga",
+        "en": "Wiping the ears",
+        "ms": "Menyapu kedua telinga",
+        "ar": "مسح الأذنين"
+      },
+      "body": {
+        "id": "Usap bagian dalam telinga dengan jari telunjuk dan bagian luar dengan ibu jari.",
+        "en": "Wipe the inside of the ears with the index fingers and the outside with the thumbs.",
+        "ms": "Sapu bahagian dalam telinga dengan jari telunjuk dan bahagian luar dengan ibu jari.",
+        "ar": "امسح باطن الأذنين بالسبابتين وظاهرهما بالإبهامين."
+      },
+      "reference": "Abu Dawud 135, at-Tirmidzi 36",
+      "madhhab": {
+        "shafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah, dengan air yang baru.",
+            "en": "Sunnah, with fresh water.",
+            "ms": "Sunat, dengan air yang baharu.",
+            "ar": "سنة بماء جديد."
+          }
+        },
+        "hanafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah, dengan sisa air usapan kepala.",
+            "en": "Sunnah, with the water left from wiping the head.",
+            "ms": "Sunat, dengan baki air sapuan kepala.",
+            "ar": "سنة ببلل مسح الرأس."
+          }
+        },
+        "maliki": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah, dengan air yang baru.",
+            "en": "Sunnah, with fresh water.",
+            "ms": "Sunat, dengan air yang baharu.",
+            "ar": "سنة بماء جديد."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Telinga termasuk kepala, jadi mengusapnya wajib.",
+            "en": "The ears are part of the head, so wiping them is obligatory.",
+            "ms": "Telinga termasuk kepala, jadi menyapunya wajib.",
+            "ar": "الأذنان من الرأس فمسحهما واجب."
+          }
+        }
+      }
+    },
+    {
+      "id": "feet",
+      "title": {
+        "id": "Membasuh kedua kaki sampai mata kaki",
+        "en": "Washing the feet to the ankles",
+        "ms": "Membasuh kedua kaki hingga buku lali",
+        "ar": "غسل الرجلين إلى الكعبين"
+      },
+      "body": {
+        "id": "Basuh kaki kanan lalu kiri sampai mata kaki tiga kali. Sela-selai jari kaki.",
+        "en": "Wash the right foot then the left, up to and including the ankles, three times. Pass water between the toes.",
+        "ms": "Basuh kaki kanan kemudian kiri hingga buku lali tiga kali. Selati jari kaki.",
+        "ar": "اغسل اليمنى ثم اليسرى إلى الكعبين ثلاثًا، وخلّل الأصابع."
+      },
+      "reference": "Al-Ma'idah 6; Al-Bukhari 163",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib membasuh, bukan hanya mengusap, kecuali ada uzur khuf yang memenuhi syarat.",
+            "en": "Washing is obligatory, not merely wiping, unless wiping over khuff meets its conditions.",
+            "ms": "Wajib membasuh, bukan hanya menyapu, kecuali ada keuzuran khuf yang memenuhi syarat.",
+            "ar": "يجب الغسل لا المسح، إلا على الخفين بشروطهما."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib membasuh sampai mata kaki.",
+            "en": "Washing to the ankles is obligatory.",
+            "ms": "Wajib membasuh hingga buku lali.",
+            "ar": "يجب الغسل إلى الكعبين."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib membasuh, dengan menggosok.",
+            "en": "Washing is obligatory, with rubbing.",
+            "ms": "Wajib membasuh, dengan menggosok.",
+            "ar": "يجب الغسل مع الدلك."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Wajib membasuh sampai mata kaki.",
+            "en": "Washing to the ankles is obligatory.",
+            "ms": "Wajib membasuh hingga buku lali.",
+            "ar": "يجب الغسل إلى الكعبين."
+          }
+        }
+      }
+    },
+    {
+      "id": "order",
+      "title": {
+        "id": "Tertib dan berkesinambungan",
+        "en": "Order and continuity",
+        "ms": "Tertib dan berkesinambungan",
+        "ar": "الترتيب والموالاة"
+      },
+      "body": {
+        "id": "Kerjakan anggota sesuai urutan ayat: wajah, tangan, kepala, kaki. Jangan menunda sampai anggota sebelumnya kering.",
+        "en": "Wash in the verse's order: face, arms, head, feet. Do not delay until the previous part has dried.",
+        "ms": "Lakukan anggota mengikut urutan ayat: muka, tangan, kepala, kaki. Jangan bertangguh hingga anggota sebelumnya kering.",
+        "ar": "رتّب الأعضاء كما في الآية: الوجه ثم اليدان ثم الرأس ثم الرجلان، ولا تؤخّر حتى يجف السابق."
+      },
+      "reference": "Al-Ma'idah 6",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Tertib wajib; muwalah sunnah.",
+            "en": "Order is obligatory; continuity is sunnah.",
+            "ms": "Tertib wajib; muwalah sunat.",
+            "ar": "الترتيب واجب، والموالاة سنة."
+          }
+        },
+        "hanafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Tertib dan muwalah sunnah.",
+            "en": "Order and continuity are sunnah.",
+            "ms": "Tertib dan muwalah sunat.",
+            "ar": "الترتيب والموالاة سنتان."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Muwalah wajib; tertib sunnah.",
+            "en": "Continuity is obligatory; order is sunnah.",
+            "ms": "Muwalah wajib; tertib sunat.",
+            "ar": "الموالاة واجبة، والترتيب سنة."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Tertib dan muwalah keduanya wajib.",
+            "en": "Both order and continuity are obligatory.",
+            "ms": "Tertib dan muwalah kedua-duanya wajib.",
+            "ar": "الترتيب والموالاة واجبان."
+          }
+        }
+      }
+    },
+    {
+      "id": "after",
+      "title": {
+        "id": "Doa setelah wudu",
+        "en": "Dua after wudu",
+        "ms": "Doa selepas wuduk",
+        "ar": "الدعاء بعد الوضوء"
+      },
+      "body": {
+        "id": "Setelah selesai, hadapkan wajah dan baca syahadat serta doa ini.",
+        "en": "When finished, face the qibla if you can and recite the testimony and this dua.",
+        "ms": "Selepas selesai, baca syahadah dan doa ini.",
+        "ar": "إذا فرغت فقل الشهادتين وهذا الدعاء."
+      },
+      "arabic": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ، وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
+      "transliteration": "Asyhadu an lā ilāha illallāhu waḥdahū lā syarīka lah, wa asyhadu anna Muḥammadan 'abduhū wa rasūluh. Allāhummaj'alnī minat-tawwābīna, waj'alnī minal-mutaṭahhirīn.",
+      "translation": {
+        "id": "Aku bersaksi bahwa tiada tuhan selain Allah semata, tiada sekutu bagi-Nya, dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya. Ya Allah, jadikanlah aku termasuk orang-orang yang bertobat, dan jadikanlah aku termasuk orang-orang yang menyucikan diri.",
+        "en": "I bear witness that there is no god but Allah alone, without partner, and I bear witness that Muhammad is His servant and Messenger. O Allah, make me among those who repent, and make me among those who purify themselves.",
+        "ms": "Aku bersaksi bahawa tiada tuhan melainkan Allah Yang Esa, tiada sekutu bagi-Nya, dan aku bersaksi bahawa Muhammad ialah hamba dan pesuruh-Nya. Ya Allah, jadikanlah aku daripada golongan orang yang bertaubat, dan jadikanlah aku daripada golongan orang yang menyucikan diri."
+      },
+      "reference": "Muslim 234, at-Tirmidzi 55",
+      "madhhab": {
+        "shafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah setelah wudu.",
+            "en": "Sunnah after wudu.",
+            "ms": "Sunat selepas wuduk.",
+            "ar": "سنة بعد الوضوء."
+          }
+        },
+        "hanafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Mustahab setelah wudu.",
+            "en": "Recommended after wudu.",
+            "ms": "Mustahab selepas wuduk.",
+            "ar": "مستحب بعد الوضوء."
+          }
+        },
+        "maliki": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Dianjurkan setelah wudu.",
+            "en": "Encouraged after wudu.",
+            "ms": "Digalakkan selepas wuduk.",
+            "ar": "مندوب بعد الوضوء."
+          }
+        },
+        "hanbali": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah setelah wudu.",
+            "en": "Sunnah after wudu.",
+            "ms": "Sunat selepas wuduk.",
+            "ar": "سنة بعد الوضوء."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -366,6 +366,18 @@ abstract class AppLocalizations {
   /// **'Hanafi'**
   String get madhabHanafi;
 
+  /// No description provided for @madhabMaliki.
+  ///
+  /// In id, this message translates to:
+  /// **'Maliki'**
+  String get madhabMaliki;
+
+  /// No description provided for @madhabHanbali.
+  ///
+  /// In id, this message translates to:
+  /// **'Hanbali'**
+  String get madhabHanbali;
+
   /// No description provided for @hijriAdjustment.
   ///
   /// In id, this message translates to:
@@ -395,6 +407,54 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'−{count} hari'**
   String hijriAdjustmentEarlier(num count);
+
+  /// No description provided for @prayerAdjustment.
+  ///
+  /// In id, this message translates to:
+  /// **'Penyesuaian waktu salat'**
+  String get prayerAdjustment;
+
+  /// No description provided for @prayerAdjustmentSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Geser tiap waktu beberapa menit agar sesuai jadwal setempat'**
+  String get prayerAdjustmentSubtitle;
+
+  /// No description provided for @prayerAdjustmentNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesuai perhitungan'**
+  String get prayerAdjustmentNone;
+
+  /// No description provided for @prayerAdjustmentLater.
+  ///
+  /// In id, this message translates to:
+  /// **'+{count} menit'**
+  String prayerAdjustmentLater(num count);
+
+  /// No description provided for @prayerAdjustmentEarlier.
+  ///
+  /// In id, this message translates to:
+  /// **'−{count} menit'**
+  String prayerAdjustmentEarlier(num count);
+
+  /// No description provided for @prayerAdjustmentDecrease.
+  ///
+  /// In id, this message translates to:
+  /// **'Satu menit lebih awal'**
+  String get prayerAdjustmentDecrease;
+
+  /// No description provided for @prayerAdjustmentIncrease.
+  ///
+  /// In id, this message translates to:
+  /// **'Satu menit lebih lambat'**
+  String get prayerAdjustmentIncrease;
+
+  /// No description provided for @prayerAdjustmentReset.
+  ///
+  /// In id, this message translates to:
+  /// **'Atur ulang penyesuaian'**
+  String get prayerAdjustmentReset;
 
   /// No description provided for @hijriSource.
   ///
@@ -1992,6 +2052,66 @@ abstract class AppLocalizations {
   /// **'Doa gagal dimuat.'**
   String get duasLoadError;
 
+  /// No description provided for @wuduGuide.
+  ///
+  /// In id, this message translates to:
+  /// **'Panduan wudu'**
+  String get wuduGuide;
+
+  /// No description provided for @wuduGuideSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tata cara, sumber, dan catatan mazhab'**
+  String get wuduGuideSubtitle;
+
+  /// No description provided for @salatGuide.
+  ///
+  /// In id, this message translates to:
+  /// **'Panduan salat'**
+  String get salatGuide;
+
+  /// No description provided for @salatGuideSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tata cara salat fardu, sumber, dan catatan mazhab'**
+  String get salatGuideSubtitle;
+
+  /// No description provided for @guideLoadError.
+  ///
+  /// In id, this message translates to:
+  /// **'Panduan gagal dimuat.'**
+  String get guideLoadError;
+
+  /// No description provided for @guideMadhhabHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih mazhabmu. Catatan mazhab lain tetap ditampilkan agar saling memahami.'**
+  String get guideMadhhabHint;
+
+  /// No description provided for @guideRulingWajib.
+  ///
+  /// In id, this message translates to:
+  /// **'Wajib'**
+  String get guideRulingWajib;
+
+  /// No description provided for @guideRulingSunnah.
+  ///
+  /// In id, this message translates to:
+  /// **'Sunnah'**
+  String get guideRulingSunnah;
+
+  /// No description provided for @guideRulingNotDone.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak dikerjakan'**
+  String get guideRulingNotDone;
+
+  /// No description provided for @guideOtherMadhhabs.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan mazhab'**
+  String get guideOtherMadhhabs;
+
   /// No description provided for @asmaulHusna.
   ///
   /// In id, this message translates to:
@@ -2009,6 +2129,60 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Asmaul Husna gagal dimuat.'**
   String get asmaulHusnaLoadError;
+
+  /// No description provided for @recitationPlay.
+  ///
+  /// In id, this message translates to:
+  /// **'Putar bacaan'**
+  String get recitationPlay;
+
+  /// No description provided for @recitationPause.
+  ///
+  /// In id, this message translates to:
+  /// **'Jeda bacaan'**
+  String get recitationPause;
+
+  /// No description provided for @recitationSlow.
+  ///
+  /// In id, this message translates to:
+  /// **'Perlambat bacaan'**
+  String get recitationSlow;
+
+  /// No description provided for @recitationRepeat.
+  ///
+  /// In id, this message translates to:
+  /// **'Ulangi bacaan'**
+  String get recitationRepeat;
+
+  /// No description provided for @quranShowTransliteration.
+  ///
+  /// In id, this message translates to:
+  /// **'Tampilkan cara baca'**
+  String get quranShowTransliteration;
+
+  /// No description provided for @quranHideTransliteration.
+  ///
+  /// In id, this message translates to:
+  /// **'Sembunyikan cara baca'**
+  String get quranHideTransliteration;
+
+  /// No description provided for @recitationAudioCredit.
+  ///
+  /// In id, this message translates to:
+  /// **'Audio bacaan: Muhammad Jumah untuk OpenDua, CC BY 4.0. Potongan Al-Qur\'an memakai murattal di pembaca.'**
+  String get recitationAudioCredit;
+
+  /// No description provided for @recitationAsmaAudioCredit.
+  ///
+  /// In id, this message translates to:
+  /// **'Pelafalan: Mohammed Sadiq, Wikimedia Commons, CC BY-SA 4.0.'**
+  String get recitationAsmaAudioCredit;
+
+  /// Top strip and window title mark on debug builds
+  ///
+  /// In id, this message translates to:
+  /// **'DEBUG'**
+  String get debugBuildBanner;
 
   /// No description provided for @dzikirMorningReminder.
   ///

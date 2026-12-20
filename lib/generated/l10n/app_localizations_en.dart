@@ -146,6 +146,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get madhabHanafi => 'Hanafi';
 
   @override
+  String get madhabMaliki => 'Maliki';
+
+  @override
+  String get madhabHanbali => 'Hanbali';
+
+  @override
   String get hijriAdjustment => 'Hijri date';
 
   @override
@@ -176,6 +182,47 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '−$count $_temp0';
   }
+
+  @override
+  String get prayerAdjustment => 'Prayer time adjustment';
+
+  @override
+  String get prayerAdjustmentSubtitle =>
+      'Move each time by minutes to match a local timetable';
+
+  @override
+  String get prayerAdjustmentNone => 'As calculated';
+
+  @override
+  String prayerAdjustmentLater(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'minutes',
+      one: 'minute',
+    );
+    return '+$count $_temp0';
+  }
+
+  @override
+  String prayerAdjustmentEarlier(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'minutes',
+      one: 'minute',
+    );
+    return '−$count $_temp0';
+  }
+
+  @override
+  String get prayerAdjustmentDecrease => 'One minute earlier';
+
+  @override
+  String get prayerAdjustmentIncrease => 'One minute later';
+
+  @override
+  String get prayerAdjustmentReset => 'Reset adjustments';
 
   @override
   String get hijriSource => 'Hijri calendar';
@@ -1067,6 +1114,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get duasLoadError => 'Couldn\'t load the duas.';
 
   @override
+  String get wuduGuide => 'Wudu guide';
+
+  @override
+  String get wuduGuideSubtitle => 'Steps, sources and madhhab notes';
+
+  @override
+  String get salatGuide => 'Prayer guide';
+
+  @override
+  String get salatGuideSubtitle =>
+      'The obligatory prayer, with sources and madhhab notes';
+
+  @override
+  String get guideLoadError => 'Couldn\'t load the guide.';
+
+  @override
+  String get guideMadhhabHint =>
+      'Choose your madhhab. The other schools stay visible so people can understand one another.';
+
+  @override
+  String get guideRulingWajib => 'Obligatory';
+
+  @override
+  String get guideRulingSunnah => 'Sunnah';
+
+  @override
+  String get guideRulingNotDone => 'Not done';
+
+  @override
+  String get guideOtherMadhhabs => 'Madhhab notes';
+
+  @override
   String get asmaulHusna => 'Asmaul Husna';
 
   @override
@@ -1074,6 +1153,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get asmaulHusnaLoadError => 'Couldn\'t load the Asmaul Husna.';
+
+  @override
+  String get recitationPlay => 'Play recitation';
+
+  @override
+  String get recitationPause => 'Pause recitation';
+
+  @override
+  String get recitationSlow => 'Slow recitation';
+
+  @override
+  String get recitationRepeat => 'Repeat recitation';
+
+  @override
+  String get quranShowTransliteration => 'Show how to read';
+
+  @override
+  String get quranHideTransliteration => 'Hide how to read';
+
+  @override
+  String get recitationAudioCredit =>
+      'Recitation audio: Muhammad Jumah for OpenDua, CC BY 4.0. Quran passages use the reader\'s murattal.';
+
+  @override
+  String get recitationAsmaAudioCredit =>
+      'Pronunciation: Mohammed Sadiq, Wikimedia Commons, CC BY-SA 4.0.';
+
+  @override
+  String get debugBuildBanner => 'DEBUG';
 
   @override
   String get dzikirMorningReminder => 'Morning dzikir';

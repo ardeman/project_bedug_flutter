@@ -1,0 +1,5 @@
+// Debug and profile installs sit beside the App Store app.
+BEDUG_BUNDLE_ID = com.ardeman.bedug.debug
+BEDUG_WIDGET_BUNDLE_ID = com.ardeman.bedug.debug.PrayerWidget
+BEDUG_DISPLAY_NAME = Bedug Debug
+BEDUG_APP_GROUP = group.com.ardeman.bedug.debug

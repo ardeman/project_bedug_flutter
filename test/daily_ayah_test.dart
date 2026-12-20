@@ -24,6 +24,7 @@ void main() {
   test('every ayah is real and its text matches the reader', () {
     final texts = {
       'ar': parseQuranText(File(quranTextAsset).readAsStringSync()),
+      'tr': parseQuranText(File(quranTransliterationAsset).readAsStringSync()),
       for (final language in _languages.where((l) => l != 'ar'))
         language: parseQuranText(
           File(quranTranslationAsset(language)!).readAsStringSync(),
@@ -39,6 +40,13 @@ void main() {
             ayahWithoutBasmala(text, ayah.ref),
             reason: 'Run scripts/build_daily_ayahs.py (${ayah.ref} $language)',
           );
+          if (language == 'tr') {
+            expect(
+              ayah.text[language],
+              isNot(contains('<')),
+              reason: '${ayah.ref}',
+            );
+          }
         }
       }
     }

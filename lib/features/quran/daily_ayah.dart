@@ -27,6 +27,10 @@ class DailyAyah {
   /// text itself.
   String? translationFor(String languageCode) =>
       languageCode == 'ar' ? null : text[languageCode] ?? text['en'];
+
+  /// The Latin reading aid; null for Arabic readers.
+  String? transliterationFor(String languageCode) =>
+      languageCode == 'ar' ? null : text['tr'];
 }
 
 /// A set of ayahs that share why they are shown: an occasion, such as

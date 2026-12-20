@@ -155,7 +155,7 @@ struct PrayerWidgetData: Decodable {
     let darkAccent: UInt32
 
     static func load() -> PrayerWidgetData? {
-        guard let text = UserDefaults(suiteName: "group.com.ardeman.bedug")?
+        guard let text = UserDefaults(suiteName: BedugAppGroup.id)?
             .string(forKey: "prayer_widget"), let bytes = text.data(using: .utf8) else { return nil }
         return try? JSONDecoder().decode(Self.self, from: bytes)
     }

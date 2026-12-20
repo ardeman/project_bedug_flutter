@@ -1,0 +1,1422 @@
+{
+  "attribution": {
+    "opendua": "Recitation by Muhammad Jumah for OpenDua. CC BY 4.0.",
+    "commons": "Asmaul Husna pronunciation by Mohammed Sadiq, Wikimedia Commons, CC BY-SA 4.0.",
+    "quran": "Quran passages play the murattal already in the reader."
+  },
+  "items": {
+    "dua:sleep:0": {
+      "files": [
+        "opendua/OD-105.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:sleep:1": {
+      "files": [
+        "opendua/OD-001.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:eating:0": {
+      "files": [
+        "opendua/OD-009.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:eating:2": {
+      "files": [
+        "opendua/OD-180.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:clothing:0": {
+      "files": [
+        "opendua/OD-005.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:toilet:0": {
+      "files": [
+        "opendua/OD-010.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:toilet:1": {
+      "files": [
+        "opendua/OD-011.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:wudu:0": {
+      "files": [
+        "opendua/OD-013.mp3",
+        "opendua/OD-014.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:home:0": {
+      "files": [
+        "opendua/OD-016.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:travel:0": {
+      "quran": {
+        "surah": 43,
+        "from": 13,
+        "to": 14
+      },
+      "source": "quran"
+    },
+    "dua:travel:1": {
+      "files": [
+        "opendua/OD-097.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:rain:0": {
+      "files": [
+        "opendua/OD-172.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:rain:1": {
+      "files": [
+        "opendua/OD-173.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:sneezing:0": {
+      "files": [
+        "opendua/OD-106.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:sneezing:1": {
+      "files": [
+        "opendua/OD-188-2.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:sneezing:2": {
+      "files": [
+        "opendua/OD-188-3.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:hardship:0": {
+      "quran": {
+        "surah": 21,
+        "from": 87,
+        "to": 87
+      },
+      "source": "quran"
+    },
+    "dua:hardship:1": {
+      "files": [
+        "opendua/OD-147.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dua:anytime:0": {
+      "quran": {
+        "surah": 2,
+        "from": 201,
+        "to": 201
+      },
+      "source": "quran"
+    },
+    "dua:anytime:1": {
+      "quran": {
+        "surah": 17,
+        "from": 24,
+        "to": 24
+      },
+      "source": "quran"
+    },
+    "dua:anytime:2": {
+      "quran": {
+        "surah": 20,
+        "from": 114,
+        "to": 114
+      },
+      "source": "quran"
+    },
+    "dzikir:hisnul_muslim:0": {
+      "quran": {
+        "surah": 2,
+        "from": 255,
+        "to": 255
+      },
+      "source": "quran"
+    },
+    "dzikir:hisnul_muslim:1": {
+      "quran": {
+        "surah": 112,
+        "from": 1,
+        "to": 4
+      },
+      "source": "quran"
+    },
+    "dzikir:hisnul_muslim:2": {
+      "quran": {
+        "surah": 113,
+        "from": 1,
+        "to": 5
+      },
+      "source": "quran"
+    },
+    "dzikir:hisnul_muslim:3": {
+      "quran": {
+        "surah": 114,
+        "from": 1,
+        "to": 6
+      },
+      "source": "quran"
+    },
+    "dzikir:hisnul_muslim:4": {
+      "files": [
+        "opendua/OD-077-1.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:5": {
+      "files": [
+        "opendua/OD-077-2.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:6": {
+      "files": [
+        "opendua/OD-078-1.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:7": {
+      "files": [
+        "opendua/OD-078-2.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:8": {
+      "files": [
+        "opendua/OD-079.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:9": {
+      "files": [
+        "opendua/OD-080-1.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:10": {
+      "files": [
+        "opendua/OD-080-2.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:11": {
+      "files": [
+        "opendua/OD-081-1.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:12": {
+      "files": [
+        "opendua/OD-081-2.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:13": {
+      "files": [
+        "opendua/OD-082.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:14": {
+      "files": [
+        "opendua/OD-083.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:15": {
+      "files": [
+        "opendua/OD-084.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:16": {
+      "files": [
+        "opendua/OD-085.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:17": {
+      "files": [
+        "opendua/OD-086.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:18": {
+      "files": [
+        "opendua/OD-087.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:19": {
+      "files": [
+        "opendua/OD-088.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:20": {
+      "files": [
+        "opendua/OD-089-1.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:21": {
+      "files": [
+        "opendua/OD-089-2.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:22": {
+      "files": [
+        "opendua/OD-090-1.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:23": {
+      "files": [
+        "opendua/OD-090-2.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:24": {
+      "files": [
+        "opendua/OD-091.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:25": {
+      "files": [
+        "opendua/OD-067.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:26": {
+      "files": [
+        "opendua/OD-094.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:27": {
+      "files": [
+        "opendua/OD-073.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:28": {
+      "files": [
+        "opendua/OD-096.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:29": {
+      "files": [
+        "opendua/OD-097.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:hisnul_muslim:30": {
+      "files": [
+        "opendua/OD-098.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:0": {
+      "quran": {
+        "surah": 1,
+        "from": 1,
+        "to": 7
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_sughra:1": {
+      "quran": {
+        "surah": 2,
+        "from": 1,
+        "to": 5
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_sughra:2": {
+      "quran": {
+        "surah": 2,
+        "from": 255,
+        "to": 257
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_sughra:3": {
+      "quran": {
+        "surah": 2,
+        "from": 284,
+        "to": 286
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_sughra:4": {
+      "quran": {
+        "surah": 112,
+        "from": 1,
+        "to": 4
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_sughra:5": {
+      "quran": {
+        "surah": 113,
+        "from": 1,
+        "to": 5
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_sughra:6": {
+      "quran": {
+        "surah": 114,
+        "from": 1,
+        "to": 6
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_sughra:9": {
+      "files": [
+        "opendua/OD-090-1.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:10": {
+      "files": [
+        "opendua/OD-090-2.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:13": {
+      "files": [
+        "opendua/OD-081-1.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:14": {
+      "files": [
+        "opendua/OD-081-2.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:17": {
+      "files": [
+        "opendua/OD-094.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:18": {
+      "files": [
+        "opendua/OD-086.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:20": {
+      "files": [
+        "opendua/OD-097.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:24": {
+      "files": [
+        "opendua/OD-079.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:25": {
+      "files": [
+        "opendua/OD-250.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:27": {
+      "files": [
+        "opendua/OD-257.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:28": {
+      "files": [
+        "opendua/OD-067.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:29": {
+      "files": [
+        "opendua/OD-015.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_sughra:31": {
+      "quran": {
+        "surah": 37,
+        "from": 180,
+        "to": 182
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_sughra:32": {
+      "quran": {
+        "surah": 3,
+        "from": 26,
+        "to": 27
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:0": {
+      "quran": {
+        "surah": 1,
+        "from": 1,
+        "to": 7
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:1": {
+      "quran": {
+        "surah": 2,
+        "from": 1,
+        "to": 5
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:2": {
+      "quran": {
+        "surah": 2,
+        "from": 255,
+        "to": 257
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:3": {
+      "quran": {
+        "surah": 2,
+        "from": 284,
+        "to": 286
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:4": {
+      "quran": {
+        "surah": 3,
+        "from": 1,
+        "to": 2
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:5": {
+      "quran": {
+        "surah": 9,
+        "from": 129,
+        "to": 129
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:6": {
+      "quran": {
+        "surah": 17,
+        "from": 110,
+        "to": 111
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:7": {
+      "quran": {
+        "surah": 20,
+        "from": 111,
+        "to": 112
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:8": {
+      "quran": {
+        "surah": 23,
+        "from": 115,
+        "to": 118
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:9": {
+      "quran": {
+        "surah": 30,
+        "from": 17,
+        "to": 26
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:10": {
+      "quran": {
+        "surah": 40,
+        "from": 1,
+        "to": 3
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:11": {
+      "quran": {
+        "surah": 59,
+        "from": 22,
+        "to": 24
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:12": {
+      "quran": {
+        "surah": 99,
+        "from": 1,
+        "to": 8
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:13": {
+      "quran": {
+        "surah": 109,
+        "from": 1,
+        "to": 6
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:14": {
+      "quran": {
+        "surah": 110,
+        "from": 1,
+        "to": 3
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:15": {
+      "quran": {
+        "surah": 112,
+        "from": 1,
+        "to": 4
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:16": {
+      "quran": {
+        "surah": 113,
+        "from": 1,
+        "to": 5
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:17": {
+      "quran": {
+        "surah": 114,
+        "from": 1,
+        "to": 6
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:20": {
+      "files": [
+        "opendua/OD-090-1.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:21": {
+      "files": [
+        "opendua/OD-090-2.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:24": {
+      "files": [
+        "opendua/OD-081-1.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:25": {
+      "files": [
+        "opendua/OD-081-2.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:28": {
+      "files": [
+        "opendua/OD-094.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:29": {
+      "files": [
+        "opendua/OD-086.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:31": {
+      "files": [
+        "opendua/OD-097.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:35": {
+      "files": [
+        "opendua/OD-079.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:36": {
+      "files": [
+        "opendua/OD-250.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:38": {
+      "files": [
+        "opendua/OD-257.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:39": {
+      "files": [
+        "opendua/OD-067.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:40": {
+      "files": [
+        "opendua/OD-015.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:matsurat_kubra:42": {
+      "quran": {
+        "surah": 37,
+        "from": 180,
+        "to": 182
+      },
+      "source": "quran"
+    },
+    "dzikir:matsurat_kubra:43": {
+      "quran": {
+        "surah": 3,
+        "from": 26,
+        "to": 27
+      },
+      "source": "quran"
+    },
+    "dzikir:rateb_siribee:0": {
+      "files": [
+        "opendua/OD-250.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:rateb_siribee:2": {
+      "quran": {
+        "surah": 1,
+        "from": 1,
+        "to": 7
+      },
+      "source": "quran"
+    },
+    "dzikir:rateb_siribee:3": {
+      "files": [
+        "opendua/OD-153.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:after_prayer:0": {
+      "files": [
+        "opendua/OD-066.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:after_prayer:1": {
+      "files": [
+        "opendua/OD-066.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:after_prayer:2": {
+      "files": [
+        "opendua/OD-067.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:after_prayer:3": {
+      "files": [
+        "opendua/OD-059.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:after_prayer:4": {
+      "quran": {
+        "surah": 2,
+        "from": 255,
+        "to": 255
+      },
+      "source": "quran"
+    },
+    "dzikir:after_prayer:5": {
+      "files": [
+        "opendua/OD-069.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:after_prayer:6": {
+      "files": [
+        "opendua/OD-106.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:after_prayer:7": {
+      "files": [
+        "opendua/OD-106.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:after_prayer:8": {
+      "files": [
+        "opendua/OD-067.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:after_prayer:9": {
+      "quran": {
+        "surah": 112,
+        "from": 1,
+        "to": 4
+      },
+      "source": "quran"
+    },
+    "dzikir:after_prayer:10": {
+      "quran": {
+        "surah": 113,
+        "from": 1,
+        "to": 5
+      },
+      "source": "quran"
+    },
+    "dzikir:after_prayer:11": {
+      "quran": {
+        "surah": 114,
+        "from": 1,
+        "to": 6
+      },
+      "source": "quran"
+    },
+    "dzikir:after_prayer:12": {
+      "files": [
+        "opendua/OD-072.mp3"
+      ],
+      "source": "opendua"
+    },
+    "dzikir:after_prayer:13": {
+      "files": [
+        "opendua/OD-073.mp3"
+      ],
+      "source": "opendua"
+    },
+    "asma:1": {
+      "files": [
+        "asma/01.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:2": {
+      "files": [
+        "asma/02.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:3": {
+      "files": [
+        "asma/03.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:4": {
+      "files": [
+        "asma/04.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:5": {
+      "files": [
+        "asma/05.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:6": {
+      "files": [
+        "asma/06.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:7": {
+      "files": [
+        "asma/07.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:8": {
+      "files": [
+        "asma/08.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:9": {
+      "files": [
+        "asma/09.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:10": {
+      "files": [
+        "asma/10.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:11": {
+      "files": [
+        "asma/11.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:12": {
+      "files": [
+        "asma/12.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:13": {
+      "files": [
+        "asma/13.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:14": {
+      "files": [
+        "asma/14.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:15": {
+      "files": [
+        "asma/15.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:16": {
+      "files": [
+        "asma/16.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:17": {
+      "files": [
+        "asma/17.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:18": {
+      "files": [
+        "asma/18.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:19": {
+      "files": [
+        "asma/19.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:20": {
+      "files": [
+        "asma/20.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:21": {
+      "files": [
+        "asma/21.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:22": {
+      "files": [
+        "asma/22.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:23": {
+      "files": [
+        "asma/23.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:24": {
+      "files": [
+        "asma/24.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:25": {
+      "files": [
+        "asma/25.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:26": {
+      "files": [
+        "asma/26.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:27": {
+      "files": [
+        "asma/27.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:28": {
+      "files": [
+        "asma/28.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:29": {
+      "files": [
+        "asma/29.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:30": {
+      "files": [
+        "asma/30.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:31": {
+      "files": [
+        "asma/31.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:32": {
+      "files": [
+        "asma/32.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:33": {
+      "files": [
+        "asma/33.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:34": {
+      "files": [
+        "asma/34.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:35": {
+      "files": [
+        "asma/35.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:36": {
+      "files": [
+        "asma/36.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:37": {
+      "files": [
+        "asma/37.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:38": {
+      "files": [
+        "asma/38.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:39": {
+      "files": [
+        "asma/39.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:40": {
+      "files": [
+        "asma/40.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:41": {
+      "files": [
+        "asma/41.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:42": {
+      "files": [
+        "asma/42.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:43": {
+      "files": [
+        "asma/43.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:44": {
+      "files": [
+        "asma/44.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:45": {
+      "files": [
+        "asma/45.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:46": {
+      "files": [
+        "asma/46.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:47": {
+      "files": [
+        "asma/47.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:48": {
+      "files": [
+        "asma/48.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:49": {
+      "files": [
+        "asma/49.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:50": {
+      "files": [
+        "asma/50.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:51": {
+      "files": [
+        "asma/51.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:52": {
+      "files": [
+        "asma/52.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:53": {
+      "files": [
+        "asma/53.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:54": {
+      "files": [
+        "asma/54.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:55": {
+      "files": [
+        "asma/55.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:56": {
+      "files": [
+        "asma/56.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:57": {
+      "files": [
+        "asma/57.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:58": {
+      "files": [
+        "asma/58.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:59": {
+      "files": [
+        "asma/59.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:60": {
+      "files": [
+        "asma/60.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:61": {
+      "files": [
+        "asma/61.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:62": {
+      "files": [
+        "asma/62.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:63": {
+      "files": [
+        "asma/63.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:64": {
+      "files": [
+        "asma/64.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:65": {
+      "files": [
+        "asma/65.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:66": {
+      "files": [
+        "asma/66.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:67": {
+      "files": [
+        "asma/67.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:68": {
+      "files": [
+        "asma/68.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:69": {
+      "files": [
+        "asma/69.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:70": {
+      "files": [
+        "asma/70.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:71": {
+      "files": [
+        "asma/71.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:72": {
+      "files": [
+        "asma/72.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:73": {
+      "files": [
+        "asma/73.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:74": {
+      "files": [
+        "asma/74.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:75": {
+      "files": [
+        "asma/75.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:76": {
+      "files": [
+        "asma/76.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:77": {
+      "files": [
+        "asma/77.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:78": {
+      "files": [
+        "asma/78.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:79": {
+      "files": [
+        "asma/79.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:80": {
+      "files": [
+        "asma/80.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:81": {
+      "files": [
+        "asma/81.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:82": {
+      "files": [
+        "asma/82.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:83": {
+      "files": [
+        "asma/83.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:84": {
+      "files": [
+        "asma/84.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:85": {
+      "files": [
+        "asma/85.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:86": {
+      "files": [
+        "asma/86.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:87": {
+      "files": [
+        "asma/87.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:88": {
+      "files": [
+        "asma/88.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:89": {
+      "files": [
+        "asma/89.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:90": {
+      "files": [
+        "asma/90.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:91": {
+      "files": [
+        "asma/91.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:92": {
+      "files": [
+        "asma/92.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:93": {
+      "files": [
+        "asma/93.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:94": {
+      "files": [
+        "asma/94.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:95": {
+      "files": [
+        "asma/95.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:96": {
+      "files": [
+        "asma/96.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:97": {
+      "files": [
+        "asma/97.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:98": {
+      "files": [
+        "asma/98.m4a"
+      ],
+      "source": "commons"
+    },
+    "asma:99": {
+      "files": [
+        "asma/99.m4a"
+      ],
+      "source": "commons"
+    }
+  }
+}

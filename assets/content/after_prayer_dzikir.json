@@ -22,7 +22,33 @@
         "ms": "Aku memohon keampunan kepada Allah."
       },
       "repeat": 3,
-      "reference": "Muslim 591"
+      "reference": "Muslim 591",
+      "madhhab": {
+        "shafi": {
+          "id": "Dibaca setelah salam; zikir setelah salat fardu disunnahkan.",
+          "en": "Recited after the salam; remembrance after the obligatory prayer is sunnah.",
+          "ms": "Dibaca selepas salam; zikir selepas solat fardu disunatkan.",
+          "ar": "يقال بعد السلام، والذكر بعد الفريضة سنة."
+        },
+        "hanafi": {
+          "id": "Dibaca setelah salam; zikir setelah salat fardu disunnahkan.",
+          "en": "Recited after the salam; remembrance after the obligatory prayer is sunnah.",
+          "ms": "Dibaca selepas salam; zikir selepas solat fardu disunatkan.",
+          "ar": "يقال بعد السلام، والذكر بعد الفريضة سنة."
+        },
+        "maliki": {
+          "id": "Zikir setelah salat dianjurkan; sebagian ulama Maliki tidak menyukai doa bersama yang dijadikan kebiasaan tetap setelah fardu.",
+          "en": "Remembrance after prayer is encouraged; some Maliki scholars dislike a fixed congregational dua after the obligatory prayer.",
+          "ms": "Zikir selepas solat digalakkan; sebahagian ulama Maliki tidak menyukai doa berjemaah yang dijadikan kebiasaan tetap selepas fardu.",
+          "ar": "الذكر بعد الصلاة مندوب، وكره بعض المالكية الدعاء الجماعي الراتب بعد الفريضة."
+        },
+        "hanbali": {
+          "id": "Dibaca setelah salam; zikir setelah salat fardu disunnahkan.",
+          "en": "Recited after the salam; remembrance after the obligatory prayer is sunnah.",
+          "ms": "Dibaca selepas salam; zikir selepas solat fardu disunatkan.",
+          "ar": "يقال بعد السلام، والذكر بعد الفريضة سنة."
+        }
+      }
     },
     {
       "arabic": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",

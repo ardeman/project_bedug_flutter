@@ -1,8 +1,69 @@
 {
   "releases": [
     {
-      "version": "1.0.2",
+      "version": "1.0.3",
       "date": null,
+      "changes": [
+        {
+          "type": "improved",
+          "platforms": [],
+          "text": {
+            "en": "Debug and sideload installs now sit beside the store app instead of replacing it. Debug builds show a DEBUG mark on the icon and in the app.",
+            "id": "Instalasi debug dan sideload kini berdampingan dengan aplikasi toko, tanpa menggantikannya. Build debug menampilkan tanda DEBUG di ikon dan di dalam aplikasi.",
+            "ms": "Pemasangan debug dan sideload kini duduk bersebelahan aplikasi kedai tanpa menggantikannya. Binaan debug memaparkan tanda DEBUG pada ikon dan dalam aplikasi.",
+            "ar": "تثبيتات التصحيح والتثبيت الجانبي أصبحت بجانب تطبيق المتجر دون أن تستبدله. وتظهر نسخ التصحيح علامة DEBUG على الأيقونة وداخل التطبيق."
+          }
+        },
+        {
+          "type": "new",
+          "text": {
+            "en": "Each prayer time can move by minutes, from 30 earlier to 30 later, so the schedule, notifications and widgets can match a local timetable.",
+            "id": "Setiap waktu salat dapat digeser beberapa menit, dari 30 menit lebih awal hingga 30 menit lebih lambat, agar jadwal, notifikasi, dan widget sesuai jadwal setempat.",
+            "ms": "Setiap waktu solat boleh dianjak beberapa minit, dari 30 minit lebih awal hingga 30 minit lebih lewat, supaya jadual, pemberitahuan dan widget sepadan dengan jadual tempatan.",
+            "ar": "يمكن تحريك كل وقت صلاة بالدقائق، من 30 دقيقة أبكر إلى 30 دقيقة لاحقة، ليوافق الجدول والإشعارات والأدوات الجدول المحلي."
+          },
+          "store": {
+            "en": "Time offsets.",
+            "id": "Waktu salat ±menit.",
+            "ms": "Waktu solat ±minit.",
+            "ar": "تعديل المواقيت."
+          }
+        },
+        {
+          "type": "new",
+          "text": {
+            "en": "Wudu and prayer guides, and the duas and dzikir, cite their sources and show how the Shafi'i, Hanafi, Maliki and Hanbali schools differ.",
+            "id": "Panduan wudu dan salat, serta doa dan zikir, mencantumkan sumbernya dan menampilkan perbedaan mazhab Syafi'i, Hanafi, Maliki, dan Hanbali.",
+            "ms": "Panduan wuduk dan solat, serta doa dan zikir, menyatakan sumbernya dan memaparkan perbezaan mazhab Syafi'i, Hanafi, Maliki dan Hanbali.",
+            "ar": "دليلا الوضوء والصلاة، والأدعية والأذكار، تذكر مصادرها وتعرض خلاف المذاهب الشافعي والحنفي والمالكي والحنبلي."
+          },
+          "store": {
+            "en": "Wudu and prayer guides.",
+            "id": "Panduan wudu dan salat.",
+            "ms": "Panduan wuduk dan solat.",
+            "ar": "دليلا الوضوء والصلاة."
+          }
+        },
+        {
+          "type": "new",
+          "text": {
+            "en": "Duas, dzikir, the Asmaul Husna and the Quran show how to read the Arabic, with play, slow and repeat for texts that have a licensed recording.",
+            "id": "Doa, zikir, Asmaul Husna, dan Al-Qur'an menampilkan cara baca teks Arab, dengan putar, perlambat, dan ulang untuk bacaan yang punya rekaman berlisensi.",
+            "ms": "Doa, zikir, Asmaul Husna dan al-Quran memaparkan cara baca teks Arab, dengan main, perlahan dan ulang untuk bacaan yang ada rakaman berlesen.",
+            "ar": "تعرض الأدعية والأذكار والأسماء الحسنى والقرآن طريقة قراءة النص العربي، مع التشغيل والإبطاء والتكرار للنصوص التي لها تسجيل مرخّص."
+          },
+          "store": {
+            "en": "How to read, with audio.",
+            "id": "Cara baca dan audio.",
+            "ms": "Cara baca dan audio.",
+            "ar": "طريقة القراءة مع الصوت."
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-12-03",
       "changes": [
         {
           "type": "fixed",

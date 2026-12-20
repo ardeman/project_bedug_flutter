@@ -1,7 +1,7 @@
 name: bedug
 publish_to: none
 description: Jadwal Salat & Kalender Hijriah — Pengingat Salat Khas Nusantara
-version: 1.0.2+14
+version: 1.0.3+15
 
 environment:
   sdk: "^3.13.7"
@@ -76,12 +76,16 @@ flutter:
     - assets/changelog/changelog.json
     - assets/content/dzikir/
     - assets/content/duas/
+    - assets/content/guides/
     - assets/content/asmaul_husna.json
     - assets/content/after_prayer_dzikir.json
     - assets/content/hijri_events.json
     - assets/content/murattal/
     # Built by scripts/build_quran_content.py from tanzil.net.
     - assets/content/quran/
+    - assets/content/recitation.json
+    - assets/content/recitation/opendua/
+    - assets/content/recitation/asma/
     # The hero's watermark, tinted in the app.
     - assets/branding/icon_monochrome.png
   # Brand typeface, bundled so the app stays offline first (SIL OFL 1.1,
@@ -105,9 +109,9 @@ flutter:
         - asset: assets/fonts/amiri_quran/AmiriQuran-Regular.ttf
 
 # App identifiers:
-#   Android, Linux: com.ardeman.bedug
-#   iOS/macOS: com.ardeman.bedug
-#   Windows: com.ardeman.bedug
+#   Store: com.ardeman.bedug
+#   Debug/profile: com.ardeman.bedug.debug
+#   GitHub / sideload: com.ardeman.bedug.github
 
 # App icons for Android and Windows. Sources are the SVGs in assets/branding/;
 # after editing them run:

@@ -3,14 +3,17 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 
 import 'dart:io';
 
+import 'package:bedug/core/providers/locale_provider.dart';
 import 'package:bedug/features/asmaul_husna/asmaul_husna.dart';
 import 'package:bedug/features/asmaul_husna/asmaul_husna_screen.dart';
 import 'package:bedug/features/duas/duas.dart';
 import 'package:bedug/features/duas/duas_screen.dart';
+import 'package:bedug/features/recitation/recitation.dart';
 import 'package:bedug/generated/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   final languages = AppLocalizations.supportedLocales
@@ -21,6 +24,9 @@ void main() {
   final book = parseDuaBook(File(dailyDuasAsset).readAsStringSync());
   final asmaulHusna = parseAsmaulHusna(
     File(asmaulHusnaAsset).readAsStringSync(),
+  );
+  final recitation = parseRecitationCatalog(
+    File(recitationAsset).readAsStringSync(),
   );
 
   test('every dua is complete in every app language', () {
@@ -42,6 +48,9 @@ void main() {
         expect(dua.reference, contains(RegExp(r'\d')), reason: reason);
         expect(dua.translation.keys.toSet(), translated, reason: reason);
         expect(dua.translationFor('ar'), isNull);
+        for (final note in dua.madhhabNotes.values) {
+          expect(note.keys.toSet(), languages, reason: reason);
+        }
       }
     }
   });
@@ -60,14 +69,18 @@ void main() {
   });
 
   Future<void> pump(WidgetTester tester, Widget home) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
     tester.view.physicalSize = const Size(800, 4000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
           duaBookProvider.overrideWith((ref) async => book),
           asmaulHusnaProvider.overrideWith((ref) async => asmaulHusna),
+          recitationCatalogProvider.overrideWith((ref) async => recitation),
         ],
         child: MaterialApp(
           locale: const Locale('en'),
@@ -99,6 +112,7 @@ void main() {
       expect(find.text(dua.arabic), findsOneWidget);
       expect(find.text(dua.translationFor('en')!), findsOneWidget);
     }
+    expect(find.byTooltip('Play recitation'), findsWidgets);
   });
 
   testWidgets('numbers the names from 1', (tester) async {
@@ -108,5 +122,6 @@ void main() {
     expect(find.text('1'), findsOneWidget);
     expect(find.text(first.arabic), findsOneWidget);
     expect(find.text(first.meaningFor('en')!), findsOneWidget);
+    expect(find.byTooltip('Play recitation'), findsWidgets);
   });
 }

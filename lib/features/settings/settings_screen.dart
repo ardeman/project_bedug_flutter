@@ -43,6 +43,7 @@ import '../murattal/murattal.dart';
 import '../murattal/murattal_player.dart';
 import '../murattal/murattal_repeat.dart';
 import '../murattal/murattal_storage_screen.dart';
+import 'prayer_adjustment_screen.dart';
 import 'settings_section.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -176,6 +177,20 @@ class SettingsScreen extends ConsumerWidget {
                   child: Text(l10n.madhabHanafi),
                 ),
               ],
+            ),
+          ),
+
+          PlatformListTile(
+            leading: Icon(Icons.more_time, color: AppColors.accentOf(ctx)),
+            title: Text(l10n.prayerAdjustment),
+            subtitle: Text(
+              prayerAdjustmentSummary(l10n, settings.prayerAdjustments),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(ctx).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const PrayerAdjustmentScreen(),
+              ),
             ),
           ),
 

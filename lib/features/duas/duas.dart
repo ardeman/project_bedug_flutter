@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../guides/madhhab.dart';
+import '../guides/madhhab_notes.dart';
+
 const dailyDuasAsset = 'assets/content/duas/daily.json';
 
 class Dua {
@@ -17,12 +20,16 @@ class Dua {
   /// Where it comes from, such as a surah or hadith collection.
   final String reference;
 
+  /// How the schools differ on this dua, if they do.
+  final Map<WorshipMadhhab, Map<String, String>> madhhabNotes;
+
   const Dua({
     required this.title,
     required this.arabic,
     required this.transliteration,
     required this.translation,
     required this.reference,
+    this.madhhabNotes = const {},
   });
 
   String titleFor(String languageCode) =>
@@ -79,6 +86,7 @@ DuaBook parseDuaBook(String source) {
                 transliteration: i['transliteration'] as String,
                 translation: Map<String, String>.from(i['translation'] as Map),
                 reference: i['reference'] as String,
+                madhhabNotes: parseMadhhabNotes(i['madhhab']),
               ),
           ],
         ),

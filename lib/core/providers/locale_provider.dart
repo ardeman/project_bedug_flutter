@@ -7,6 +7,7 @@ import '../constants/city_catalog.dart';
 import '../utils/hijri_utils.dart';
 import '../services/kemenag_method.dart';
 import '../services/notification_preferences.dart';
+import '../services/prayer_time_adjustments.dart';
 
 // ─── Preferences ──────────────────────────────────────────────────────────────
 
@@ -63,6 +64,7 @@ const _kUseAutoLocation = 'use_auto_location';
 const _kSelectedCityId = 'selected_city_id';
 const _kHijriAdjustment = 'hijri_adjustment';
 const _kHijriSource = 'hijri_source';
+const _kPrayerAdjust = 'prayer_adjust_';
 
 class AppSettings {
   final AppCalculationMethod method;
@@ -79,6 +81,9 @@ class AppSettings {
   /// Whose calendar the Hijri dates follow.
   final HijriSource hijriSource;
 
+  /// Minutes each calculated time moves to match a local timetable.
+  final PrayerTimeAdjustments prayerAdjustments;
+
   const AppSettings({
     this.method = AppCalculationMethod.kemenag,
     this.isHanafi = false,
@@ -88,6 +93,7 @@ class AppSettings {
     this.notifications = const NotificationPreferences(),
     this.hijriAdjustment = 0,
     this.hijriSource = HijriSource.mabims,
+    this.prayerAdjustments = const PrayerTimeAdjustments(),
   });
 
   /// How every Hijri date in the app is reckoned.
@@ -104,9 +110,11 @@ class AppSettings {
     NotificationPreferences? notifications,
     int? hijriAdjustment,
     HijriSource? hijriSource,
+    PrayerTimeAdjustments? prayerAdjustments,
   }) => AppSettings(
     hijriAdjustment: hijriAdjustment ?? this.hijriAdjustment,
     hijriSource: hijriSource ?? this.hijriSource,
+    prayerAdjustments: prayerAdjustments ?? this.prayerAdjustments,
     notifications: notifications ?? this.notifications,
     method: method ?? this.method,
     isHanafi: isHanafi ?? this.isHanafi,
@@ -138,6 +146,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
         (source) => source.name == p.getString(_kHijriSource),
         orElse: () => HijriSource.mabims,
       ),
+      prayerAdjustments: _storedPrayerAdjustments(p),
       notifications: NotificationPreferences(
         enabled: p.getBool('notifications_enabled') ?? true,
         alerts: Set.unmodifiable(_storedAlerts(p)),
@@ -176,6 +185,19 @@ class SettingsNotifier extends Notifier<AppSettings> {
             index < AppCalculationMethod.values.length
         ? AppCalculationMethod.values[index]
         : AppCalculationMethod.kemenag;
+  }
+
+  static PrayerTimeAdjustments _storedPrayerAdjustments(SharedPreferences p) {
+    int minutes(PrayerTimeSlot slot) =>
+        PrayerTimeAdjustments.stored(p.getInt('$_kPrayerAdjust${slot.name}'));
+    return PrayerTimeAdjustments(
+      fajr: minutes(PrayerTimeSlot.fajr),
+      sunrise: minutes(PrayerTimeSlot.sunrise),
+      dhuhr: minutes(PrayerTimeSlot.dhuhr),
+      asr: minutes(PrayerTimeSlot.asr),
+      maghrib: minutes(PrayerTimeSlot.maghrib),
+      isha: minutes(PrayerTimeSlot.isha),
+    );
   }
 
   static PrayerNotificationSound? _soundNamed(String? name) =>
@@ -297,6 +319,19 @@ class SettingsNotifier extends Notifier<AppSettings> {
   Future<void> setHijriSource(HijriSource source) async {
     state = state.copyWith(hijriSource: source);
     await _prefs.setString(_kHijriSource, source.name);
+  }
+
+  Future<void> setPrayerAdjustment(PrayerTimeSlot slot, int minutes) async {
+    final next = state.prayerAdjustments.withSlot(slot, minutes);
+    state = state.copyWith(prayerAdjustments: next);
+    await _prefs.setInt('$_kPrayerAdjust${slot.name}', next.of(slot));
+  }
+
+  Future<void> resetPrayerAdjustments() async {
+    state = state.copyWith(prayerAdjustments: const PrayerTimeAdjustments());
+    for (final slot in PrayerTimeSlot.values) {
+      await _prefs.remove('$_kPrayerAdjust${slot.name}');
+    }
   }
 
   Future<void> setUseAutoLocation(bool enabled) async {

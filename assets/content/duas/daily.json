@@ -201,7 +201,33 @@
             "en": "I bear witness that there is no god but Allah alone, without partner, and I bear witness that Muhammad is His servant and Messenger. O Allah, make me among those who repent, and make me among those who purify themselves.",
             "ms": "Aku bersaksi bahawa tiada tuhan melainkan Allah Yang Esa, tiada sekutu bagi-Nya, dan aku bersaksi bahawa Muhammad ialah hamba dan pesuruh-Nya. Ya Allah, jadikanlah aku daripada golongan orang yang bertaubat, dan jadikanlah aku daripada golongan orang yang menyucikan diri."
           },
-          "reference": "Muslim 234, at-Tirmidzi 55"
+          "reference": "Muslim 234, at-Tirmidzi 55",
+          "madhhab": {
+            "shafi": {
+              "id": "Sunnah setelah wudu.",
+              "en": "Sunnah after wudu.",
+              "ms": "Sunat selepas wuduk.",
+              "ar": "سنة بعد الوضوء."
+            },
+            "hanafi": {
+              "id": "Mustahab setelah wudu.",
+              "en": "Recommended after wudu.",
+              "ms": "Mustahab selepas wuduk.",
+              "ar": "مستحب بعد الوضوء."
+            },
+            "maliki": {
+              "id": "Dianjurkan setelah wudu.",
+              "en": "Encouraged after wudu.",
+              "ms": "Digalakkan selepas wuduk.",
+              "ar": "مندوب بعد الوضوء."
+            },
+            "hanbali": {
+              "id": "Sunnah setelah wudu.",
+              "en": "Sunnah after wudu.",
+              "ms": "Sunat selepas wuduk.",
+              "ar": "سنة بعد الوضوء."
+            }
+          }
         }
       ]
     },
@@ -535,6 +561,143 @@
             "ms": "Wahai Tuhanku, tambahkanlah ilmu kepadaku."
           },
           "reference": "Taha 114"
+        }
+      ]
+    },
+    {
+      "id": "prayer",
+      "name": {
+        "id": "Dalam salat",
+        "en": "In prayer",
+        "ms": "Dalam solat",
+        "ar": "في الصلاة"
+      },
+      "items": [
+        {
+          "title": {
+            "id": "Doa iftitah",
+            "en": "Opening dua",
+            "ms": "Doa iftitah",
+            "ar": "دعاء الاستفتاح"
+          },
+          "arabic": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَىٰ جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ",
+          "transliteration": "Subḥānakallāhumma wa biḥamdik, wa tabārakasmuk, wa ta'ālā jadduk, wa lā ilāha ghairuk.",
+          "translation": {
+            "id": "Mahasuci Engkau, ya Allah, dan dengan memuji-Mu. Mahaberkah nama-Mu, Mahatinggi kemuliaan-Mu, dan tiada tuhan selain Engkau.",
+            "en": "Glory and praise be to You, O Allah. Blessed is Your name, exalted is Your majesty, and there is no god but You.",
+            "ms": "Maha Suci Engkau, ya Allah, dan dengan memuji-Mu. Maha Berkat nama-Mu, Maha Tinggi kemuliaan-Mu, dan tiada tuhan selain Engkau."
+          },
+          "reference": "Abu Dawud 775, at-Tirmidzi 242",
+          "madhhab": {
+            "shafi": {
+              "id": "Sah dibaca; yang masyhur Wajjahtu atau Allahumma ba'id.",
+              "en": "Valid to recite; the well-known forms are Wajjahtu or Allahumma ba'id.",
+              "ms": "Sah dibaca; yang masyhur Wajjahtu atau Allahumma ba'id.",
+              "ar": "تصح، والمشهور وجهت أو اللهم باعد."
+            },
+            "hanafi": {
+              "id": "Lafaz iftitah yang masyhur di mazhab ini.",
+              "en": "The well-known opening wording in this school.",
+              "ms": "Lafaz iftitah yang masyhur dalam mazhab ini.",
+              "ar": "لفظ الاستفتاح المشهور عندهم."
+            },
+            "maliki": {
+              "id": "Tidak disunnahkan; setelah takbir langsung Al-Fatihah.",
+              "en": "Not sunnah; al-Fatihah follows the takbir.",
+              "ms": "Tidak disunatkan; selepas takbir terus Al-Fatihah.",
+              "ar": "لا يسن، وبعد التكبير الفاتحة."
+            },
+            "hanbali": {
+              "id": "Lafaz iftitah yang masyhur di mazhab ini.",
+              "en": "The well-known opening wording in this school.",
+              "ms": "Lafaz iftitah yang masyhur dalam mazhab ini.",
+              "ar": "لفظ الاستفتاح المشهور عندهم."
+            }
+          }
+        },
+        {
+          "title": {
+            "id": "Doa iftitah: Wajjahtu",
+            "en": "Opening dua: Wajjahtu",
+            "ms": "Doa iftitah: Wajjahtu",
+            "ar": "دعاء الاستفتاح: وجهت"
+          },
+          "arabic": "وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ، إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ، لَا شَرِيكَ لَهُ وَبِذَٰلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِينَ",
+          "transliteration": "Wajjahtu wajhiya lilladzī faṭaras-samāwāti wal-arḍa ḥanīfaw wa mā ana minal-musyrikīn, inna ṣalātī wa nusukī wa maḥyāya wa mamātī lillāhi rabbil-'ālamīn, lā syarīka lahū wa bidzālika umirtu wa ana minal-muslimīn.",
+          "translation": {
+            "id": "Aku hadapkan wajahku kepada Tuhan yang menciptakan langit dan bumi dengan penuh kepasrahan, dan aku bukanlah termasuk orang-orang musyrik. Sesungguhnya salatku, ibadahku, hidupku, dan matiku hanya untuk Allah, Tuhan seluruh alam. Tiada sekutu bagi-Nya, dan demikianlah aku diperintah, dan aku termasuk orang-orang muslim.",
+            "en": "I have turned my face to the One who created the heavens and the earth, inclining to truth, and I am not of those who associate partners with Him. My prayer, my sacrifice, my life and my death are for Allah, Lord of the worlds. He has no partner. This I am commanded, and I am of the Muslims.",
+            "ms": "Aku hadapkan wajahku kepada Tuhan yang menciptakan langit dan bumi dengan penuh kepasrahan, dan aku bukanlah daripada golongan orang musyrik. Sesungguhnya solatku, ibadahku, hidupku dan matiku hanya untuk Allah, Tuhan seluruh alam. Tiada sekutu bagi-Nya, dan demikianlah aku diperintah, dan aku daripada golongan orang Islam."
+          },
+          "reference": "Muslim 771",
+          "madhhab": {
+            "shafi": {
+              "id": "Lafaz iftitah yang masyhur di mazhab ini.",
+              "en": "The well-known opening wording in this school.",
+              "ms": "Lafaz iftitah yang masyhur dalam mazhab ini.",
+              "ar": "لفظ الاستفتاح المشهور عندهم."
+            },
+            "hanafi": {
+              "id": "Boleh dibaca; yang masyhur Subhanakallahumma.",
+              "en": "Permitted; the well-known form is Subhanakallahumma.",
+              "ms": "Boleh dibaca; yang masyhur Subhanakallahumma.",
+              "ar": "يجوز، والمشهور سبحانك اللهم."
+            },
+            "maliki": {
+              "id": "Tidak disunnahkan membaca iftitah.",
+              "en": "The opening dua is not sunnah.",
+              "ms": "Tidak disunatkan membaca iftitah.",
+              "ar": "لا يسن الاستفتاح."
+            },
+            "hanbali": {
+              "id": "Boleh dibaca; yang masyhur Subhanakallahumma.",
+              "en": "Permitted; the well-known form is Subhanakallahumma.",
+              "ms": "Boleh dibaca; yang masyhur Subhanakallahumma.",
+              "ar": "يجوز، والمشهور سبحانك اللهم."
+            }
+          }
+        },
+        {
+          "title": {
+            "id": "Doa kunut Subuh",
+            "en": "Fajr qunut",
+            "ms": "Doa qunut Subuh",
+            "ar": "قنوت الفجر"
+          },
+          "arabic": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، إِنَّكَ تَقْضِي وَلَا يُقْضَىٰ عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+          "transliteration": "Allāhummahdinī fīman hadait, wa 'āfinī fīman 'āfait, wa tawallanī fīman tawallait, wa bārik lī fīmā a'ṭait, wa qinī syarra mā qaḍait, innaka taqḍī wa lā yuqḍā 'alaik, wa innahū lā yazillu man wālait, tabārakta rabbanā wa ta'ālait.",
+          "translation": {
+            "id": "Ya Allah, berilah aku petunjuk bersama orang yang Engkau beri petunjuk, berilah aku keselamatan bersama orang yang Engkau beri keselamatan, peliharalah aku bersama orang yang Engkau pelihara, berkahilah apa yang Engkau berikan kepadaku, lindungilah aku dari keburukan yang Engkau tetapkan. Sesungguhnya Engkau yang menetapkan dan tidak ada yang menetapkan atas-Mu. Tidak akan hina orang yang Engkau tolong. Mahaberkah Engkau, Tuhan kami, dan Mahatinggi.",
+            "en": "O Allah, guide me among those You have guided, pardon me among those You have pardoned, befriend me among those You have befriended, bless me in what You have given, and protect me from the evil of what You have decreed. You decree and none decrees over You. Whoever You befriend is not humbled. Blessed are You, our Lord, and Exalted.",
+            "ms": "Ya Allah, berilah aku petunjuk bersama orang yang Engkau beri petunjuk, berilah aku keselamatan bersama orang yang Engkau beri keselamatan, peliharalah aku bersama orang yang Engkau pelihara, berkatilah apa yang Engkau berikan kepadaku, lindungilah aku daripada keburukan yang Engkau tetapkan. Sesungguhnya Engkau yang menetapkan dan tiada yang menetapkan atas-Mu. Tidak akan hina orang yang Engkau tolong. Maha Berkat Engkau, Tuhan kami, dan Maha Tinggi."
+          },
+          "reference": "Abu Dawud 1425, at-Tirmidzi 464",
+          "madhhab": {
+            "shafi": {
+              "id": "Sunnah pada iktidal rakaat kedua Subuh.",
+              "en": "Sunnah in the rising of the second rak'ah of Fajr.",
+              "ms": "Sunat pada iktidal rakaat kedua Subuh.",
+              "ar": "سنة في اعتدال الركعة الثانية من الفجر."
+            },
+            "hanafi": {
+              "id": "Tidak ada kunut Subuh; kunut pada witir.",
+              "en": "No Fajr qunut; qunut is in Witr.",
+              "ms": "Tiada qunut Subuh; qunut pada witir.",
+              "ar": "لا قنوت في الفجر، والقنوت في الوتر."
+            },
+            "maliki": {
+              "id": "Kunut Subuh sunnah sebelum rukuk.",
+              "en": "Fajr qunut is sunnah before the bow.",
+              "ms": "Qunut Subuh sunat sebelum rukuk.",
+              "ar": "قنوت الفجر سنة قبل الركوع."
+            },
+            "hanbali": {
+              "id": "Tidak ada kunut Subuh rutin; kunut nazilah saat musibah.",
+              "en": "No regular Fajr qunut; qunut for a calamity when Muslims are afflicted.",
+              "ms": "Tiada qunut Subuh rutin; qunut nazilah ketika musibah.",
+              "ar": "لا قنوت راتب في الفجر، ويجوز قنوت النازلة."
+            }
+          }
         }
       ]
     }

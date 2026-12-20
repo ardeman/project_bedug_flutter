@@ -1,0 +1,20 @@
+<id>
+• Waktu salat ±menit.
+• Panduan wudu dan salat.
+• Cara baca dan audio.
+</id>
+<en-US>
+• Time offsets.
+• Wudu and prayer guides.
+• How to read, with audio.
+</en-US>
+<ms-MY>
+• Waktu solat ±minit.
+• Panduan wuduk dan solat.
+• Cara baca dan audio.
+</ms-MY>
+<ar>
+• تعديل المواقيت.
+• دليلا الوضوء والصلاة.
+• طريقة القراءة مع الصوت.
+</ar>

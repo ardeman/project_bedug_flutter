@@ -12,6 +12,7 @@ import '../tour/tour_targets.dart';
 import '../asmaul_husna/asmaul_husna_screen.dart';
 import '../duas/duas_screen.dart';
 import '../dzikir/dzikir.dart';
+import '../guides/guide_screen.dart';
 import '../dzikir/dzikir_screen.dart';
 import '../mosques/nearby_mosques_screen.dart';
 import '../qibla/widgets/qibla_card.dart';
@@ -61,6 +62,18 @@ class WorshipScreen extends StatelessWidget {
               title: l10n.duas,
               subtitle: l10n.duasSubtitle,
               builder: (_) => const DuasScreen(),
+            ),
+            _WorshipEntry(
+              icon: Icons.water_drop_outlined,
+              title: l10n.wuduGuide,
+              subtitle: l10n.wuduGuideSubtitle,
+              builder: (_) => const GuideScreen.wudu(),
+            ),
+            _WorshipEntry(
+              icon: Icons.self_improvement,
+              title: l10n.salatGuide,
+              subtitle: l10n.salatGuideSubtitle,
+              builder: (_) => const GuideScreen.salat(),
             ),
             _WorshipEntry(
               icon: Icons.auto_awesome_outlined,

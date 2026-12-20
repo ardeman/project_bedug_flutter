@@ -1,0 +1,661 @@
+{
+  "id": "salat",
+  "source": {
+    "id": "Hadis 'Salatlah sebagaimana kalian melihat aku salat' (Al-Bukhari 631) dan hadis orang yang kurang tumakninah (Al-Bukhari 757). Perbedaan mazhab dirangkum dari Al-Umm (Syafi'i), Nur al-Idah (Hanafi), Mukhtasar Khalil (Maliki), dan Zad al-Mustaqni' (Hanbali). Terjemahan oleh Bedug.",
+    "en": "The hadith 'Pray as you have seen me pray' (al-Bukhari 631) and the hadith of the man who prayed without stillness (al-Bukhari 757). Madhhab differences are summarised from al-Umm (Shafi'i), Nur al-Idah (Hanafi), Mukhtasar Khalil (Maliki) and Zad al-Mustaqni' (Hanbali). Translated by Bedug.",
+    "ms": "Hadis 'Solatlah sebagaimana kamu melihat aku solat' (Al-Bukhari 631) dan hadis orang yang kurang tumakninah (Al-Bukhari 757). Perbezaan mazhab diringkaskan daripada Al-Umm (Syafi'i), Nur al-Idah (Hanafi), Mukhtasar Khalil (Maliki) dan Zad al-Mustaqni' (Hanbali). Terjemahan oleh Bedug.",
+    "ar": "حديث «صلوا كما رأيتموني أصلي» (البخاري ٦٣١) وحديث المسيء صلاته (البخاري ٧٥٧). وخلاف المذاهب ملخّص من الأم، ونور الإيضاح، ومختصر خليل، وزاد المستقنع."
+  },
+  "steps": [
+    {
+      "id": "conditions",
+      "title": {
+        "id": "Syarat sebelum salat",
+        "en": "Conditions before prayer",
+        "ms": "Syarat sebelum solat",
+        "ar": "شروط الصلاة"
+      },
+      "body": {
+        "id": "Suci dari hadas, menutup aurat, menghadap kiblat, masuk waktu, dan suci badan, pakaian, serta tempat.",
+        "en": "Be free of impurity, cover the awrah, face the qibla, wait for the time, and keep body, clothes and place clean.",
+        "ms": "Suci daripada hadas, menutup aurat, menghadap kiblat, masuk waktu, dan suci badan, pakaian serta tempat.",
+        "ar": "الطهارة من الحدث، وستر العورة، واستقبال القبلة، ودخول الوقت، وطهارة البدن والثوب والمكان."
+      },
+      "reference": "Al-Ma'idah 6; Al-Baqarah 144; Al-Bukhari 631",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Syarat-syarat ini wajib sebelum takbir.",
+            "en": "These conditions are obligatory before the opening takbir.",
+            "ms": "Syarat-syarat ini wajib sebelum takbir.",
+            "ar": "هذه الشروط واجبة قبل تكبيرة الإحرام."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Syarat-syarat ini wajib sebelum takbir.",
+            "en": "These conditions are obligatory before the opening takbir.",
+            "ms": "Syarat-syarat ini wajib sebelum takbir.",
+            "ar": "هذه الشروط واجبة قبل تكبيرة الإحرام."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Syarat-syarat ini wajib sebelum takbir.",
+            "en": "These conditions are obligatory before the opening takbir.",
+            "ms": "Syarat-syarat ini wajib sebelum takbir.",
+            "ar": "هذه الشروط واجبة قبل تكبيرة الإحرام."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Syarat-syarat ini wajib sebelum takbir.",
+            "en": "These conditions are obligatory before the opening takbir.",
+            "ms": "Syarat-syarat ini wajib sebelum takbir.",
+            "ar": "هذه الشروط واجبة قبل تكبيرة الإحرام."
+          }
+        }
+      }
+    },
+    {
+      "id": "takbir",
+      "title": {
+        "id": "Takbiratul ihram",
+        "en": "Opening takbir",
+        "ms": "Takbiratul ihram",
+        "ar": "تكبيرة الإحرام"
+      },
+      "body": {
+        "id": "Berdiri bagi yang mampu, niat di hati, lalu ucapkan Allahu Akbar sambil mengangkat kedua tangan.",
+        "en": "Stand if you can, intend in the heart, then say Allahu Akbar while raising both hands.",
+        "ms": "Berdiri bagi yang mampu, niat dalam hati, kemudian ucapkan Allahu Akbar sambil mengangkat kedua tangan.",
+        "ar": "قم إن قدرت، وانوِ بقلبك، ثم كبّر رافعًا يديك."
+      },
+      "arabic": "اللَّهُ أَكْبَرُ",
+      "transliteration": "Allāhu akbar.",
+      "translation": {
+        "id": "Allah Mahabesar.",
+        "en": "Allah is the Greatest.",
+        "ms": "Allah Maha Besar."
+      },
+      "reference": "Al-Bukhari 735, Muslim 390",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Takbir wajib dengan lafaz Allahu Akbar. Mengangkat tangan sunnah, sejajar bahu atau telinga.",
+            "en": "The takbir is obligatory in the words Allahu Akbar. Raising the hands is sunnah, level with the shoulders or ears.",
+            "ms": "Takbir wajib dengan lafaz Allahu Akbar. Mengangkat tangan sunat, sejajar bahu atau telinga.",
+            "ar": "التكبير واجب بلفظ الله أكبر، ورفع اليدين سنة حذو المنكبين أو الأذنين."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Takbir wajib. Laki-laki mengangkat tangan sampai telinga; perempuan sampai bahu.",
+            "en": "The takbir is obligatory. Men raise the hands to the ears; women to the shoulders.",
+            "ms": "Takbir wajib. Lelaki mengangkat tangan hingga telinga; perempuan hingga bahu.",
+            "ar": "التكبير واجب، ويرفع الرجل يديه إلى أذنيه والمرأة إلى منكبيها."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Takbir wajib. Mengangkat tangan sunnah.",
+            "en": "The takbir is obligatory. Raising the hands is sunnah.",
+            "ms": "Takbir wajib. Mengangkat tangan sunat.",
+            "ar": "التكبير واجب، ورفع اليدين سنة."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Takbir wajib. Mengangkat tangan sunnah.",
+            "en": "The takbir is obligatory. Raising the hands is sunnah.",
+            "ms": "Takbir wajib. Mengangkat tangan sunat.",
+            "ar": "التكبير واجب، ورفع اليدين سنة."
+          }
+        }
+      }
+    },
+    {
+      "id": "hands_place",
+      "title": {
+        "id": "Meletakkan tangan",
+        "en": "Placing the hands",
+        "ms": "Meletakkan tangan",
+        "ar": "وضع اليدين"
+      },
+      "body": {
+        "id": "Setelah takbir, letakkan tangan sesuai mazhab yang diikuti. Semua cara ini diriwayatkan dalam kitab fikih masing-masing.",
+        "en": "After the takbir, place the hands as your madhhab teaches. Each of these ways is recorded in that school's books.",
+        "ms": "Selepas takbir, letakkan tangan mengikut mazhab yang diikuti. Semua cara ini diriwayatkan dalam kitab fikah masing-masing.",
+        "ar": "بعد التكبير ضع يديك كما يقرر مذهبك، ولكل هيئة أصل في كتب ذلك المذهب."
+      },
+      "reference": "Al-Bukhari 740; Abu Dawud 759",
+      "madhhab": {
+        "shafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Tangan kanan di atas punggung tangan kiri, diletakkan di bawah dada.",
+            "en": "The right hand rests on the back of the left, placed below the chest.",
+            "ms": "Tangan kanan di atas belakang tangan kiri, diletakkan di bawah dada.",
+            "ar": "اليمنى على ظهر اليسرى تحت الصدر."
+          }
+        },
+        "hanafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Laki-laki meletakkan tangan di bawah pusar; perempuan di dada.",
+            "en": "Men place the hands below the navel; women on the chest.",
+            "ms": "Lelaki meletakkan tangan di bawah pusat; perempuan di dada.",
+            "ar": "يضع الرجل يديه تحت السرة، والمرأة على صدرها."
+          }
+        },
+        "maliki": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Pada salat fardu, tangan dibiarkan di sisi (sadl); menggenggam juga dibolehkan.",
+            "en": "In the obligatory prayer the hands hang at the sides (sadl); clasping is also allowed.",
+            "ms": "Pada solat fardu, tangan dibiarkan di sisi (sadl); menggenggam juga dibolehkan.",
+            "ar": "في الفرض السدل، والقبض جائز أيضًا."
+          }
+        },
+        "hanbali": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Tangan kanan di atas tangan kiri, di bawah pusar menurut yang masyhur.",
+            "en": "The right hand rests on the left, below the navel in the well-known view.",
+            "ms": "Tangan kanan di atas tangan kiri, di bawah pusat menurut yang masyhur.",
+            "ar": "اليمنى على اليسرى تحت السرة على المشهور."
+          }
+        }
+      }
+    },
+    {
+      "id": "iftitah",
+      "title": {
+        "id": "Doa iftitah",
+        "en": "Opening dua",
+        "ms": "Doa iftitah",
+        "ar": "دعاء الاستفتاح"
+      },
+      "body": {
+        "id": "Baca doa pembuka sebelum Al-Fatihah. Beberapa lafaz sahih diriwayatkan; pilih yang diajarkan mazhabmu.",
+        "en": "Recite an opening dua before al-Fatihah. Several authentic wordings are reported; use the one your madhhab teaches.",
+        "ms": "Baca doa pembuka sebelum Al-Fatihah. Beberapa lafaz sahih diriwayatkan; pilih yang diajarkan mazhabmu.",
+        "ar": "اقرأ دعاء الاستفتاح قبل الفاتحة، وقد وردت صيغ صحيحة، فاختر ما يقرره مذهبك."
+      },
+      "arabic": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَىٰ جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ",
+      "transliteration": "Subḥānakallāhumma wa biḥamdik, wa tabārakasmuk, wa ta'ālā jadduk, wa lā ilāha ghairuk.",
+      "translation": {
+        "id": "Mahasuci Engkau, ya Allah, dan dengan memuji-Mu. Mahaberkah nama-Mu, Mahatinggi kemuliaan-Mu, dan tiada tuhan selain Engkau.",
+        "en": "Glory and praise be to You, O Allah. Blessed is Your name, exalted is Your majesty, and there is no god but You.",
+        "ms": "Maha Suci Engkau, ya Allah, dan dengan memuji-Mu. Maha Berkat nama-Mu, Maha Tinggi kemuliaan-Mu, dan tiada tuhan selain Engkau."
+      },
+      "reference": "Abu Dawud 775, at-Tirmidzi 242; Muslim 770 untuk lafaz Wajjahtu",
+      "madhhab": {
+        "shafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah. Yang masyhur: Wajjahtu wajahīya... atau Allahumma bā'id. Subhanaka juga sah.",
+            "en": "Sunnah. The well-known forms are Wajjahtu wajhiya... or Allahumma ba'id. Subhanaka is also valid.",
+            "ms": "Sunat. Yang masyhur: Wajjahtu wajahīya... atau Allahumma bā'id. Subhanaka juga sah.",
+            "ar": "سنة، والمشهور وجهت وجهي أو اللهم باعد، ويصح سبحانك."
+          }
+        },
+        "hanafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah dengan lafaz Subhanakallahumma wa bihamdik...",
+            "en": "Sunnah with the wording Subhanakallahumma wa bihamdik...",
+            "ms": "Sunat dengan lafaz Subhanakallahumma wa bihamdik...",
+            "ar": "سنة بلفظ سبحانك اللهم وبحمدك..."
+          }
+        },
+        "maliki": {
+          "ruling": "tidak",
+          "note": {
+            "id": "Tidak disunnahkan membaca iftitah; langsung Al-Fatihah setelah takbir menurut yang masyhur.",
+            "en": "The opening dua is not sunnah; the well-known practice is to recite al-Fatihah straight after the takbir.",
+            "ms": "Tidak disunatkan membaca iftitah; terus Al-Fatihah selepas takbir menurut yang masyhur.",
+            "ar": "لا يسن الاستفتاح، والمشهور الشروع في الفاتحة بعد التكبير."
+          }
+        },
+        "hanbali": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah dengan lafaz Subhanakallahumma wa bihamdik...",
+            "en": "Sunnah with the wording Subhanakallahumma wa bihamdik...",
+            "ms": "Sunat dengan lafaz Subhanakallahumma wa bihamdik...",
+            "ar": "سنة بلفظ سبحانك اللهم وبحمدك..."
+          }
+        }
+      }
+    },
+    {
+      "id": "fatiha",
+      "title": {
+        "id": "Al-Fatihah dan amin",
+        "en": "Al-Fatihah and amin",
+        "ms": "Al-Fatihah dan amin",
+        "ar": "الفاتحة والتأمين"
+      },
+      "body": {
+        "id": "Baca Al-Fatihah pada setiap rakaat. Setelahnya ucapkan amin.",
+        "en": "Recite al-Fatihah in every rak'ah, then say amin.",
+        "ms": "Baca Al-Fatihah pada setiap rakaat. Selepasnya ucapkan amin.",
+        "ar": "اقرأ الفاتحة في كل ركعة ثم أمّن."
+      },
+      "reference": "Al-Bukhari 756, Muslim 394; amin: Al-Bukhari 780",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Al-Fatihah wajib bagi imam, makmum, dan yang salat sendiri. Basmalah bagian dari Al-Fatihah. Amin dikeraskan pada salat jahr.",
+            "en": "Al-Fatihah is obligatory for the imam, the follower and the person praying alone. The basmala is part of al-Fatihah. Amin is said aloud in the loud prayers.",
+            "ms": "Al-Fatihah wajib bagi imam, makmum dan yang solat sendiri. Basmalah sebahagian daripada Al-Fatihah. Amin dikeraskan pada solat jahr.",
+            "ar": "الفاتحة واجبة على الإمام والمأموم والمنفرد، والبسملة منها، ويُجهر بالتأمين في الجهرية."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Membaca Al-Fatihah wajib bagi imam dan yang salat sendiri. Makmum diam dan menyimak. Basmalah dibaca pelan. Amin pelan.",
+            "en": "Reciting al-Fatihah is obligatory for the imam and the person praying alone. The follower stays silent and listens. The basmala is said quietly, and so is amin.",
+            "ms": "Membaca Al-Fatihah wajib bagi imam dan yang solat sendiri. Makmum diam dan mendengar. Basmalah dibaca perlahan. Amin perlahan.",
+            "ar": "قراءة الفاتحة واجبة على الإمام والمنفرد، والمأموم ينصت، والبسملة سرًا وكذلك التأمين."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Al-Fatihah wajib. Basmalah tidak dibaca pada salat fardu menurut yang masyhur. Amin diucapkan pelan oleh makmum dan yang salat sendiri.",
+            "en": "Al-Fatihah is obligatory. The basmala is not recited in the obligatory prayer in the well-known view. The follower and the person praying alone say amin quietly.",
+            "ms": "Al-Fatihah wajib. Basmalah tidak dibaca pada solat fardu menurut yang masyhur. Amin diucapkan perlahan oleh makmum dan yang solat sendiri.",
+            "ar": "الفاتحة واجبة، ولا تُقرأ البسملة في الفرض على المشهور، ويؤمّن المأموم والمنفرد سرًا."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Al-Fatihah wajib. Basmalah dibaca pelan. Amin dikeraskan pada salat jahr.",
+            "en": "Al-Fatihah is obligatory. The basmala is said quietly. Amin is said aloud in the loud prayers.",
+            "ms": "Al-Fatihah wajib. Basmalah dibaca perlahan. Amin dikeraskan pada solat jahr.",
+            "ar": "الفاتحة واجبة، والبسملة سرًا، ويُجهر بالتأمين في الجهرية."
+          }
+        }
+      }
+    },
+    {
+      "id": "ruku",
+      "title": {
+        "id": "Rukuk",
+        "en": "Bowing",
+        "ms": "Rukuk",
+        "ar": "الركوع"
+      },
+      "body": {
+        "id": "Takbir, rukuk sampai punggung rata, tumakninah, dan baca tasbih.",
+        "en": "Say the takbir, bow until the back is level, pause still, and recite the tasbih.",
+        "ms": "Takbir, rukuk hingga belakang rata, tumakninah, dan baca tasbih.",
+        "ar": "كبّر واركع حتى يستوي الظهر، واطمئن، وسبّح."
+      },
+      "arabic": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+      "transliteration": "Subḥāna rabbiyal-'aẓīm.",
+      "translation": {
+        "id": "Mahasuci Tuhanku Yang Mahaagung.",
+        "en": "Glory be to my Lord, the Most Great.",
+        "ms": "Maha Suci Tuhanku Yang Maha Agung."
+      },
+      "reference": "Muslim 772; Al-Bukhari 757",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Rukuk dan tumakninah wajib. Mengangkat tangan saat rukuk dan bangkit sunnah. Tasbih sunnah, tiga kali.",
+            "en": "Bowing and stillness are obligatory. Raising the hands when bowing and rising is sunnah. The tasbih is sunnah, three times.",
+            "ms": "Rukuk dan tumakninah wajib. Mengangkat tangan ketika rukuk dan bangkit sunat. Tasbih sunat, tiga kali.",
+            "ar": "الركوع والطمأنينة واجبان، ورفع اليدين عند الركوع والرفع سنة، والتسبيح سنة ثلاثًا."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Rukuk wajib. Mengangkat tangan hanya pada takbiratul ihram. Tasbih sunnah.",
+            "en": "Bowing is obligatory. The hands are raised only at the opening takbir. The tasbih is sunnah.",
+            "ms": "Rukuk wajib. Mengangkat tangan hanya pada takbiratul ihram. Tasbih sunat.",
+            "ar": "الركوع واجب، ولا يُرفع اليدان إلا عند تكبيرة الإحرام، والتسبيح سنة."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Rukuk wajib. Mengangkat tangan pada rukuk tidak masyhur. Tasbih tidak ditekankan seperti mazhab lain.",
+            "en": "Bowing is obligatory. Raising the hands at the bow is not the well-known practice. The tasbih is not stressed as in the other schools.",
+            "ms": "Rukuk wajib. Mengangkat tangan pada rukuk tidak masyhur. Tasbih tidak ditekankan seperti mazhab lain.",
+            "ar": "الركوع واجب، ورفع اليدين فيه غير مشهور، والتسبيح ليس مؤكدًا كغيرهم."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Rukuk dan tumakninah wajib. Mengangkat tangan sunnah. Tasbih wajib sekali, sunnah tiga kali.",
+            "en": "Bowing and stillness are obligatory. Raising the hands is sunnah. The tasbih is obligatory once and sunnah three times.",
+            "ms": "Rukuk dan tumakninah wajib. Mengangkat tangan sunat. Tasbih wajib sekali, sunat tiga kali.",
+            "ar": "الركوع والطمأنينة واجبان، ورفع اليدين سنة، والتسبيح واجب مرة وسنة ثلاثًا."
+          }
+        }
+      }
+    },
+    {
+      "id": "itidal",
+      "title": {
+        "id": "Iktidal",
+        "en": "Rising from bowing",
+        "ms": "Iktidal",
+        "ar": "الرفع من الركوع"
+      },
+      "body": {
+        "id": "Bangkit sampai berdiri tegak dan tumakninah. Baca tahmid.",
+        "en": "Rise until you stand straight, pause still, and recite the tahmid.",
+        "ms": "Bangkit hingga berdiri tegak dan tumakninah. Baca tahmid.",
+        "ar": "ارفع حتى تعتدل قائمًا واطمئن، واحمد."
+      },
+      "arabic": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ. رَبَّنَا وَلَكَ الْحَمْدُ",
+      "transliteration": "Sami'allāhu liman ḥamidah. Rabbanā wa lakal-ḥamd.",
+      "translation": {
+        "id": "Allah mendengar orang yang memuji-Nya. Ya Tuhan kami, bagi-Mu segala puji.",
+        "en": "Allah hears the one who praises Him. Our Lord, to You is all praise.",
+        "ms": "Allah mendengar orang yang memuji-Nya. Wahai Tuhan kami, bagi-Mu segala puji."
+      },
+      "reference": "Al-Bukhari 795, Muslim 409",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Iktidal dan tumakninah wajib. Imam, makmum, dan munfarid membaca sami'allahu lalu rabbana lakal-hamd.",
+            "en": "Rising and stillness are obligatory. Imam, follower and the person praying alone say sami'allahu then rabbana lakal-hamd.",
+            "ms": "Iktidal dan tumakninah wajib. Imam, makmum dan munfarid membaca sami'allahu kemudian rabbana lakal-hamd.",
+            "ar": "الرفع والطمأنينة واجبان، ويقول الإمام والمأموم والمنفرد سمع الله ثم ربنا لك الحمد."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Iktidal wajib. Imam membaca sami'allahu; makmum membaca rabbana lakal-hamd; munfarid membaca keduanya.",
+            "en": "Rising is obligatory. The imam says sami'allahu; the follower says rabbana lakal-hamd; the person praying alone says both.",
+            "ms": "Iktidal wajib. Imam membaca sami'allahu; makmum membaca rabbana lakal-hamd; munfarid membaca kedua-duanya.",
+            "ar": "الرفع واجب، والإمام يسمّع والمأموم يحمد والمنفرد يجمع بينهما."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Iktidal wajib. Imam dan munfarid membaca sami'allahu; makmum membaca tahmid.",
+            "en": "Rising is obligatory. The imam and the person praying alone say sami'allahu; the follower says the tahmid.",
+            "ms": "Iktidal wajib. Imam dan munfarid membaca sami'allahu; makmum membaca tahmid.",
+            "ar": "الرفع واجب، والإمام والمنفرد يسمّعان والمأموم يحمد."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Iktidal dan tumakninah wajib. Bacaan seperti yang masyhur: imam tasmi', yang lain tahmid, munfarid keduanya.",
+            "en": "Rising and stillness are obligatory. The well-known recitation: the imam says the tasmi', others the tahmid, and the person praying alone says both.",
+            "ms": "Iktidal dan tumakninah wajib. Bacaan seperti yang masyhur: imam tasmi', yang lain tahmid, munfarid kedua-duanya.",
+            "ar": "الرفع والطمأنينة واجبان، والإمام يسمّع وغيره يحمد والمنفرد يجمع."
+          }
+        }
+      }
+    },
+    {
+      "id": "sujud",
+      "title": {
+        "id": "Sujud",
+        "en": "Prostration",
+        "ms": "Sujud",
+        "ar": "السجود"
+      },
+      "body": {
+        "id": "Sujud di atas tujuh anggota: dahi bersama hidung, kedua telapak tangan, kedua lutut, dan ujung kedua kaki. Tumakninah, lalu duduk di antara dua sujud, lalu sujud lagi.",
+        "en": "Prostrate on seven parts: the forehead with the nose, both palms, both knees, and the toes of both feet. Pause still, sit between the two prostrations, then prostrate again.",
+        "ms": "Sujud di atas tujuh anggota: dahi bersama hidung, kedua tapak tangan, kedua lutut, dan hujung kedua kaki. Tumakninah, kemudian duduk antara dua sujud, kemudian sujud lagi.",
+        "ar": "اسجد على سبعة أعضاء: الجبهة مع الأنف، والكفين، والركبتين، وأطراف القدمين. واطمئن، ثم اجلس بين السجدتين، ثم اسجد ثانية."
+      },
+      "arabic": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+      "transliteration": "Subḥāna rabbiyal-a'lā.",
+      "translation": {
+        "id": "Mahasuci Tuhanku Yang Mahatinggi.",
+        "en": "Glory be to my Lord, the Most High.",
+        "ms": "Maha Suci Tuhanku Yang Maha Tinggi."
+      },
+      "reference": "Al-Bukhari 812, Muslim 490; tasbih: Muslim 772",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Dua sujud dan duduk di antaranya wajib, dengan tumakninah. Tasbih sunnah.",
+            "en": "The two prostrations and the sitting between them are obligatory, with stillness. The tasbih is sunnah.",
+            "ms": "Dua sujud dan duduk antaranya wajib, dengan tumakninah. Tasbih sunat.",
+            "ar": "السجدتان والجلوس بينهما واجبان مع الطمأنينة، والتسبيح سنة."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Dua sujud wajib. Duduk di antara keduanya wajib menurut Abu Hanifah dalam riwayat yang masyhur untuk kesempurnaan, dan tumakninah wajib menurut Abu Yusuf.",
+            "en": "The two prostrations are obligatory. Sitting between them is required for completeness in the well-known Hanafi teaching, and stillness is obligatory according to Abu Yusuf.",
+            "ms": "Dua sujud wajib. Duduk antaranya wajib menurut Abu Hanifah dalam riwayat yang masyhur untuk kesempurnaan, dan tumakninah wajib menurut Abu Yusuf.",
+            "ar": "السجدتان واجبتان، والجلسة بينهما لازمة، والطمأنينة واجبة عند أبي يوسف."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Dua sujud dan duduk di antaranya wajib.",
+            "en": "The two prostrations and the sitting between them are obligatory.",
+            "ms": "Dua sujud dan duduk antaranya wajib.",
+            "ar": "السجدتان والجلوس بينهما واجبان."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Dua sujud, duduk di antaranya, dan tumakninah wajib. Tasbih wajib sekali.",
+            "en": "The two prostrations, the sitting between them, and stillness are obligatory. The tasbih is obligatory once.",
+            "ms": "Dua sujud, duduk antaranya, dan tumakninah wajib. Tasbih wajib sekali.",
+            "ar": "السجدتان والجلوس بينهما والطمأنينة واجبات، والتسبيح واجب مرة."
+          }
+        }
+      }
+    },
+    {
+      "id": "tashahhud",
+      "title": {
+        "id": "Tasyahud",
+        "en": "Tashahhud",
+        "ms": "Tasyahhud",
+        "ar": "التشهد"
+      },
+      "body": {
+        "id": "Duduk tasyahud. Pada rakaat kedua baca tasyahud awal; pada rakaat terakhir baca tasyahud akhir dan selawat.",
+        "en": "Sit for the tashahhud. In the second rak'ah recite the first tashahhud; in the last rak'ah recite the final tashahhud and the prayer upon the Prophet.",
+        "ms": "Duduk tasyahhud. Pada rakaat kedua baca tasyahhud awal; pada rakaat terakhir baca tasyahhud akhir dan selawat.",
+        "ar": "اجلس للتشهد. في الركعة الثانية التشهد الأول، وفي الأخيرة التشهد الأخير والصلاة على النبي."
+      },
+      "arabic": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+      "transliteration": "At-taḥiyyātu lillāhi waṣ-ṣalawātu waṭ-ṭayyibāt, as-salāmu 'alaika ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh, as-salāmu 'alainā wa 'alā 'ibādillāhiṣ-ṣāliḥīn, asyhadu an lā ilāha illallāh wa asyhadu anna Muḥammadan 'abduhū wa rasūluh.",
+      "translation": {
+        "id": "Segala penghormatan, salawat, dan kebaikan hanya bagi Allah. Semoga keselamatan, rahmat Allah, dan berkah-Nya tercurah kepadamu, wahai Nabi. Semoga keselamatan tercurah kepada kami dan hamba-hamba Allah yang saleh. Aku bersaksi bahwa tiada tuhan selain Allah, dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya.",
+        "en": "All greetings, prayers and good things are for Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no god but Allah, and I bear witness that Muhammad is His servant and Messenger.",
+        "ms": "Segala penghormatan, selawat dan kebaikan hanya bagi Allah. Semoga kesejahteraan, rahmat Allah dan berkat-Nya tercurah kepadamu, wahai Nabi. Semoga kesejahteraan tercurah kepada kami dan hamba-hamba Allah yang soleh. Aku bersaksi bahawa tiada tuhan melainkan Allah, dan aku bersaksi bahawa Muhammad ialah hamba dan pesuruh-Nya."
+      },
+      "reference": "Al-Bukhari 831, Muslim 402; tasyahud Ibnu Abbas: Muslim 403",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Tasyahud akhir wajib. Yang masyhur lafaz Ibnu Abbas, dan lafaz Ibnu Mas'ud juga sah. Selawat kepada Nabi pada tasyahud akhir wajib.",
+            "en": "The final tashahhud is obligatory. The well-known wording is Ibn Abbas's, and Ibn Mas'ud's is also valid. Prayer upon the Prophet in the final tashahhud is obligatory.",
+            "ms": "Tasyahhud akhir wajib. Yang masyhur lafaz Ibnu Abbas, dan lafaz Ibnu Mas'ud juga sah. Selawat kepada Nabi pada tasyahhud akhir wajib.",
+            "ar": "التشهد الأخير واجب، والمشهور لفظ ابن عباس ويصح لفظ ابن مسعود، والصلاة على النبي في الأخير واجبة."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Tasyahud awal dan akhir wajib. Lafaz Ibnu Mas'ud. Selawat pada tasyahud akhir sunnah.",
+            "en": "The first and final tashahhud are obligatory, in Ibn Mas'ud's wording. Prayer upon the Prophet in the final tashahhud is sunnah.",
+            "ms": "Tasyahhud awal dan akhir wajib. Lafaz Ibnu Mas'ud. Selawat pada tasyahhud akhir sunat.",
+            "ar": "التشهدان واجبان بلفظ ابن مسعود، والصلاة على النبي في الأخير سنة."
+          }
+        },
+        "maliki": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Tasyahud sunnah muakkad. Lafaz Umar bin Khattab yang masyhur di mazhab ini. Selawat setelahnya sunnah.",
+            "en": "The tashahhud is an emphasised sunnah, in the wording of Umar ibn al-Khattab well known in this school. Prayer upon the Prophet after it is sunnah.",
+            "ms": "Tasyahhud sunat muakkad. Lafaz Umar bin Khattab yang masyhur dalam mazhab ini. Selawat selepasnya sunat.",
+            "ar": "التشهد سنة مؤكدة بلفظ عمر المشهور عندهم، والصلاة على النبي بعده سنة."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Tasyahud awal wajib, tasyahud akhir rukun. Lafaz Ibnu Mas'ud. Selawat pada tasyahud akhir rukun.",
+            "en": "The first tashahhud is obligatory and the final one is a pillar, in Ibn Mas'ud's wording. Prayer upon the Prophet in the final tashahhud is a pillar.",
+            "ms": "Tasyahhud awal wajib, tasyahhud akhir rukun. Lafaz Ibnu Mas'ud. Selawat pada tasyahhud akhir rukun.",
+            "ar": "التشهد الأول واجب والأخير ركن بلفظ ابن مسعود، والصلاة على النبي في الأخير ركن."
+          }
+        }
+      }
+    },
+    {
+      "id": "qunut",
+      "title": {
+        "id": "Kunut",
+        "en": "Qunut",
+        "ms": "Qunut",
+        "ar": "القنوت"
+      },
+      "body": {
+        "id": "Kunut adalah doa pada tempat tertentu dalam salat. Mazhab berbeda tentang kapan ia dibaca.",
+        "en": "Qunut is a dua at a set place in the prayer. The madhhabs differ on when it is recited.",
+        "ms": "Qunut ialah doa pada tempat tertentu dalam solat. Mazhab berbeza tentang bila ia dibaca.",
+        "ar": "القنوت دعاء في موضع مخصوص من الصلاة، وتختلف المذاهب في موضعه."
+      },
+      "arabic": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، إِنَّكَ تَقْضِي وَلَا يُقْضَىٰ عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+      "transliteration": "Allāhummahdinī fīman hadait, wa 'āfinī fīman 'āfait, wa tawallanī fīman tawallait, wa bārik lī fīmā a'ṭait, wa qinī syarra mā qaḍait, innaka taqḍī wa lā yuqḍā 'alaik, wa innahū lā yazillu man wālait, tabārakta rabbanā wa ta'ālait.",
+      "translation": {
+        "id": "Ya Allah, berilah aku petunjuk bersama orang yang Engkau beri petunjuk, berilah aku keselamatan bersama orang yang Engkau beri keselamatan, peliharalah aku bersama orang yang Engkau pelihara, berkahilah apa yang Engkau berikan kepadaku, lindungilah aku dari keburukan yang Engkau tetapkan. Sesungguhnya Engkau yang menetapkan dan tidak ada yang menetapkan atas-Mu. Tidak akan hina orang yang Engkau tolong. Mahaberkah Engkau, Tuhan kami, dan Mahatinggi.",
+        "en": "O Allah, guide me among those You have guided, pardon me among those You have pardoned, befriend me among those You have befriended, bless me in what You have given, and protect me from the evil of what You have decreed. You decree and none decrees over You. Whoever You befriend is not humbled. Blessed are You, our Lord, and Exalted.",
+        "ms": "Ya Allah, berilah aku petunjuk bersama orang yang Engkau beri petunjuk, berilah aku keselamatan bersama orang yang Engkau beri keselamatan, peliharalah aku bersama orang yang Engkau pelihara, berkatilah apa yang Engkau berikan kepadaku, lindungilah aku daripada keburukan yang Engkau tetapkan. Sesungguhnya Engkau yang menetapkan dan tiada yang menetapkan atas-Mu. Tidak akan hina orang yang Engkau tolong. Maha Berkat Engkau, Tuhan kami, dan Maha Tinggi."
+      },
+      "reference": "Abu Dawud 1425, at-Tirmidzi 464",
+      "madhhab": {
+        "shafi": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Sunnah pada iktidal rakaat kedua Subuh, dengan lafaz ini.",
+            "en": "Sunnah in the rising of the second rak'ah of Fajr, with this wording.",
+            "ms": "Sunat pada iktidal rakaat kedua Subuh, dengan lafaz ini.",
+            "ar": "سنة في اعتدال الركعة الثانية من الفجر بهذا اللفظ."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Tidak ada kunut Subuh. Kunut wajib pada witir, dengan lafaz Allahumma inna nasta'inuka...",
+            "en": "There is no Fajr qunut. Qunut is obligatory in Witr, with the wording Allahumma inna nasta'inuka...",
+            "ms": "Tiada qunut Subuh. Qunut wajib pada witir, dengan lafaz Allahumma inna nasta'inuka...",
+            "ar": "لا قنوت في الفجر، والقنوت واجب في الوتر بلفظ اللهم إنا نستعينك..."
+          }
+        },
+        "maliki": {
+          "ruling": "sunnah",
+          "note": {
+            "id": "Kunut Subuh sunnah sebelum rukuk menurut yang masyhur, dengan lafaz yang ringkas.",
+            "en": "Fajr qunut is sunnah before the bow in the well-known view, with a short wording.",
+            "ms": "Qunut Subuh sunat sebelum rukuk menurut yang masyhur, dengan lafaz yang ringkas.",
+            "ar": "قنوت الفجر سنة قبل الركوع على المشهور بلفظ موجز."
+          }
+        },
+        "hanbali": {
+          "ruling": "tidak",
+          "note": {
+            "id": "Tidak ada kunut Subuh secara rutin. Kunut nazilah boleh saat kaum muslimin ditimpa musibah.",
+            "en": "There is no regular Fajr qunut. Qunut for a calamity is allowed when Muslims are afflicted.",
+            "ms": "Tiada qunut Subuh secara rutin. Qunut nazilah boleh ketika umat Islam ditimpa musibah.",
+            "ar": "لا قنوت راتب في الفجر، ويجوز قنوت النازلة عند النوازل."
+          }
+        }
+      }
+    },
+    {
+      "id": "taslim",
+      "title": {
+        "id": "Salam",
+        "en": "Taslim",
+        "ms": "Salam",
+        "ar": "التسليم"
+      },
+      "body": {
+        "id": "Akhiri salat dengan menoleh ke kanan, lalu ke kiri, sambil mengucapkan salam.",
+        "en": "End the prayer by turning to the right, then the left, while saying the greeting of peace.",
+        "ms": "Akhiri solat dengan menoleh ke kanan, kemudian ke kiri, sambil mengucapkan salam.",
+        "ar": "اختم الصلاة بالالتفات يمينًا ثم يسارًا مع التسليم."
+      },
+      "arabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+      "transliteration": "As-salāmu 'alaikum wa raḥmatullāh.",
+      "translation": {
+        "id": "Semoga keselamatan dan rahmat Allah tercurah kepada kalian.",
+        "en": "Peace and the mercy of Allah be upon you.",
+        "ms": "Semoga kesejahteraan dan rahmat Allah tercurah kepada kamu."
+      },
+      "reference": "Muslim 582, Abu Dawud 996",
+      "madhhab": {
+        "shafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Salam pertama wajib; salam kedua sunnah.",
+            "en": "The first taslim is obligatory; the second is sunnah.",
+            "ms": "Salam pertama wajib; salam kedua sunat.",
+            "ar": "التسليمة الأولى واجبة والثانية سنة."
+          }
+        },
+        "hanafi": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Dua salam wajib.",
+            "en": "Both taslims are obligatory.",
+            "ms": "Dua salam wajib.",
+            "ar": "التسليمتان واجبتان."
+          }
+        },
+        "maliki": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Satu salam ke kanan wajib bagi yang salat sendiri; imam menambah salam untuk makmum.",
+            "en": "One taslim to the right is obligatory for the person praying alone; the imam adds a greeting for the followers.",
+            "ms": "Satu salam ke kanan wajib bagi yang solat sendiri; imam menambah salam untuk makmum.",
+            "ar": "تسليمة واحدة عن اليمين واجبة للمنفرد، ويزيد الإمام تسليمًا للمأمومين."
+          }
+        },
+        "hanbali": {
+          "ruling": "wajib",
+          "note": {
+            "id": "Dua salam rukun.",
+            "en": "Both taslims are a pillar.",
+            "ms": "Dua salam rukun.",
+            "ar": "التسليمتان ركن."
+          }
+        }
+      }
+    }
+  ]
+}

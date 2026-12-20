@@ -6,7 +6,9 @@ import '../../core/design/glass_controls.dart';
 import '../../core/design/liquid_glass.dart';
 import '../../core/design/platform_capabilities.dart';
 import '../../core/theme/app_tokens.dart';
+import '../../core/widgets/recitation_play_button.dart';
 import '../../generated/l10n/app_localizations.dart';
+import '../recitation/recitation.dart';
 import 'asmaul_husna.dart';
 
 /// The 99 names of Allah, numbered, with transliteration and meaning.
@@ -54,7 +56,14 @@ class AsmaulHusnaScreen extends ConsumerWidget {
                         AppSpacing.xl,
                       ),
                       child: Text(
-                        l10n.dzikirSource(asmaulHusna.sourceFor(languageCode)),
+                        l10n.dzikirSource(
+                          [
+                            asmaulHusna.sourceFor(languageCode),
+                            if (ref.watch(recitationCatalogProvider).value !=
+                                null)
+                              l10n.recitationAsmaAudioCredit,
+                          ].join(' '),
+                        ),
                         textAlign: TextAlign.center,
                         style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
                           color: Theme.of(ctx).colorScheme.onSurfaceVariant,
@@ -98,53 +107,59 @@ class _NameCard extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Container(
-              width: _badgeSize,
-              height: _badgeSize,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: accent.withValues(alpha: 0.12),
-                shape: BoxShape.circle,
-              ),
-              child: Text(
-                '$number',
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: accent,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: meaning == null
-                  ? const SizedBox.shrink()
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          name.transliteration,
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.xxs),
-                        Text(
-                          meaning,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
+            Row(
+              children: [
+                Container(
+                  width: _badgeSize,
+                  height: _badgeSize,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(
+                    '$number',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: accent,
+                      fontWeight: FontWeight.bold,
                     ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: meaning == null
+                      ? const SizedBox.shrink()
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              name.transliteration,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.xxs),
+                            Text(
+                              meaning,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Text(
+                  name.arabic,
+                  textDirection: TextDirection.rtl,
+                  style: theme.textTheme.headlineSmall?.copyWith(color: accent),
+                ),
+              ],
             ),
-            const SizedBox(width: AppSpacing.sm),
-            Text(
-              name.arabic,
-              textDirection: TextDirection.rtl,
-              style: theme.textTheme.headlineSmall?.copyWith(color: accent),
-            ),
+            RecitationPlayButton(itemKey: asmaRecitationKey(number)),
           ],
         ),
       ),

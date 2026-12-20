@@ -40,6 +40,12 @@ class RecitationCard extends StatelessWidget {
   final String? tapHint;
   final String? longPressHint;
 
+  /// Play controls for this text, kept off the card's count tap.
+  final Widget? audio;
+
+  /// Extra notes under the translation, such as how the madhhabs differ.
+  final Widget? footer;
+
   const RecitationCard({
     super.key,
     this.title,
@@ -54,6 +60,8 @@ class RecitationCard extends StatelessWidget {
     this.onLongPress,
     this.tapHint,
     this.longPressHint,
+    this.audio,
+    this.footer,
   });
 
   @override
@@ -152,6 +160,10 @@ class RecitationCard extends StatelessWidget {
               // Tall lines keep the harakat of adjacent lines apart.
               style: theme.textTheme.headlineSmall?.copyWith(height: 2),
             ),
+            if (audio != null) ...[
+              const SizedBox(height: AppSpacing.sm),
+              audio!,
+            ],
             if (translation case final translation?) ...[
               const SizedBox(height: AppSpacing.md),
               Text(
@@ -163,6 +175,10 @@ class RecitationCard extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(translation, style: theme.textTheme.bodyMedium),
+            ],
+            if (footer != null) ...[
+              const SizedBox(height: AppSpacing.sm),
+              footer!,
             ],
           ],
         ),
