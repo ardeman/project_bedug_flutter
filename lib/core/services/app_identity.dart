@@ -21,10 +21,12 @@ abstract final class AppIdentity {
   /// Debug and profile builds, which install beside the store app.
   static bool get isDevInstall => kDebugMode || kProfileMode;
 
-  /// Home-screen and in-app DEBUG marks. Hidden in widget tests so store
-  /// screenshots and layout checks stay clean.
+  /// Home-screen and in-app DEBUG marks for debug and profile installs.
+  /// Hidden in widget tests so store screenshots and layout checks stay clean.
+  /// Profile is included because iOS will not launch a debug Flutter build
+  /// from the home screen.
   static bool get showDebugMarker =>
-      debugMarkerOverride ?? (kDebugMode && !_inFlutterTest);
+      debugMarkerOverride ?? (isDevInstall && !_inFlutterTest);
 
   static bool get _inFlutterTest {
     if (const bool.fromEnvironment('FLUTTER_TEST')) return true;

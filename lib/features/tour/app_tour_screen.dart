@@ -148,6 +148,10 @@ class _AppTourOverlayState extends State<AppTourOverlay> {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(builder: _build);
+  }
+
+  Widget _build(BuildContext context, BoxConstraints constraints) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final control = tourStops[widget.step].control;
@@ -174,7 +178,9 @@ class _AppTourOverlayState extends State<AppTourOverlay> {
     final last = widget.step == tourStops.length - 1;
     final target = _target;
     final padding = MediaQuery.paddingOf(context);
-    final size = MediaQuery.sizeOf(context);
+    // Use the overlay's box, not the screen, so a shortened debug viewport
+    // still keeps the tour buttons inside the reachable area.
+    final size = constraints.biggest;
     final nav = _navigationRect;
     final bottom =
         nav != null &&

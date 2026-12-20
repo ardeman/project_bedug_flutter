@@ -41,6 +41,10 @@ android {
     }
 
     sourceSets.getByName("test").java.srcDir("../../test/android")
+    // Profile installs sit beside the store app and reuse the debug launcher icon.
+    sourceSets.getByName("profile") {
+        res.srcDir("src/debug/res")
+    }
 
     val githubDist = providers.gradleProperty("bedug.distribution").orNull == "github"
     val buildingBundle = gradle.startParameter.taskNames.any {
