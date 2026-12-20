@@ -668,6 +668,7 @@ class Site:
         shutil.copy(BRANDING / "icon_monochrome.svg", assets / "drum.svg")
         shutil.copytree(SITE / "static" / "screens", assets / "screens")
         shutil.copy(SITE / "static" / "icon-512.png", assets / "icon.png")
+        shutil.copy(SITE / "static" / "og.png", assets / "og.png")
         for name in ("live.js", "experience.js"):
             shutil.copy(SITE / "static" / name, assets / name)
         shutil.copytree(SITE / "static" / "vendor", assets / "vendor")

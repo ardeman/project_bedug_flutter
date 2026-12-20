@@ -7,6 +7,18 @@
         {
           "type": "fixed",
           "platforms": [
+            "web"
+          ],
+          "text": {
+            "en": "Shared website links now preview a Bedug card with the prayer times, instead of the square app icon.",
+            "id": "Tautan situs yang dibagikan kini menampilkan kartu Bedug berisi jadwal salat, bukan ikon aplikasi yang kotak.",
+            "ms": "Pautan laman web yang dikongsi kini memaparkan kad Bedug dengan waktu solat, bukan ikon aplikasi yang segi empat sama.",
+            "ar": "تعرض روابط الموقع عند مشاركتها الآن بطاقة Bedug فيها مواقيت الصلاة، بدل أيقونة التطبيق المربعة."
+          }
+        },
+        {
+          "type": "fixed",
+          "platforms": [
             "android"
           ],
           "text": {

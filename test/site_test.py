@@ -132,6 +132,31 @@ class LandingPageTest(unittest.TestCase):
                 self.assertEqual(sum(tag == "h1" for tag, _ in page.elements), 1)
                 self.assertEqual(sum(tag == "script" for tag, _ in page.elements), 1)
 
+    def test_social_previews_use_the_landscape_open_graph_card(self):
+        card = BUILD.SITE / "static" / "og.png"
+        header = card.read_bytes()
+        self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+        width = int.from_bytes(header[16:20], "big")
+        height = int.from_bytes(header[20:24], "big")
+        self.assertEqual((width, height), (1200, 630))
+        for locale in self.site.locales:
+            for render in (self.site.home, self.site.privacy, self.site.terms, self.site.changelog):
+                with self.subTest(locale=locale, page=render.__name__):
+                    source = render(locale)
+                    page = Page(source)
+                    metas = {
+                        attrs.get("property") or attrs.get("name"): attrs.get("content")
+                        for tag, attrs in page.elements
+                        if tag == "meta"
+                    }
+                    image = f"{self.site.config['site_url']}/assets/og.png"
+                    self.assertEqual(metas["og:image"], image)
+                    self.assertEqual(metas["og:image:width"], "1200")
+                    self.assertEqual(metas["og:image:height"], "630")
+                    self.assertEqual(metas["twitter:card"], "summary_large_image")
+                    self.assertEqual(metas["twitter:image"], image)
+                    self.assertNotIn("/assets/icon.png", metas["og:image"])
+
     def test_hero_shows_the_existing_app_icon_before_the_headline(self):
         for locale in self.site.locales:
             with self.subTest(locale=locale):
