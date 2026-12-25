@@ -200,9 +200,18 @@
   },
   "download": {
     "title": "Muat turun",
-    "note": "Android sedang dalam ujian tertutup Google Play. Sertai melalui lencana, atau dapatkan APK dari GitHub.",
+    "note": "Android sedang dalam ujian tertutup Google Play. Ketik lencana untuk langkah menyertai, atau dapatkan APK dari GitHub.",
     "get": "Dapatkan",
-    "coming_soon": "Akan datang"
+    "coming_soon": "Akan datang",
+    "testing": {
+      "title": "Cara memasang di Android",
+      "close": "Tutup",
+      "join": "Sertai Google Group. Pilih akaun Gmail yang sama dengan Play Store pada telefon anda.",
+      "join_link": "Sertai kumpulan (pilih akaun)",
+      "install": "Buka Bedug di Play Store, kemudian pasang. Jika belum muncul, tunggu beberapa minit.",
+      "install_link": "Buka di Play Store",
+      "keep": "Buka aplikasi sekali-sekala selama kira-kira 14 hari, dan jangan nyahpasang dahulu."
+    }
   },
   "stores": {
     "appstore": {

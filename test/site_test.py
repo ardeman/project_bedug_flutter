@@ -289,6 +289,26 @@ class LandingPageTest(unittest.TestCase):
                 self.assertIn(self.site.strings[locale]['infaq']['via']['dahlunas'], section)
                 self.assertNotIn(self.site.strings[locale]['infaq']['links_soon'], section)
 
+    def test_play_badge_opens_closed_testing_steps(self):
+        play = next(st for st in self.site.config["stores"] if st["id"] == "play")
+        for locale in self.site.locales:
+            with self.subTest(locale=locale):
+                source = self.site.home(locale)
+                self.assertIn('class="store-badge" type="button" popovertarget="play-testing"', source)
+                self.assertIn('id="play-testing" popover', source)
+                self.assertIn(f'href="{play["tester_group"]}"', source)
+                self.assertIn(f'href="{play["url"]}"', source)
+
+    def test_public_play_badge_links_to_listing(self):
+        play = next(st for st in self.site.config["stores"] if st["id"] == "play")
+        group = play.pop("tester_group")
+        try:
+            source = self.site.home("en")
+        finally:
+            play["tester_group"] = group
+        self.assertIn(f'class="store-badge" href="{play["url"]}"', source)
+        self.assertNotIn("play-testing", source)
+
     def test_unreleased_notes_keep_all_languages(self):
         latest = json.loads(BUILD.CHANGELOG.read_text())["releases"][0]
         self.assertIsNone(latest["date"])

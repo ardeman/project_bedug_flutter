@@ -17,7 +17,11 @@
   },
   "stores": [
     { "id": "appstore", "url": "https://apps.apple.com/app/id6824662589" },
-    { "id": "play", "url": "https://tesbareng.vercel.app/apps/af9e78bf-83ce-4b48-b845-4ea99a4e8086" },
+    {
+      "id": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.ardeman.bedug",
+      "tester_group": "https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fgoogle-tester-indonesia"
+    },
     { "id": "github", "url": "https://github.com/ardeman/project_bedug_flutter/releases/latest" }
   ],
   "infaq": {

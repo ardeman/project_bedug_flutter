@@ -40,7 +40,7 @@ ICONS = {
 
 # Store badges in site/static/badges/, by store and by the region the
 # artwork is localized for. Play uses a CLOSED TESTING top line while the
-# app is in Google Play closed testing (linked via TesBareng).
+# app is in Google Play closed testing (its badge opens the steps to join).
 STORE_BADGES = {"appstore": "app-store", "play": "google-play"}
 BADGE_REGIONS = {"id": "id-id", "en": "en-us", "ms": "ms-my"}
 
@@ -305,11 +305,18 @@ class Site:
             # Google publish no Arabic badge, so Arabic uses the English one.
             region = BADGE_REGIONS.get(loc, "en-us")
             src = f"/assets/badges/{badge}-{{}}-{region}.svg"
+            # A store with a tester group opens the closed-testing steps
+            # (testing_guide) instead of linking straight to its listing.
+            tag, target = (
+                ("button", 'type="button" popovertarget="play-testing"')
+                if store.get("tester_group")
+                else ("a", f'href="{url}"')
+            )
             status = (
-                f'<a class="store-badge" href="{url}"><picture>'
+                f'<{tag} class="store-badge" {target}><picture>'
                 f'<source srcset="{src.format("white")}" media="(prefers-color-scheme: dark)">'
                 f'<img src="{src.format("black")}" alt="{attr(label["badge"])}" height="44">'
-                f"</picture></a>"
+                f"</picture></{tag}>"
             )
         elif url:
             status = f'<a href="{url}">{s["download"]["get"]}</a>'
@@ -323,6 +330,25 @@ class Site:
         return (
             f'<li><strong>{label["name"]}</strong><span>{devices}</span>'
             f'<span class="store-status">{status}</span></li>'
+        )
+
+    def testing_guide(self, loc):
+        """The steps to join Play closed testing, or "" once Play is public."""
+        play = next(st for st in self.config["stores"] if st["id"] == "play")
+        if not play.get("tester_group"):
+            return ""
+        t = self.strings[loc]["download"]["testing"]
+        return render_template(
+            "testing-guide.html",
+            title=t["title"],
+            close_attr=attr(t["close"]),
+            join=t["join"],
+            join_link=t["join_link"],
+            group_url=attr(play["tester_group"]),
+            install=t["install"],
+            install_link=t["install_link"],
+            play_url=attr(play["url"]),
+            keep=t["keep"],
         )
 
     def infaq_links(self, loc):
@@ -519,6 +545,7 @@ class Site:
                 infaq_links=self.infaq_links(loc),
                 download_title=s['download']['title'],
                 stores=stores,
+                testing_guide=self.testing_guide(loc),
                 download_note=s['download']['note'],
                 roadmap_title=r['title'],
                 plan=plan,

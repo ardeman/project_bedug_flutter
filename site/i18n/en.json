@@ -200,9 +200,18 @@
   },
   "download": {
     "title": "Download",
-    "note": "Android is in Google Play closed testing. Join through the badge, or get the APK from GitHub.",
+    "note": "Android is in Google Play closed testing. Tap the badge for the steps to join, or get the APK from GitHub.",
     "get": "Get it",
-    "coming_soon": "Coming soon"
+    "coming_soon": "Coming soon",
+    "testing": {
+      "title": "How to install on Android",
+      "close": "Close",
+      "join": "Join the Google Group. Pick the same Gmail account as the Play Store on your phone.",
+      "join_link": "Join group (pick account)",
+      "install": "Open Bedug in the Play Store, then install it. If it’s missing, wait a few minutes.",
+      "install_link": "Open in Play Store",
+      "keep": "Open the app now and then for about 14 days, and don’t uninstall it yet."
+    }
   },
   "stores": {
     "appstore": {

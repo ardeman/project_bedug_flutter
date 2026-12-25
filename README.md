@@ -393,7 +393,7 @@ The landing page at [bedug.ardeman.com](https://bedug.ardeman.com) is a static s
 | `site/worker.js` | The Worker script: serves `site/dist/`, adds the visitor's location to the home pages, counts home-page visits by source, proxies murattal ayah URLs (`site/murattal.js`), and nearby mosques via Overpass (`site/mosques.js`, `/api/mosques`) |
 | `.dev.vars.example` | Template for local Worker secrets (`QF_CLIENT_ID`, `QF_CLIENT_SECRET`); copy to `.dev.vars` (git-ignored) |
 
-The build copies the font and `icon.svg` from `assets/`, so the brand has one source, and builds the changelog page from `assets/changelog/changelog.json`. When a store listing URL goes live, put it in `site/config.json`. When the app gains or changes a feature that the home page, the privacy policy or the terms of use describe, update every `site/i18n/*.json`.
+The build copies the font and `icon.svg` from `assets/`, so the brand has one source, and builds the changelog page from `assets/changelog/changelog.json`. When a store listing URL goes live, put it in `site/config.json`. While Play's `tester_group` is set there, the Play badge opens the closed-testing steps; remove it at public release to link straight to the listing. When the app gains or changes a feature that the home page, the privacy policy or the terms of use describe, update every `site/i18n/*.json`.
 
 The phone preview uses exact Material glyph outlines from Flutter, stored with their license in `site/static/vendor/material-icons/`. After changing its icons, regenerate them on macOS with `swift scripts/export_site_icons.swift /path/to/flutter`.
 

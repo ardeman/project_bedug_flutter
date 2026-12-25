@@ -1580,13 +1580,15 @@ img {
   font-size: 14px;
 }
 
-.store-status a.store-badge {
+.store-status .store-badge {
   /* Store badges are the whole control; they keep their own shape and colors. */
   display: inline-block;
   min-height: 0;
   padding: 0;
+  border: 0;
   border-radius: 0;
   background: none;
+  cursor: pointer;
 }
 
 .store-badge img {
@@ -1606,6 +1608,79 @@ img {
   color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
+}
+
+/* Steps to join Google Play closed testing, opened by the Play badge. */
+.guide {
+  position: relative;
+  width: min(400px, 100%);
+  margin: 24px auto 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.guide:popover-open {
+  position: fixed;
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow: auto;
+}
+
+.guide::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.guide h3 {
+  margin: 0;
+  padding-inline-end: 40px;
+}
+
+.guide ol {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  padding-inline-start: 20px;
+}
+
+.guide a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.guide-close {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.guide-close:hover {
+  background: var(--tint);
+  color: var(--text);
 }
 
 /* Roadmap ------------------------------------------------------------ */

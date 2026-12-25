@@ -6,6 +6,18 @@
       "changes": [
         {
           "type": "improved",
+          "platforms": [
+            "web"
+          ],
+          "text": {
+            "en": "The website now shows the steps to join Google Play closed testing: join the Google Group, then install from the Play Store.",
+            "id": "Situs kini menampilkan langkah ikut pengujian tertutup Google Play: gabung Google Group, lalu pasang dari Play Store.",
+            "ms": "Laman kini memaparkan langkah menyertai ujian tertutup Google Play: sertai Google Group, kemudian pasang dari Play Store.",
+            "ar": "يعرض الموقع الآن خطوات الانضمام إلى اختبار Google Play المغلق: انضم إلى مجموعة Google، ثم ثبّت التطبيق من متجر Play."
+          }
+        },
+        {
+          "type": "improved",
           "platforms": [],
           "text": {
             "en": "Debug and sideload installs now sit beside the store app instead of replacing it. Debug builds show a DEBUG mark on the icon and in the app.",
