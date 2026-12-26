@@ -510,6 +510,7 @@ class Site:
             )
             + "</ul></div>"
             for phase in ("next", "later")
+            if r[f"items_{phase}"]
         )
         return (
             self.head(

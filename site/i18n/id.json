@@ -248,29 +248,14 @@
     "title": "Yang akan datang",
     "next": "Berikutnya",
     "later": "Nanti",
-    "items_next": [
-      {
-        "title": "Murattal",
-        "body": "Dengarkan bacaan Al-Qur'an, ikuti ayat demi ayat, ulangi bagian untuk menghafal, dan unduh surah untuk didengar tanpa internet."
-      }
-    ],
+    "items_next": [],
     "items_later": [
-      {
-        "title": "Masjid terdekat",
-        "body": "Temukan masjid di sekitarmu."
-      },
       {
         "title": "Pengingat di Windows dan Linux",
         "body": "Pengingat salat di desktop belakangan, jika pengguna meminta — ponsel dan Mac sudah punya."
       }
     ],
-    "follow": "Ikuti perkembangannya di <a href=\"{repo}\">GitHub</a>.",
-    "items": [
-      {
-        "title": "Cadangan",
-        "body": "Ekspor dan impor berkas JSON penanda Al-Qur'an, posisi terakhir dibaca, dan rencana khatam antarpangkat. Tanpa akun."
-      }
-    ]
+    "follow": "Ikuti perkembangannya di <a href=\"{repo}\">GitHub</a>."
   },
   "footer_tagline": "Pengingat salat, seperti bedug di kampung halamanmu.",
   "footer_label": "Kaki halaman",

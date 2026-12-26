@@ -248,29 +248,14 @@
     "title": "What's next",
     "next": "Next",
     "later": "Later",
-    "items_next": [
-      {
-        "title": "Murattal",
-        "body": "Listen to the Quran recited, follow along ayah by ayah, repeat a passage to memorize it, and download surahs for offline listening."
-      }
-    ],
+    "items_next": [],
     "items_later": [
-      {
-        "title": "Nearby mosques",
-        "body": "Find the mosques around you."
-      },
       {
         "title": "Alerts on Windows and Linux",
         "body": "Desktop prayer reminders later, if users ask — phones and the Mac already have them."
       }
     ],
-    "follow": "Follow the work on <a href=\"{repo}\">GitHub</a>.",
-    "items": [
-      {
-        "title": "Backup",
-        "body": "Export and import a JSON file of your Quran bookmarks, last-read position and khatam plan between devices. No account."
-      }
-    ]
+    "follow": "Follow the work on <a href=\"{repo}\">GitHub</a>."
   },
   "footer_tagline": "Your prayer reminder, rooted in Nusantara tradition.",
   "footer_label": "Footer",

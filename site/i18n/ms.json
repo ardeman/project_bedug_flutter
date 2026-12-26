@@ -248,29 +248,14 @@
     "title": "Apa yang akan datang",
     "next": "Seterusnya",
     "later": "Kemudian",
-    "items_next": [
-      {
-        "title": "Murattal",
-        "body": "Dengar bacaan al-Quran, ikut ayat demi ayat, ulang petikan untuk menghafal, dan muat turun surah untuk didengar luar talian."
-      }
-    ],
+    "items_next": [],
     "items_later": [
-      {
-        "title": "Masjid berdekatan",
-        "body": "Cari masjid di sekeliling anda."
-      },
       {
         "title": "Peringatan di Windows dan Linux",
         "body": "Peringatan solat di desktop kemudian, jika pengguna meminta — telefon dan Mac sudah ada."
       }
     ],
-    "follow": "Ikuti perkembangannya di <a href=\"{repo}\">GitHub</a>.",
-    "items": [
-      {
-        "title": "Sandaran",
-        "body": "Eksport dan import fail JSON penanda buku Al-Quran, kedudukan bacaan terakhir dan pelan khatam antara peranti. Tiada akaun."
-      }
-    ]
+    "follow": "Ikuti perkembangannya di <a href=\"{repo}\">GitHub</a>."
   },
   "footer_tagline": "Peringatan solat dari tradisi Nusantara.",
   "footer_label": "Kaki halaman",

@@ -10,6 +10,18 @@
             "web"
           ],
           "text": {
+            "en": "The website's roadmap no longer lists features the app already has: murattal, nearby mosques and backup.",
+            "id": "Rencana di situs tidak lagi mencantumkan fitur yang sudah ada di aplikasi: murattal, masjid terdekat, dan cadangan.",
+            "ms": "Rancangan di laman tidak lagi menyenaraikan ciri yang sudah ada dalam aplikasi: murattal, masjid berdekatan dan sandaran.",
+            "ar": "لم تعد خطة الموقع تذكر ميزات موجودة في التطبيق بالفعل: التلاوة المرتلة والمساجد القريبة والنسخ الاحتياطي."
+          }
+        },
+        {
+          "type": "improved",
+          "platforms": [
+            "web"
+          ],
+          "text": {
             "en": "The website now shows the steps to join Google Play closed testing: join the Google Group, then install from the Play Store.",
             "id": "Situs kini menampilkan langkah ikut pengujian tertutup Google Play: gabung Google Group, lalu pasang dari Play Store.",
             "ms": "Laman kini memaparkan langkah menyertai ujian tertutup Google Play: sertai Google Group, kemudian pasang dari Play Store.",
