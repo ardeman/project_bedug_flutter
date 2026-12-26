@@ -1,7 +1,7 @@
 # Runs the Checks from README.md (plus the format check from AGENTS.md) on
-# every push to master and every pull request. The landing page isn't built
-# here: Cloudflare's own build runs site/build.py and never deploys a failed
-# one. The vendored liquid_glass_easy keeps its upstream formatting, so only
+# every push to master and every pull request, and the landing page's tests.
+# The site isn't deployed from here: Cloudflare's own build runs site/build.py
+# and never deploys a failed one, but it doesn't run these tests. The vendored liquid_glass_easy keeps its upstream formatting, so only
 # our own folders are format-checked.
 name: Checks
 
@@ -40,6 +40,21 @@ jobs:
 
       - id: gate
         run: bash scripts/ci_release_gate.sh
+
+  # Takes seconds, so it skips the gate and runs on every push.
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Test the landing page
+        run: |
+          python3 -m unittest discover -s test -p 'site_test.py'
+          node --test test/site_*_test.mjs
 
   flutter:
     needs: gate

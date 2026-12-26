@@ -309,9 +309,8 @@ class LandingPageTest(unittest.TestCase):
         self.assertIn(f'class="store-badge" href="{play["url"]}"', source)
         self.assertNotIn("play-testing", source)
 
-    def test_unreleased_notes_keep_all_languages(self):
+    def test_latest_notes_keep_all_languages(self):
         latest = json.loads(BUILD.CHANGELOG.read_text())["releases"][0]
-        self.assertIsNone(latest["date"])
         for change in latest["changes"]:
             self.assertEqual(set(change["text"]), set(self.site.locales))
 
